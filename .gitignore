@@ -1,0 +1,42 @@
+# deps
+node_modules/
+.pnpm-store/
+dist/
+build/
+target/
+.toolchain/
+.next/
+coverage/
+*.tsbuildinfo
+
+# env & secrets
+.env
+.env.local
+.env.*.local
+
+# runtime data (regenerable)
+data/
+!data/.gitkeep
+apps/backend/data/
+*.sqlite
+*.sqlite-journal
+*.db
+
+# evidence uploads (regenerable, large)
+uploads/
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# misc
+.wrangler/
+.turbo/

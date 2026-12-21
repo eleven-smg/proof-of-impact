@@ -1,0 +1,31 @@
+{
+  "name": "proof-of-impact",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Donation streams that unlock only when the books, the photos and the auditors agree.",
+  "license": "MIT",
+  "packageManager": "pnpm@11.16.0",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "backend": "pnpm --filter @poi/backend dev",
+    "web": "pnpm --filter @poi/web dev",
+    "build": "pnpm --filter @poi/web build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm run test:contract && pnpm --filter @poi/backend test",
+    "test:contract": "node scripts/contract-test.mjs",
+    "contract:build": "node scripts/contract-build.mjs",
+    "deploy": "node scripts/deploy.ts",
+    "seed": "node scripts/seed.ts",
+    "judge": "node scripts/judge.mjs",
+    "smoke": "node scripts/demo-smoke.ts",
+    "setup": "node scripts/setup.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "~5.9.3"
+  }
+}
