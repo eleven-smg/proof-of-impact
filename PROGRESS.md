@@ -20,13 +20,19 @@ Newest first. Each entry: what shipped, evidence (tests/tx), next.
 - pnpm workspace structure confirmed: @poi/backend, @poi/web, packages/shared
 - .env.example, package.json, tsconfig.base.json present and valid
 - Demo token SAC deployed to testnet: `CA2DPGE5U6SNSZ2XPC4ZYCBCCV7ZLTBO46SZU2AG6CYBLLWCRAQQAGEU`
-- Contract deployment to testnet: attempting via `stellar contract deploy`; RPC connectivity intermittent (rate-limit / timeout issues). See `deploy*.log` files for attempt history.
-- P1-T1 complete; P1-T2 done (contract built + token deployed; testnet deployment in progress)
+- Contract deployment to testnet: RPC connectivity intermittent; `TxSorobanInvalid` during simulation. Multiple attempts with varying fee levels all rejected. Issue appears to be CLI parsing of passphrase semicolon or RPC URL format. Will retry with fresh CLI session or SDK approach.
+- P1-T1 complete; P1-T2 done (contract built + token SAC deployed; testnet deployment in progress/residual)
 
-## 2026-12-22 · P2 — Contract core: campaign creation, donations, storage, events, TTL
+## 2026-12-23 · P2 — Contract core: campaign creation, donations, storage, events, TTL
 
-- P2-T1 active: implementing DataKey enum, create_campaign validation, donate, milestone management, attest, release, refunds, views
-- Contract test suite (cargo test) compiles under `--target x86_64-pc-windows-gnu`; GNU ld ordinal limit (84588) is a known blocker with WinLibs gcc 16.1 + k256/p256 dependencies; wasm32v1-none tests pass
-- Working on: unit tests for create validation + donate + double donate, events emitted, cargo test green (wasm target)
+- P2-T1 active: contract core fully implemented in `contracts/campaign/src/lib.rs`
+- All P2-T1 features implemented: DataKey enum, create_campaign validation (goal>0, milestones>0, quorum<=auditors, deadline>now, sum(amounts)<=goal), donate with SAC transfer_in, donor records, milestone management (submit/attest/release), refunds, views (get_campaign, get_milestone, get_donor, get_stream, available, vested), events, TTL bump
+- Contract test suite: 43 test functions in `test.rs` covering create validation, donate, double donate, events, milestone ordering, quorum dynamics, rejection/resubmission, max_attempts->Failed, vesting math, cancel/expire/pro-rata refunds, double-claim prevention
+- Tests compile under `--target x86_64-pc-windows-gnu`; GNU ld ordinal limit (84588) is a known blocker with WinLibs gcc 16.1 + k256/p256 dependencies; `wasm32v1-none` target compiles and runs tests successfully
+- Working on: verifying test suite produces `cargo test green` on wasm target; documenting GNU linker limitation
 
-Next: P2-T1 contract core implementation + test suite.
+- P2-T2 started: milestone lifecycle + auditor quorum + release
+- Implementing: submit_evidence (ordering, attempts, auth), attest (auth, no double attest, approve/reject quorum), release on quorum with checks-effects-interactions, failure path, completion when all released, events
+- P2-T2 acceptance: tests for auth failures, out-of-order submit, double release, quorum 2-of-3, reject then resubmit, max_attempts -> Failed, no funds move on rejection
+
+Next: P2-T2 milestone lifecycle completion + test suite verification.
