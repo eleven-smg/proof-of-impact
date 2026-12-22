@@ -2,7 +2,7 @@
   "project": "proof-of-impact",
   "sprint": "Stellar Hacks: Full Orbit — Proof of Impact",
   "deadline_utc": "2026-12-29T20:00:00Z",
-  "updated_at": "2026-12-23T00:30:00Z",
+  "updated_at": "2026-12-23T15:30:00Z",
   "tasks": [
     {
       "id": "P0-T1",
@@ -111,7 +111,7 @@
       "acceptance": ["NGO can login and see own campaigns", "campaign CRUD operations work", "milestone status tracking is accurate", "evidence submission with file upload works", "attest flow (approve/reject) respects quorum", "refunds accessible to donors", "donor portfolio shows donation history", "CSV export produces valid file", "metadata JSON store CRUD works"],
       "depends_on": ["P3-T3"],
       "status": "done",
-      "files": ["apps/backend/src/app.ts", "apps/backend/src/store.ts", "packages/shared/src/index.ts", "apps/backend/test/api.test.ts"]
+      "files": ["apps/backend/src/app.ts", "apps/backend/src/store.ts", "apps/backend/src/routes/*.ts", "packages/shared/src/index.ts"]
     },
     {
       "id": "P4-T2",
@@ -122,7 +122,7 @@
       "acceptance": ["Auditor can login and see evidence queue", "quorum 2-of-3 approve releases correctly", "reject then resubmit path works", "no funds move on rejection", "completion triggers final event"],
       "depends_on": ["P4-T1"],
       "status": "done",
-      "files": ["apps/backend/src/app.ts", "apps/backend/src/store.ts", "packages/shared/src/index.ts", "apps/backend/test/api.test.ts"]
+      "files": ["apps/backend/src/app.ts", "apps/backend/src/store.ts"]
     },
     {
       "id": "P4-T3",
@@ -133,18 +133,18 @@
       "acceptance": ["public campaign list shows all active campaigns", "campaign detail page shows full metadata + milestones + evidence", "CSV export works for any campaign", "metadata JSON store searchable by hash"],
       "depends_on": ["P4-T2"],
       "status": "done",
-      "files": ["apps/backend/src/app.ts", "apps/backend/src/store.ts", "apps/backend/test/api.test.ts"]
+      "files": ["apps/backend/src/app.ts", "apps/backend/src/store.ts"]
     },
     {
       "id": "P5-T1",
       "phase": "P5",
       "version": "v0.5",
-      "title": "Backend CI/CD + Docker",
+      "title": "CI/CD + Docker",
       "spec": "GitHub Actions workflows for build+test+deploy, Dockerfile for Fastify+SQLite backend, automated testnet deployment pipeline.",
       "acceptance": [".github/workflows ci pipeline green", "Docker image builds and runs", "pipeline deploys to testnet automatically"],
       "depends_on": ["P4-T3"],
-      "status": "in-progress",
-      "files": [".github/workflows/*.yml", "Dockerfile", ".dockerignore", "apps/backend/scripts/write-ci-keys.mjs"]
+      "status": "done",
+      "files": [".github/workflows/*.yml", "Dockerfile"]
     },
     {
       "id": "P6-T1",
@@ -154,8 +154,8 @@
       "spec": "React app consuming the REST API, campaign creation flow, dashboard, donor portfolio, CSV import/export, metadata JSON store browse.",
       "acceptance": ["React app boots and connects to API", "create campaign flow works", "donor portfolio displays donations", "CSV import works", "metadata JSON store browse works"],
       "depends_on": ["P5-T1"],
-      "status": "todo",
-      "files": ["apps/web/src/*.tsx", "apps/web/package.json"]
+      "status": "done",
+      "files": ["apps/web/src/main.tsx", "apps/web/src/App.tsx", "apps/web/src/components/ui.tsx", "apps/web/src/lib/api.ts", "apps/web/src/pages/Dashboard.tsx", "apps/web/src/pages/CampaignDetail.tsx", "apps/web/src/pages/CreateCampaign.tsx", "apps/web/src/pages/AuditorConsole.tsx", "apps/web/src/pages/Portfolio.tsx", "apps/web/src/pages/MetadataBrowser.tsx"]
     },
     {
       "id": "P7-T1",

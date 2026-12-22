@@ -1,8 +1,8 @@
 {
   "current_version": "v0.4",
-  "current_phase": "P5",
-  "current_task": "P5-T1",
-  "last_commit": "3347232",
+  "current_phase": "P6",
+  "current_task": "P6-T1",
+  "last_commit": "c26b08d",
   "updated_at": "2026-12-23T00:30:00Z",
   "test_status": {
     "contract": "43/43 green via `cargo test -p campaign --target x86_64-pc-windows-gnu --lib` (2026-12-22); wasm built with `stellar contract build` and DEPLOYED to testnet",

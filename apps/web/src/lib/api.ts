@@ -1,6 +1,8 @@
 import type {
   AttestationDTO,
+  AuditorQueueItemDTO,
   CampaignDetailDTO,
+  CampaignMetaDTO,
   CampaignSummaryDTO,
   DonorPortfolioDTO,
   EvidenceDTO,
@@ -90,15 +92,32 @@ async function request<T>(path: string, opts: PoiRequestOpts = {}): Promise<T> {
   return data as T;
 }
 
+export interface MetadataSearchDTO {
+  hash: string;
+  matches: Array<{ campaignId: number; meta: CampaignMetaDTO; explorerUrl: string }>;
+}
+
 export const api = {
   health: () => request<HealthDTO>('/api/health'),
   roles: () => request<RoleDTO[]>('/api/roles'),
   stats: () => request<StatsDTO>('/api/stats'),
-  campaigns: () => request<CampaignSummaryDTO[]>('/api/campaigns'),
+  campaigns: (filters: { ngo?: string; status?: string } = {}) => {
+    const q = new URLSearchParams();
+    if (filters.ngo) q.set('ngo', filters.ngo);
+    if (filters.status) q.set('status', filters.status);
+    const qs = q.toString();
+    return request<CampaignSummaryDTO[]>(`/api/campaigns${qs ? `?${qs}` : ''}`);
+  },
   campaign: (id: number | string) => request<CampaignDetailDTO>(`/api/campaigns/${id}`),
   streams: (id: number | string) => request<StreamDTO[]>(`/api/campaigns/${id}/streams`),
   donor: (address: string) => request<DonorPortfolioDTO>(`/api/donors/${address}`),
   sync: () => request<{ events: number; campaigns: number[] }>('/api/sync', { method: 'POST', body: {} }),
+
+  ngoCampaigns: () => request<CampaignSummaryDTO[]>('/api/ngo/campaigns'),
+  updateMeta: (id: number | string, meta: CampaignMetaDTO) =>
+    request<CampaignMetaDTO>(`/api/campaigns/${id}/meta`, { method: 'PUT', body: meta }),
+  auditorQueue: () => request<AuditorQueueItemDTO[]>('/api/auditor/queue'),
+  metadataSearch: (hash: string) => request<MetadataSearchDTO>(`/api/metadata?hash=${encodeURIComponent(hash)}`),
 
   donate: (id: number, amount: string, actor?: string) =>
     request<TxResponse>(`/api/campaigns/${id}/donate`, { method: 'POST', body: { amount, actor } }),
