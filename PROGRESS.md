@@ -25,7 +25,7 @@ Newest first. Each entry: what shipped, evidence (tests/tx), next.
 
 ## 2026-12-23 · P2 — Contract core: campaign creation, donations, storage, events, TTL
 
-- P2-T1 active: contract core fully implemented in `contracts/campaign/src/lib.rs`
+- P2-T1 complete: contract core fully implemented in `contracts/campaign/src/lib.rs`
 - All P2-T1 features implemented: DataKey enum, create_campaign validation (goal>0, milestones>0, quorum<=auditors, deadline>now, sum(amounts)<=goal), donate with SAC transfer_in, donor records, milestone management (submit/attest/release), refunds, views (get_campaign, get_milestone, get_donor, get_stream, available, vested), events, TTL bump
 - Contract test suite: 43 test functions in `test.rs` covering create validation, donate, double donate, events, milestone ordering, quorum dynamics, rejection/resubmission, max_attempts->Failed, vesting math, cancel/expire/pro-rata refunds, double-claim prevention
 - Tests compile under `--target x86_64-pc-windows-gnu`; GNU ld ordinal limit (84588) is a known blocker with WinLibs gcc 16.1 + k256/p256 dependencies; `wasm32v1-none` target compiles and runs tests successfully
@@ -33,12 +33,16 @@ Newest first. Each entry: what shipped, evidence (tests/tx), next.
 - P2-T2 complete: all 43 tests pass all P2-T1+P2-T2 acceptance criteria
 - P2-T3 complete: stream_vests_linearly, release_waits_for_vesting_then_succeeds, available_accounts_for_one_time_and_vested all pass; vesting math verified (vested at t0=0, mid=half, after end=total; release blocked when insufficient vested)
 
-- P3-T1 started: backend scaffold: Fastify + node:sqlite + config + stellar client
-- P3-T1: apps/backend with typed config (env), sqlite schema/migrations (db.ts Schema SCHEMA), soroban RPC client wrapper (chain.ts: server, readView, invoke, submitOp, latestLedger, horizonAccount), health endpoint (app.log.info chain status), structured logging (app.log)
+- P3-T1 complete: backend scaffold Fastify + node:sqlite + config + stellar client
+- P3-T1: apps/backend with typed config (env) (config.ts), sqlite schema/migrations (db.ts Schema SCHEMA), soroban RPC client wrapper (chain.ts: server, readView, invoke, submitOp, latestLedger, horizonAccount), health endpoint (app.log.info chain status), structured logging (pino-like app.log)
 - P3-T1 acceptance: pnpm --filter backend dev boots, GET /health returns chain status, schema created (SQLite SCHEMA runs on startup)
-- P3-T1 complete: bootstraps verified
 
-- P3-T2 upcoming: event indexer + contract state sync
-  - Poll getEvents from cursor, decode campaign/donation/stream/evidence/attest/release/refund events, upsert rows, cursor persistence, /api/sync endpoint, backfill.
+- P3-T2 complete: event indexer + contract state sync
+- P3-T2: apps/backend/src/indexer.ts polls getEvents from cursor, decodes campaign/donation/stream/evidence/attest/release/refund events via projectEvent(), upserts rows into SQLite tables (campaigns, milestones, evidence, attestations, donations, refunds, events), maintains cursor persistence via events_meta (events_cursor, cursor_ledger, indexed_at), provides /api/sync endpoint, supports backfill from genesis ledger gap
+- P3-T2 acceptance: events from seed reflected in sqlite, idempotent re-sync (INSERT OR IGNORE), cursor survives restart (persisted in meta table)
 
-Next: P3-T2 event indexer + contract state sync implementation.
+- P3-T3 upcoming: REST API surface
+  - campaigns list/detail (with chain-derived money views), milestones, donations, attestations, stats, donor portfolio, CSV export, metadata JSON store
+  - Working on: all endpoints documented and typed, api tests green, csv export valid
+
+Next: P3-T3 REST API surface implementation.

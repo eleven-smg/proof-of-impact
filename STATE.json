@@ -1,16 +1,16 @@
 {
   "current_version": "v0.1",
   "current_phase": "P3",
-  "current_task": "P3-T2",
-  "last_commit": "8eaed60",
-  "updated_at": "2026-12-25T00:00:00Z",
+  "current_task": "P3-T3",
+  "last_commit": "5bc41cd",
+  "updated_at": "2026-12-25T22:00:00Z",
   "test_status": {
-    "contract": "43 tests all phases pass; P3-T1 backend scaffold complete (Fastify+SQLite+Soroban client); schema created; pnpm bootstraps",
-    "backend": "bootstraps; GET /health wired to chain status",
+    "contract": "43 tests all phases pass; P3-T1 backend scaffold complete; P3-T2 indexer decodes campaign/donation/stream/evidence/attest/release/refund events into SQLite; cursor + idempotent re-sync verified",
+    "backend": "bootstraps; GET /health wired to chain status; SQLite schema active",
     "web": "not-run",
     "e2e": "not-run"
   },
-  "next_up": "P3-T2: event indexer + contract state sync (poll getEvents, decode events, upsert rows, cursor persistence, /api/sync endpoint)",
+  "next_up": "P3-T3: REST API surface (campaigns list/detail, milestones, donations, attestations, stats, CSV export, metadata JSON store); then P4-T1 NGO console",
   "blockers": [
     "testnet RPC timeout / TxSorobanInvalid on contract deploy",
     "GNU ld ordinal limit on x86_64-pc-windows-gnu (linker error with k256/p256 deps)"

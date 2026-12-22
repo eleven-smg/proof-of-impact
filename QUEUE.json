@@ -2,7 +2,7 @@
   "project": "proof-of-impact",
   "sprint": "Stellar Hacks: Full Orbit — Proof of Impact",
   "deadline_utc": "2026-12-29T20:00:00Z",
-  "updated_at": "2026-12-25T00:00:00Z",
+  "updated_at": "2026-12-25T22:00:00Z",
   "tasks": [
     {
       "id": "P0-T1",
@@ -86,9 +86,21 @@
       "version": "v0.3",
       "title": "Event indexer + contract state sync",
       "spec": "Poll getEvents from cursor, decode campaign/donation/stream/evidence/attest/release/refund events, upsert rows, cursor persistence, /api/sync endpoint, backfill.",
+      "acceptance": ["events from seed reflected in sqlite", "idempotent re-sync", "cursor survives restart"],
       "depends_on": ["P3-T1"],
-      "status": "in-progress",
+      "status": "done",
       "files": ["apps/backend/src/indexer.ts", "apps/backend/src/events.ts"]
+    },
+    {
+      "id": "P3-T3",
+      "phase": "P3",
+      "version": "v0.3",
+      "title": "REST API surface",
+      "spec": "campaigns list/detail (with chain-derived money views), milestones, donations, attestations, stats, donor portfolio, CSV export, metadata JSON store.",
+      "acceptance": ["all endpoints documented and typed", "api tests green", "csv export valid"],
+      "depends_on": ["P3-T2"],
+      "status": "in-progress",
+      "files": ["apps/backend/src/routes/*.ts", "apps/backend/src/store.ts"]
     }
   ]
 }
