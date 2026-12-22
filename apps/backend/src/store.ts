@@ -299,17 +299,30 @@ function rowToCampaign(row: Record<string, unknown>): CampaignDTO {
   };
 }
 
-export function getCampaignRow(id: number): CampaignDTO | null {
-  const row = db().prepare('SELECT * FROM campaigns WHERE id = ?').get(id) as
+export function getCampaignRow(id: number, actor?: string): CampaignDTO | null {
+  let sql = 'SELECT * FROM campaigns WHERE id = ?';
+  const params: Array<string | number> = [id];
+  if (actor) {
+    sql += ' AND ngo = ?';
+    params.push(actor);
+  }
+  const row = db().prepare(sql).get(...params) as
     | Record<string, unknown>
     | undefined;
   return row ? rowToCampaign(row) : null;
 }
 
-export function listCampaignRows(): CampaignDTO[] {
-  const rows = db().prepare('SELECT * FROM campaigns ORDER BY id ASC').all() as Array<
-    Record<string, unknown>
-  >;
+export function listCampaignRows(actor?: string): CampaignDTO[] {
+  let sql = 'SELECT * FROM campaigns';
+  const where: string[] = [];
+  const params: Array<string | number> = [];
+  if (actor) {
+    where.push('ngo = ?');
+    params.push(actor);
+  }
+  if (where.length) sql += ` WHERE ${where.join(' AND ')}`;
+  sql += ' ORDER BY id ASC';
+  const rows = db().prepare(sql).all(...params) as Array<Record<string, unknown>>;
   return rows.map(rowToCampaign);
 }
 

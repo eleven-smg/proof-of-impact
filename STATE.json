@@ -1,25 +1,33 @@
 {
-  "current_version": "v0.1",
+  "current_version": "v0.4",
   "current_phase": "P4",
-  "current_task": "P4-T1",
-  "last_commit": "d889149",
-  "updated_at": "2026-12-26T00:00:00Z",
+  "current_task": "P4-T3",
+  "last_commit": "4efd3e8",
+  "updated_at": "2026-12-22T22:30:00Z",
   "test_status": {
-    "contract": "43 tests all phases pass; P3-T1/2/3 all complete; backend scaffold + event indexer operational; wasm build verified",
-    "backend": "bootstraps; GET /health wired; SQLite schema active; indexer polls events; REST API surface complete",
-    "web": "not-run",
-    "e2e": "not-run"
+    "contract": "43/43 green via `cargo test -p campaign --target x86_64-pc-windows-gnu --lib` (2026-12-22); wasm built with `stellar contract build` and DEPLOYED to testnet",
+    "backend": "22/22 API tests green; tsc --noEmit clean; NGO console + auditor queue + metadata CRUD endpoints live",
+    "web": "tsc --noEmit clean; UI runtime not exercised yet",
+    "e2e": "not-run (needs funded demo wallets; see DECISIONS D14 trustline item)"
   },
-  "next_up": "P4-T1: NGO console (login, campaign dashboard, milestone tracking, evidence submission, attestation flow, refunds, donor portfolio, CSV export); then P4-T2 auditor console",
-  "blockers": [
-    "testnet RPC timeout / TxSorobanInvalid on contract deploy",
-    "GNU ld ordinal limit on x86_64-pc-windows-gnu (linker error with k256/p256 deps)"
+  "next_up": "P4-T3: public portal endpoints (metadata search by hash, public campaign filters); then P5-T1 CI/Docker",
+  "blockers": [],
+  "resolved_blockers": [
+    "testnet TxSorobanInvalid on deploy — root cause was CLI passphrase/URL quoting in blind retries; SDK deploy path (scripts/deploy.ts) succeeded (DECISIONS D12)",
+    "GNU ld 'export ordinal too large: 84588' — only affects the cdylib (DLL) link; `cargo test --lib` links the test binary fine and the full suite is green (DECISIONS D13)"
   ],
   "deployment": {
     "network": "testnet",
-    "contract_id": null,
-    "deploy_tx": null,
-    "token": "CA2DPGE5U6SNSZ2XPC4ZYCBCCV7ZLTBO46SZU2AG6CYBLLWCRAQQAGEU",
-    "asset_mode": "demo"
+    "contract_id": "CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL",
+    "deploy_tx": "9c52de1dd91c4b69638c49e6ea840265340df57017c8236d02bc8e0db481720a",
+    "upload_tx": "cd1d625735cb06241bd6bcad189ea3f64030147ebfbfa080a77c05de69d5146b",
+    "wasm_sha256": "f629d9f564810f57c3b1f23335fcac5226a429b5b9cbac5b5edc1d37a1036489",
+    "deployer": "GBADTUTCW3LQ5NFD72HN6AUCOYWHFIM3OVXX5B5UBRVDWDB6N3EY75U7",
+    "token": "CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH",
+    "token_tx": "04d04624c6091a85b3f677ab3c5001f6cb1561453acb819dcf46a6bff772455e",
+    "token_symbol": "TUSD",
+    "token_label": "Test USDC (TUSD)",
+    "asset_mode": "demo",
+    "horizon_verified": "deploy tx + token tx both successful:true (2026-12-22)"
   }
 }

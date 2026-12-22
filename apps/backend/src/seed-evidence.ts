@@ -61,7 +61,7 @@ export function receiptInvoice(invoiceNo: string, vendor: string, lines: Array<[
   const rows = lines
     .map(
       ([label, amt], i) => `<text x="120" y="${320 + i * 46}" font-size="24" fill="#e2e8f0">${esc(label)}</text>
-      <text x="1080" y="${320 + i * 46}" font-size="24" fill="#e2e8f0" text-anchor="end">${amt.toFixed(2)} TUSDC</text>
+      <text x="1080" y="${320 + i * 46}" font-size="24" fill="#e2e8f0" text-anchor="end">${amt.toFixed(2)} TUSD</text>
       <line x1="120" y1="${336 + i * 46}" x2="1080" y2="${336 + i * 46}" stroke="#334155" stroke-width="1"/>`,
     )
     .join('');
@@ -75,7 +75,7 @@ export function receiptInvoice(invoiceNo: string, vendor: string, lines: Array<[
       <text x="1080" y="280" font-size="22" fill="#94a3b8" text-anchor="end">Amount</text>
       ${rows}
       <text x="120" y="${totalY}" font-size="28" font-weight="700" fill="#f8fafc">TOTAL</text>
-      <text x="1080" y="${totalY}" font-size="28" font-weight="700" fill="#22c55e" text-anchor="end">${total.toFixed(2)} TUSDC</text>`,
+      <text x="1080" y="${totalY}" font-size="28" font-weight="700" fill="#22c55e" text-anchor="end">${total.toFixed(2)} TUSD</text>`,
       '#22c55e',
     ),
   );

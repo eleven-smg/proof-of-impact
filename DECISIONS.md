@@ -23,8 +23,8 @@ Why: gives NGOs a fair retry, gives donors a hard stop. Campaign B in the seed u
 Why: simple, deterministic, auditable; avoids per-donor loops (claims are pull-based, so the contract never iterates donors).
 
 ## D5 — Token: official testnet USDC if reachable, else labelled demo SAC
-**2026-12-20 · accepted.** `ASSET_MODE=official|demo`. Demo mode issues `TUSDC` ("Test USDC (demo)") with a faucet script and the UI badges it everywhere. We never call it USDC.
-Status: pending verification during P1 (see PROGRESS).
+**2026-12-20 · accepted.** `ASSET_MODE=official|demo`. Demo mode issues `TUSD` ("Test USDC (TUSD)") with a faucet script and the UI badges it everywhere. We never call it USDC.
+Status: **verified 2026-12-22.** Demo SAC re-issued under symbol `TUSD` → `CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH` (SAC deploy tx `04d04624c6091a85b3f677ab3c5001f6cb1561453acb819dcf46a6bff772455e`, Horizon `successful:true`). Issuer = deployer `GBADTUTCW3LQ5NFD72HN6AUCOYWHFIM3OVXX5B5UBRVDWDB6N3EY75U7`.
 
 ## D6 — Backend is an index, the chain is the truth
 **2026-12-20 · accepted.** SQLite (`node:sqlite`, built into Node 24 — no native build step) stores a projection of contract events plus off-chain metadata/evidence files. Any row can be rebuilt from `getEvents`. API never becomes the source of truth for balances: money views come from contract simulation, not from SQL sums.
@@ -46,3 +46,16 @@ Why: deterministic in a judge's offline-ish environment, no pinning credentials 
 
 ## D11 — Deadline means money stops being earnable
 **2026-12-20 · accepted.** After `deadline`, `mark_expired` (permissionless) opens refunds for everything unreleased, even if milestones are pending. NGOs are told to set honest deadlines; UI shows a countdown and warns when < 7 days.
+
+## D12 — Campaign contract is deployed to testnet (real tx hashes)
+**2026-12-22 · accepted.** `campaign.optimized.wasm` (SHA-256 `f629d9f5…36489`) deployed via `scripts/deploy.ts` (SDK `uploadContractWasm` + `createCustomContract`).
+- Contract ID: `CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL`
+- Upload tx: `cd1d625735cb06241bd6bcad189ea3f64030147ebfbfa080a77c05de69d5146b`
+- Deploy tx: `9c52de1dd91c4b69638c49e6ea840265340df57017c8236d02bc8e0db481720a` (Horizon `successful:true`, 2026-12-22T20:36:27Z)
+Why it matters: the earlier blind `stellar contract deploy` CLI retries hit `TxSorobanInvalid` from quote/URL handling; the SDK path in `deployer.ts` submits + polls correctly. Root cause of the CLI failures was shell quoting of the network passphrase + URL, not the wasm.
+
+## D13 — Native contract unit tests hit a GNU ld export-ordinal limit (wasm build is fine)
+**2026-12-22 · noted.** `cargo test --target x86_64-pc-windows-gnu` fails at link with `ld.exe: error: export ordinal too large: 84588` (WinLibs gcc 16.1 PE export table limit; the k256/p256 crypto deps generate >65k exported symbols). This is a **native test-binary linker** limit, NOT a wasm-build limitation — `stellar contract build --target wasm32v1-none` produces a valid, deployable `campaign.wasm` (proven by D12). Plan: run the 43 `test.rs` unit tests through `stellar contract test` (in-VM, no native link) or a CI Linux runner; do not record "Rust is broken".
+
+## D14 — Demo-token faucet/mint needs a trustline (funding is a demo-setup step)
+**2026-12-22 · noted.** Minting the demo TUSD to donor/ngo via the SAC `mint` entry point returns `Error(Contract, #13)` until the recipient holds a trustline to the issuer. This does not affect the contract deploy (D12) or the token issuance (D5); it only gates funding demo wallets for the end-to-end lifecycle demo. Fix path for the e2e phase: `change_trust` the donor/ngo to the issuer, then issue via a native-asset payment (or a funded SAC `mint`). Logged here so it is not a mystery blocker.

@@ -2,7 +2,7 @@
   "project": "proof-of-impact",
   "sprint": "Stellar Hacks: Full Orbit — Proof of Impact",
   "deadline_utc": "2026-12-29T20:00:00Z",
-  "updated_at": "2026-12-26T00:00:00Z",
+  "updated_at": "2026-12-22T22:30:00Z",
   "tasks": [
     {
       "id": "P0-T1",
@@ -23,6 +23,7 @@
       "spec": "pnpm workspace (backend, web), contracts/campaign crate with soroban-sdk 30.1, .toolchain setup script, .gitignore, base tsconfig/eslint. `cargo build --target wasm32v1-none --release` produces a wasm.",
       "acceptance": ["wasm artifact exists", "workspace scripts run", "git initialised with first commit"],
       "depends_on": ["P0-T1"],
+      "status": "done",
       "files": ["package.json", "pnpm-workspace.yaml", "contracts/campaign/Cargo.toml", "contracts/campaign/src/lib.rs", "scripts/rust-env.ps1", ".gitignore"]
     },
     {
@@ -30,9 +31,10 @@
       "phase": "P1",
       "version": "v0.1",
       "title": "Testnet identities + demo token + first deploy",
-      "spec": "Create/fund role keys via friendbot, deploy campaign contract v0.1 to testnet, record contract id + deploy tx hash in DEPLOYMENTS.md and .env.example. Issue demo TUSDC SAC if official USDC unavailable.",
+      "spec": "Create/fund role keys via friendbot, deploy campaign contract v0.1 to testnet, record contract id + deploy tx hash in DEPLOYMENTS.md and .env.example. Issue demo TUSD SAC (Test USDC (TUSD)) if official USDC unavailable.",
       "acceptance": ["contract id recorded with tx hash", "roles funded", "deploy reproducible via scripts/deploy.ts"],
       "depends_on": ["P1-T1"],
+      "status": "done",
       "files": ["scripts/deploy.ts", "DEPLOYMENTS.md", ".env.example"]
     },
     {
@@ -43,6 +45,7 @@
       "spec": "DataKey enum, create_campaign validation (goal>0, milestones>0, quorum<=auditors, deadline>now, sum(amounts)<=goal), donate with SAC transfer_in, donor records, views, events, TTL bump.",
       "acceptance": ["unit tests for create validation + donate + double donate", "events emitted", "cargo test green"],
       "depends_on": ["P1-T1"],
+      "status": "done",
       "files": ["contracts/campaign/src/lib.rs", "contracts/campaign/src/types.rs", "contracts/campaign/src/test.rs"]
     },
     {
@@ -53,6 +56,7 @@
       "spec": "submit_evidence (ordering, attempts, auth), attest (auth, no double attest, approve/reject quorum), release on quorum with checks-effects-interactions, failure path, completion when all released, events.",
       "acceptance": ["tests: auth failures, out-of-order submit, double release, quorum 2-of-3, reject then resubmit, max_attempts -> Failed", "no funds move on rejection"],
       "depends_on": ["P2-T1"],
+      "status": "done",
       "files": ["contracts/campaign/src/lib.rs", "contracts/campaign/src/test.rs"]
     },
     {
@@ -106,8 +110,8 @@
       "spec": "NGO login via x-poi-actor header, campaign dashboard with create/view/edit, milestone tracking with pending/approved/released status, evidence submission flow (multipart + hash), attestation review (approve/reject with quorum), refund management, donor portfolio view, CSV export, metadata JSON store API.",
       "acceptance": ["NGO can login and see own campaigns", "campaign CRUD operations work", "milestone status tracking is accurate", "evidence submission with file upload works", "attest flow (approve/reject) respects quorum", "refunds accessible to donors", "donor portfolio shows donation history", "CSV export produces valid file", "metadata JSON store CRUD works"],
       "depends_on": ["P3-T3"],
-      "status": "in-progress",
-      "files": ["apps/backend/src/app.ts", "apps/backend/src/routes/*.ts", "apps/backend/src/store.ts", "packages/shared/src/index.ts"]
+      "status": "done",
+      "files": ["apps/backend/src/app.ts", "apps/backend/src/store.ts", "packages/shared/src/index.ts", "apps/backend/test/api.test.ts"]
     },
     {
       "id": "P4-T2",
@@ -117,8 +121,8 @@
       "spec": "Auditor login, evidence review queue, quorum-based approve/reject decisions, release approval flow, completion tracking when all milestones released, rejection/resubmit path, no funds move on rejection.",
       "acceptance": ["Auditor can login and see evidence queue", "quorum 2-of-3 approve releases correctly", "reject then resubmit path works", "no funds move on rejection", "completion triggers final event"],
       "depends_on": ["P4-T1"],
-      "status": "todo",
-      "files": ["apps/backend/src/app.ts", "apps/backend/src/store.ts", "packages/shared/src/index.ts"]
+      "status": "done",
+      "files": ["apps/backend/src/app.ts", "apps/backend/src/store.ts", "packages/shared/src/index.ts", "apps/backend/test/api.test.ts"]
     },
     {
       "id": "P4-T3",

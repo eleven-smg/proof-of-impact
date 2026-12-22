@@ -45,17 +45,30 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(path: string, opts: RequestInit & { actor?: string } = {}): Promise<T> {
+interface PoiRequestOpts {
+  method?: string;
+  /** A JSON-serialisable object, a FormData, or a raw string body. */
+  body?: unknown;
+  headers?: HeadersInit;
+  actor?: string;
+}
+
+async function request<T>(path: string, opts: PoiRequestOpts = {}): Promise<T> {
   const headers = new Headers(opts.headers);
   headers.set('x-poi-actor', opts.actor ?? currentActor());
-  let body = opts.body;
-  if (body && !(body instanceof FormData) && typeof body !== 'string') {
-    headers.set('content-type', 'application/json');
-    body = JSON.stringify(body);
+  const raw: unknown = opts.body;
+  let body: BodyInit | undefined;
+  if (raw != null) {
+    if (raw instanceof FormData || typeof raw === 'string') {
+      body = raw as BodyInit;
+    } else {
+      headers.set('content-type', 'application/json');
+      body = JSON.stringify(raw);
+    }
   }
   let res: Response;
   try {
-    res = await fetch(path, { ...opts, headers, body });
+    res = await fetch(path, { method: opts.method, headers, body });
   } catch {
     throw new ApiError('Cannot reach the API. Is `pnpm dev` running?', 0);
   }
@@ -67,9 +80,11 @@ async function request<T>(path: string, opts: RequestInit & { actor?: string } =
     /* non-json */
   }
   if (!res.ok) {
-    const msg =
-      (data && typeof data === 'object' && 'error' in data && String((data as { error: unknown }).error)) ||
-      `Request failed (${res.status})`;
+    let msg = `Request failed (${res.status})`;
+    if (data && typeof data === 'object' && 'error' in data) {
+      const err = (data as { error: unknown }).error;
+      if (err != null && err !== '') msg = String(err);
+    }
     throw new ApiError(msg, res.status);
   }
   return data as T;

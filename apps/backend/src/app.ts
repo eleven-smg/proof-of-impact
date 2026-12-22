@@ -31,18 +31,22 @@ import { config } from './config.ts';
 import { db, getMeta, resetDb } from './db.ts';
 import { latestLedger } from './chain.ts';
 import { indexerStatus, syncOnce } from './indexer.ts';
-import { PUBLIC_ROLES, ROLE_LABELS, labelFor, loadKeys, keysExist } from './signer.ts';
+import { PUBLIC_ROLES, ROLE_LABELS, labelFor, loadKeys, keysExist, resolveActor, publicKey, type RoleName } from './signer.ts';
 import {
   campaignDetail,
   campaignSummary,
   getCampaignRow,
+  getCampaignMeta,
   getDonations,
+  getMilestoneRows,
   getRefunds,
   getStreamsFromChain,
   listCampaignRows,
   refreshAllCampaigns,
+  saveCampaignMeta,
   stats,
 } from './store.ts';
+import type { AuditorQueueItemDTO, CampaignMetaDTO } from '@poi/shared';
 
 function actorOf(req: FastifyRequest, body?: Record<string, unknown>): string | undefined {
   const header = req.headers['x-poi-actor'];
@@ -104,7 +108,8 @@ export async function buildApp() {
     if (!keysExist()) return [];
     const keys = loadKeys();
     return PUBLIC_ROLES.map((role) => ({
-      role,
+      // PUBLIC_ROLES never contains 'deployer', so this is always a valid public role.
+      role: role as RoleDTO['role'],
       label: ROLE_LABELS[role],
       publicKey: keys[role].public,
       description:
@@ -124,8 +129,50 @@ export async function buildApp() {
     }
   });
 
-  app.get('/api/campaigns', async (): Promise<CampaignSummaryDTO[]> => {
-    return listCampaignRows().map((c) => campaignSummary(c));
+  app.get('/api/campaigns', async (req): Promise<CampaignSummaryDTO[]> => {
+    const q = req.query as Record<string, string | undefined>;
+    // Public listing supports an optional NGO filter; empty = all campaigns.
+    const ngo = q.ngo?.trim();
+    return listCampaignRows(ngo || undefined).map((c) => campaignSummary(c));
+  });
+
+  // NGO console dashboard: campaigns owned by the caller's NGO identity.
+  app.get('/api/ngo/campaigns', async (req, reply) => {
+    const actor = actorOf(req);
+    let ngoAddress: string;
+    try {
+      const { role, address } = actorAddress(actor, 'ngo');
+      if (role !== 'ngo') throw new ActionError('Switch to the NGO identity to view this console.', 403);
+      ngoAddress = address;
+    } catch (err) {
+      return fail(reply, err);
+    }
+    if (!keysExist()) return [];
+    return listCampaignRows(ngoAddress).map((c) => campaignSummary(c));
+  });
+
+  // Auditor console: review queue of campaigns this auditor sits on.
+  app.get('/api/auditor/queue', async (req): Promise<AuditorQueueItemDTO[]> => {
+    const { role, address } = actorAddress(actorOf(req), 'auditor1');
+    if (!role.startsWith('auditor')) {
+      throw new ActionError('Switch to an auditor identity to view this console.', 403);
+    }
+    if (!keysExist()) return [];
+    return listCampaignRows()
+      .filter((c) => c.status === 'Active' && c.auditors.includes(address))
+      .map((c) => {
+        const ms = getMilestoneRows(c.id);
+        const pending = ms.filter((m) => m.status === 'Pending');
+        return {
+          campaignId: c.id,
+          ngo: c.ngo,
+          meta: getCampaignMeta(c.id),
+          quorum: c.quorum,
+          pending,
+          approvedUnreleased: ms.filter((m) => m.status === 'Approved'),
+          alreadyAttested: pending.filter((m) => m.approvals.includes(address)).length,
+        } satisfies AuditorQueueItemDTO;
+      });
   });
 
   app.get('/api/campaigns/:id', async (req, reply) => {
@@ -155,6 +202,52 @@ export async function buildApp() {
     try {
       const id = intParam((req.params as Record<string, unknown>).id, 'campaign id');
       return await getStreamsFromChain(id);
+    } catch (err) {
+      return fail(reply, err);
+    }
+  });
+
+  // ------------------------------------------------- campaign metadata JSON
+
+  app.get('/api/campaigns/:id/meta', async (req, reply) => {
+    try {
+      const id = intParam((req.params as Record<string, unknown>).id, 'campaign id');
+      const row = getCampaignRow(id);
+      if (!row) return reply.code(404).send({ error: 'Campaign not found' });
+      return getCampaignMeta(id) as CampaignMetaDTO;
+    } catch (err) {
+      return fail(reply, err);
+    }
+  });
+
+  app.put('/api/campaigns/:id/meta', async (req, reply) => {
+    try {
+      const id = intParam((req.params as Record<string, unknown>).id, 'campaign id');
+      const body = (req.body ?? {}) as Record<string, unknown>;
+      // Only the owning NGO may edit campaign metadata.
+      const { role, address } = actorAddress(actorOf(req, body), 'ngo');
+      if (role !== 'ngo') throw new ActionError('Only the NGO identity can edit campaign metadata.', 403);
+      const row = getCampaignRow(id);
+      if (!row) return reply.code(404).send({ error: 'Campaign not found' });
+      if (row.ngo !== address) throw new ActionError('This campaign belongs to a different NGO.', 403);
+      const meta: CampaignMetaDTO = {
+        title: String(body.title ?? '').trim(),
+        summary: String(body.summary ?? '').trim(),
+        location: String(body.location ?? '').trim(),
+        category: String(body.category ?? '').trim(),
+        imageUrl: String(body.imageUrl ?? '').trim(),
+        ngoName: String(body.ngoName ?? '').trim(),
+        milestones: Array.isArray(body.milestones)
+          ? (body.milestones as Array<Record<string, unknown>>).map((m) => ({
+              title: String(m.title ?? '').trim(),
+              description: String(m.description ?? '').trim(),
+              requirement: String(m.requirement ?? '').trim(),
+            }))
+          : [],
+      };
+      if (!meta.title) throw new ActionError('Title is required.');
+      saveCampaignMeta(id, meta);
+      return getCampaignMeta(id) as CampaignMetaDTO;
     } catch (err) {
       return fail(reply, err);
     }

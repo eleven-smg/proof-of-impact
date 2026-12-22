@@ -236,6 +236,19 @@ export interface DonorPortfolioDTO {
   };
 }
 
+export interface AuditorQueueItemDTO {
+  campaignId: number;
+  ngo: string;
+  meta: CampaignMetaDTO;
+  quorum: number;
+  /** Milestones awaiting attestation (status Pending). */
+  pending: MilestoneDTO[];
+  /** Approved tranches whose funds have not vested/released yet. */
+  approvedUnreleased: MilestoneDTO[];
+  /** My current approvals on the pending milestones, for quorum context. */
+  alreadyAttested: number;
+}
+
 export interface HealthDTO {
   ok: boolean;
   network: string;

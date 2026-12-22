@@ -138,7 +138,7 @@ stats() -> GlobalStats
 ## 9. Stellar primitives used
 
 - Soroban smart contract (Rust, `soroban-sdk`), deployed to **testnet**, invoked via `soroban-rpc` (`simulateTransaction` → `sendTransaction` → `getTransaction`).
-- Stellar Asset Contract (SAC) for the donation token: official testnet USDC if obtainable, otherwise a clearly-labelled **Test USDC (demo)** SAC issued by our script (`ASSET_MODE=demo`).
+- Stellar Asset Contract (SAC) for the donation token: official testnet USDC if obtainable, otherwise a clearly-labelled **Test USDC (TUSD)** SAC issued by our script (`ASSET_MODE=demo`).
 - `require_auth` on NGO / donor / auditor; `Address` role separation across distinct testnet keypairs.
 - Contract events as the indexer's source of truth; Horizon/Stellar Expert links for humans.
 - TTL extension for long-lived campaigns.
@@ -163,7 +163,7 @@ OUT (→ `BACKLOG.md`): matching pool / quadratic funding, impact NFTs, MCP tool
 
 | Risk | Fallback |
 |---|---|
-| Official testnet USDC not obtainable | Deploy `Test USDC (demo)` SAC via script; `ASSET_MODE` switch; never called official |
+| Official testnet USDC not obtainable | Deploy `Test USDC (TUSD)` SAC via script; `ASSET_MODE` switch; never called official |
 | Rust wasm build/toolchain blocks | Repo-local rustup toolchain (already provisioned); if deploy still blocked, keep tested source + deploy minimal contract; never fake a tx |
 | No wallet extension in judge's browser | Server-side demo signer with distinct testnet role keys; signed txs are real, keys are testnet-only |
 | IPFS unavailable | Local evidence store + on-chain SHA-256; hash verification UI |

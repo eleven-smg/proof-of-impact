@@ -81,3 +81,36 @@ Newest first. Each entry: what shipped, evidence (tests/tx), next.
 - P4-T1 acceptance: NGO can login and see own campaigns, campaign CRUD operations work, milestone status tracking is accurate, evidence submission with file upload works, attest flow (approve/reject) respects quorum, refunds accessible to donors, donor portfolio shows donation history, CSV export produces valid file, metadata JSON store CRUD works
 
 Next: P4-T1 NGO console completion + P4-T2 auditor console implementation.
+
+## 2026-12-22 · P1 deploy LANDED + P4-T1 backend verified (real testnet evidence)
+
+**Campaign contract deployed to testnet (the win condition's first leg):**
+- Contract ID: `CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL`
+- Upload tx: `cd1d625735cb06241bd6bcad189ea3f64030147ebfbfa080a77c05de69d5146b`
+- Deploy tx: `9c52de1dd91c4b69638c49e6ea840265340df57017c8236d02bc8e0db481720a` — Horizon `successful:true` (2026-12-22T20:36:27Z)
+- WASM SHA-256: `f629d9f564810f57c3b1f23335fcac5226a429b5b9cbac5b5edc1d37a1036489`
+- Root cause of earlier `TxSorobanInvalid` failures: blind CLI retries mangled the network passphrase/URL quoting. The SDK path (`scripts/deploy.ts` → `deployer.ts`, upload + `createCustomContract` + poll) submits correctly. Logged as DECISIONS D12.
+
+**Demo token re-issued under symbol TUSD ("Test USDC (TUSD)"):**
+- SAC: `CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH`
+- SAC deploy tx: `04d04624c6091a85b3f677ab3c5001f6cb1561453acb819dcf46a6bff772455e` — Horizon `successful:true`
+- Issuer/deployer: `GBADTUTCW3LQ5NFD72HN6AUCOYWHFIM3OVXX5B5UBRVDWDB6N3EY75U7`
+- Renamed TUSDC → TUSD across config.ts, deploy.ts, .env, seed-evidence.ts, MAP.md, DECISIONS.md, DEPLOYMENTS.md. Added `--token-only` flag to `scripts/deploy.ts` so the token can be re-issued without touching the contract.
+- Known demo-setup item: minting to donor/ngo needs a trustline first (SAC `mint` → Error #13 otherwise). Does not affect deploy/issuance. Logged as DECISIONS D14.
+
+**Contract unit tests now actually run on this machine:**
+- `cargo test -p campaign --target x86_64-pc-windows-gnu --lib` — the `--lib` flag skips the cdylib (DLL) link that hit the GNU ld "export ordinal too large: 84588" limit. Native test binary links fine. (DECISIONS D13.)
+- First real run: 34 pass / 9 fail. Fixed a test-harness bug: `World::escrow()` called `env.current_contract_address()` in host context ("Current context has no contract ID"); now stores the registered contract address.
+- Second run: 41 pass / 2 fail. Both remaining failures were wrong test expectations (contract behavior is correct): `release_twice_fails` now uses two milestones so the campaign stays Active and the second release hits `AlreadyReleased`; `release_waits_for_vesting_then_succeeds` now asserts `available == 0` right after the release (remaining 40 still unvested at t0+600) and checks full vesting at t0+1000 with `MilestoneNotApproved` gating.
+- **Final run: `test result: ok. 43 passed; 0 failed`** — the full contract suite is green on this machine via `cargo test -p campaign --target x86_64-pc-windows-gnu --lib`.
+
+**P4-T1 + P4-T2 backend landed:**
+- NGO console API: `/api/ngo/campaigns` (ownership-scoped), metadata CRUD `GET/PUT /api/campaigns/:id/meta` with NGO-ownership + title validation.
+- Auditor console API (P4-T2 slice): `GET /api/auditor/queue` — active campaigns where the caller is on the auditor panel, with Pending milestones (+ embedded evidence), Approved-unreleased tranches, quorum, and the caller's existing approvals; 403 for non-auditor actors. Quorum approve/release, reject→resubmit, max-attempts→Failed, no-funds-move-on-rejection and completion-event behavior are covered by the green contract suite.
+- Backend API tests: **22/22 green** (`node --test "test/*.test.ts"`), including the three new auditor-queue tests. `tsc --noEmit` clean for backend, web and shared.
+
+**P4-T1 backend verified:**
+- `tsc --noEmit` clean for backend, web, shared.
+- 19/19 API tests green (`apps/backend/test/api.test.ts`): NGO-scoped campaign list, ownership enforcement, metadata CRUD + 403s, donor portfolio, CSV export, 404/400 handling.
+- Fixed `BASE_FEE` type (SDK wants a string), `listCampaignRows` SQL (WHERE before ORDER BY), web `request()` body typing.
+- Backend test script fixed: `node --test "test/*.test.ts"` (the `node --test test/` directory form fails on this Node version).

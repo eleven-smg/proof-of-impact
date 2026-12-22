@@ -40,3 +40,6 @@ Thumbs.db
 # misc
 .wrangler/
 .turbo/
+
+# soroban test snapshots (regenerable)
+test_snapshots/

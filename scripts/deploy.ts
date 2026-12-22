@@ -26,6 +26,9 @@ import {
 
 const args = new Set(process.argv.slice(2));
 const FORCE = args.has('--force');
+// --token-only: redeploy/replace the demo token SAC but keep the existing
+// campaign contract (used to re-issue the token under a corrected symbol).
+const TOKEN_ONLY = args.has('--token-only');
 const WASM = path.join(REPO_ROOT, 'contracts/target/wasm32v1-none/release/campaign.wasm');
 const OPT_WASM = path.join(REPO_ROOT, 'contracts/target/wasm32v1-none/release/campaign.optimized.wasm');
 
@@ -90,12 +93,12 @@ async function main() {
   // 3. token
   const env = readEnvFile();
   const assetMode = (env.ASSET_MODE ?? process.env.ASSET_MODE ?? 'demo') as 'demo' | 'official';
-  const symbol = env.TOKEN_SYMBOL ?? 'TUSDC';
+  const symbol = env.TOKEN_SYMBOL ?? 'TUSD';
   const issuer = keypair('deployer');
   let tokenId = env.TOKEN_ID ?? '';
   let tokenTx: string | null = null;
 
-  if (FORCE) tokenId = '';
+  if (FORCE || TOKEN_ONLY) tokenId = '';
 
   if (!tokenId) {
     if (assetMode === 'official') {
@@ -130,7 +133,7 @@ async function main() {
   }
 
   // 5. contract
-  let contractId = FORCE ? '' : (env.CONTRACT_ID ?? '');
+  let contractId = FORCE && !TOKEN_ONLY ? '' : (env.CONTRACT_ID ?? '');
   let deployInfo: { wasmHash: string; uploadTxHash: string; deployTxHash: string } | null = null;
   if (!contractId) {
     const wasmPath = fs.existsSync(OPT_WASM) ? OPT_WASM : WASM;
@@ -234,7 +237,7 @@ function writeDeploymentsMd(d: DeployRecord) {
     '',
     '## Donation token',
     '',
-    `Asset mode: **${d.assetMode}** — ${d.assetMode === 'demo' ? `demo token \`${d.tokenSymbol}\` ("Test USDC (demo)"), NOT official USDC.` : 'official token configured via TOKEN_ID.'}`,
+    `Asset mode: **${d.assetMode}** — ${d.assetMode === 'demo' ? `demo token \`${d.tokenSymbol}\` ("Test USDC (TUSD)"), NOT official USDC.` : 'official token configured via TOKEN_ID.'}`,
     '',
     '| Field | Value |',
     '|---|---|',

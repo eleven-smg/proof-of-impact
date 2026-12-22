@@ -26,7 +26,7 @@ export const config = {
   network: process.env.NETWORK ?? 'testnet',
   contractId: process.env.CONTRACT_ID ?? '',
   tokenId: process.env.TOKEN_ID ?? '',
-  tokenSymbol: process.env.TOKEN_SYMBOL ?? 'TUSDC',
+  tokenSymbol: process.env.TOKEN_SYMBOL ?? 'TUSD',
   tokenDecimals: Number(process.env.TOKEN_DECIMALS ?? 7),
   assetMode: (process.env.ASSET_MODE ?? 'demo') as 'demo' | 'official',
   dataDir,

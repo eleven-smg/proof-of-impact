@@ -24,6 +24,10 @@ fn h32(env: &Env, seed: u8) -> BytesN<32> {
 struct World {
     env: Env,
     client: CampaignContractClient<'static>,
+    /// The registered campaign contract's own address. The test harness runs
+    /// in host context, so `env.current_contract_address()` is NOT available
+    /// here — store the address from `env.register` instead.
+    campaign: Address,
     token: token::Client<'static>,
     token_admin: token::StellarAssetClient<'static>,
     token_id: Address,
@@ -61,6 +65,7 @@ fn setup() -> World {
     World {
         env,
         client,
+        campaign: contract_id,
         token,
         token_admin,
         token_id,
@@ -122,8 +127,7 @@ impl World {
     }
 
     fn escrow(&self) -> i128 {
-        self.token
-            .balance(&self.env.current_contract_address())
+        self.token.balance(&self.campaign)
     }
 
     fn ms(&self, id: &u64, idx: u32) -> Milestone {
@@ -492,11 +496,15 @@ fn max_attempts_fails_campaign_and_opens_refunds() {
 #[test]
 fn release_twice_fails() {
     let w = setup();
-    let id = w.create(&[amt(100)], 2, 3);
+    // two milestones: releasing #0 leaves the campaign Active, so the second
+    // release attempt hits the milestone-level AlreadyReleased guard
+    let id = w.create(&[amt(50), amt(50)], 2, 3);
     w.fund(&w.donor, amt(100));
     w.client.donate(&id, &w.donor, &amt(100));
     w.submit(&id, 0);
     w.approve_both(&id, 0);
+    // quorum reached -> milestone 0 auto-released on attest
+    assert_eq!(w.ms(&id, 0).status, MilestoneStatus::Released);
     let res = w.client.try_release(&id, &0);
     assert_eq!(res, Err(Ok(Error::AlreadyReleased)));
 }
@@ -596,8 +604,15 @@ fn release_waits_for_vesting_then_succeeds() {
     assert_eq!(w.client.release(&id, &0), true);
     assert_eq!(w.ms(&id, 0).status, MilestoneStatus::Released);
     assert_eq!(w.bal(&w.ngo), amt(60));
-    // second tranche still locked behind verification
+    // right after the release nothing else is available: the remaining 40 of
+    // the stream is still unvested (available = deposited - released - unvested)
+    assert_eq!(w.client.available(&id), amt(0));
+    // once the stream fully vests the second tranche's funds show up, but the
+    // milestone stays locked behind verification until submitted + attested
+    set_time(&w, w.t0 + 1000);
     assert_eq!(w.client.available(&id), amt(40));
+    let res = w.client.try_release(&id, &1);
+    assert_eq!(res, Err(Ok(Error::MilestoneNotApproved)));
 }
 
 #[test]
