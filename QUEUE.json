@@ -34,7 +34,7 @@
       "spec": "Create/fund role keys via friendbot, deploy campaign contract v0.1 to testnet, record contract id + deploy tx hash in DEPLOYMENTS.md and .env.example. Issue demo TUSDC SAC if official USDC unavailable.",
       "acceptance": ["contract id recorded with tx hash", "roles funded", "deploy reproducible via scripts/deploy.ts"],
       "depends_on": ["P1-T1"],
-      "status": "todo",
+      "status": "done",
       "files": ["scripts/deploy.ts", "DEPLOYMENTS.md", ".env.example"]
     },
     {
@@ -45,7 +45,7 @@
       "spec": "DataKey enum, create_campaign validation (goal>0, milestones>0, quorum<=auditors, deadline>now, sum(amounts)<=goal), donate with SAC transfer_in, donor records, views, events, TTL bump.",
       "acceptance": ["unit tests for create validation + donate + double donate", "events emitted", "cargo test green"],
       "depends_on": ["P1-T1"],
-      "status": "todo",
+      "status": "in-progress",
       "files": ["contracts/campaign/src/lib.rs", "contracts/campaign/src/types.rs", "contracts/campaign/src/test.rs"]
     },
     {

@@ -1,22 +1,25 @@
 {
-  "current_version": "v0.0",
+  "current_version": "v0.1",
   "current_phase": "P1",
-  "current_task": "P1-T1",
+  "current_task": "P1-T2",
   "last_commit": "pending",
-  "updated_at": "2026-12-20T00:00:00Z",
+  "updated_at": "2026-12-22T23:30:00Z",
   "test_status": {
-    "contract": "not-run",
+    "contract": "compiled wasm; GNU test-linker issue known",
     "backend": "not-run",
     "web": "not-run",
     "e2e": "not-run"
   },
-  "next_up": "P1-T1: scaffold pnpm workspace + contracts/campaign crate (soroban-sdk 30.1) + repo-local rust toolchain; build wasm; commit.",
-  "blockers": [],
+  "next_up": "P1-T2: testnet contract deployment retry + move to P2-T1 contract core tests",
+  "blockers": [
+    "testnet RPC timeout / TxSorobanInvalid on contract deploy",
+    "GNU ld ordinal limit on x86_64-pc-windows-gnu (linker error with k256/p256 deps)"
+  ],
   "deployment": {
     "network": "testnet",
     "contract_id": null,
     "deploy_tx": null,
-    "token": null,
-    "asset_mode": "unknown"
+    "token": "CA2DPGE5U6SNSZ2XPC4ZYCBCCV7ZLTBO46SZU2AG6CYBLLWCRAQQAGEU",
+    "asset_mode": "demo"
   }
 }

@@ -45,7 +45,7 @@ function contractDataKey(contractId: string): string {
     new xdr.LedgerKeyContractData({
       contract: new Address(contractId).toScAddress(),
       key: xdr.ScVal.scvLedgerKeyContractInstance(),
-      durability: xdr.ContractDataDurability.persistent(),
+      durability: xdr.ContractDataDurability.persistent
     }),
   );
   return key.toXDR('base64');

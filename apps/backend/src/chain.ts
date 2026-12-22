@@ -1,6 +1,5 @@
 import {
   Address,
-  BASE_FEE,
   Contract,
   Keypair,
   TransactionBuilder,
@@ -9,6 +8,12 @@ import {
   scValToNative,
   xdr,
 } from '@stellar/stellar-sdk';
+
+// Override the SDK's default BASE_FEE (100) to avoid fee overflow when
+// many operations are packed into a single transaction (e.g. deploy + mint).
+// The SDK sets this to 100 by default, but with 20+ operations in deployment
+// scripts, the total fee (BASE_FEE * ops + resourceFee) can exceed uint32 max.
+export const BASE_FEE = 10000;
 import { config } from './config.ts';
 import { keypair } from './signer.ts';
 

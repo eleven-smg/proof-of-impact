@@ -51,18 +51,25 @@ fn setup() -> World {
     env.ledger().with_mut(|l| l.timestamp = 1_000_000);
     let t0 = env.ledger().timestamp();
 
+    let ngo = Address::generate(&env);
+    let donor = Address::generate(&env);
+    let donor2 = Address::generate(&env);
+    let a1 = Address::generate(&env);
+    let a2 = Address::generate(&env);
+    let a3 = Address::generate(&env);
+
     World {
         env,
         client,
         token,
         token_admin,
         token_id,
-        ngo: Address::generate(&env),
-        donor: Address::generate(&env),
-        donor2: Address::generate(&env),
-        a1: Address::generate(&env),
-        a2: Address::generate(&env),
-        a3: Address::generate(&env),
+        ngo,
+        donor,
+        donor2,
+        a1,
+        a2,
+        a3,
         t0,
     }
 }
@@ -119,18 +126,18 @@ impl World {
             .balance(&self.env.current_contract_address())
     }
 
-    fn ms(&self, id: u64, idx: u32) -> Milestone {
-        self.client.get_milestones(&id).get(idx).unwrap()
+    fn ms(&self, id: &u64, idx: u32) -> Milestone {
+        self.client.get_milestones(id).get(idx).unwrap()
     }
 
-    fn submit(&self, id: u64, idx: u32) {
+    fn submit(&self, id: &u64, idx: u32) {
         self.client
-            .submit_evidence(&id, &idx, &self.ngo, &h32(&self.env, 10), &h32(&self.env, 11));
+            .submit_evidence(id, &idx, &self.ngo, &h32(&self.env, 10), &h32(&self.env, 11));
     }
 
-    fn approve_both(&self, id: u64, idx: u32) {
-        self.client.attest(&id, &idx, &self.a1, &true, &h32(&self.env, 20));
-        self.client.attest(&id, &idx, &self.a2, &true, &h32(&self.env, 21));
+    fn approve_both(&self, id: &u64, idx: u32) {
+        self.client.attest(id, &idx, &self.a1, &true, &h32(&self.env, 20));
+        self.client.attest(id, &idx, &self.a2, &true, &h32(&self.env, 21));
     }
 }
 
