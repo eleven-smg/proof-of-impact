@@ -143,8 +143,8 @@
       "spec": "GitHub Actions workflows for build+test+deploy, Dockerfile for Fastify+SQLite backend, automated testnet deployment pipeline.",
       "acceptance": [".github/workflows ci pipeline green", "Docker image builds and runs", "pipeline deploys to testnet automatically"],
       "depends_on": ["P4-T3"],
-      "status": "todo",
-      "files": [".github/workflows/*.yml", "Dockerfile"]
+      "status": "in-progress",
+      "files": [".github/workflows/*.yml", "Dockerfile", ".dockerignore", "apps/backend/scripts/write-ci-keys.mjs"]
     },
     {
       "id": "P6-T1",

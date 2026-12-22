@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+jobs:
+  backend:
+    name: Backend (typecheck + API tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Typecheck (backend + web + shared)
+        run: pnpm -r typecheck
+      - name: Backend API tests
+        run: pnpm --filter @poi/backend test
+
+  contract:
+    name: Contract (unit tests on host target)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32v1-none
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: contracts
+      # Host-target unit tests. NOTE: on Linux/macOS the default host target
+      # links fine; the Windows GNU "export ordinal too large" issue is
+      # Windows-specific (see DECISIONS.md D13) and does not apply here.
+      - name: cargo test -p campaign
+        run: cargo test -p campaign
+        working-directory: contracts
+      # The wasm artifact itself is built + deployed locally with the Stellar
+      # CLI (`pnpm contract:build`, `pnpm deploy`) because soroban-sdk's build
+      # script requires the CLI environment. The deploy workflow covers it.
+
+  docker:
+    name: Docker image builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build backend image
+        run: docker build -t proof-of-impact-backend:${{ github.sha }} .
+      - name: Smoke-run the image
+        run: |
+          docker run -d --name poi -p 8787:8787 -e DATA_DIR=/tmp/data proof-of-impact-backend:${{ github.sha }}
+          for i in $(seq 1 20); do
+            if curl -sf http://localhost:8787/api/health > /dev/null; then echo "health OK"; break; fi
+            sleep 2
+            if [ "$i" = "20" ]; then echo "health check failed"; docker logs poi; exit 1; fi
+          done
+          docker rm -f poi

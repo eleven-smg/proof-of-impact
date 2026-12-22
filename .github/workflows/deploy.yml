@@ -1,0 +1,63 @@
+name: Deploy to testnet
+
+# Manual, auditable deployment pipeline. Never runs on push: testnet deploys
+# must be deliberate. Requires the repository secret STELLAR_DEPLOYER_SECRET
+# (testnet-only deployer account secret key, funded via friendbot).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Build wasm + deploy contract & token
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32v1-none
+
+      - name: Install Stellar CLI (soroban-sdk builds require it)
+        run: cargo install stellar-cli --locked --version 30.1.0
+      - name: Stellar CLI version
+        run: stellar --version
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build contract wasm
+        run: stellar contract build --manifest-path contracts/Cargo.toml --profile release --out-dir contracts/target/wasm32v1-none/release
+
+      - name: Materialize demo keyring from secrets
+        env:
+          STELLAR_DEPLOYER_SECRET: ${{ secrets.STELLAR_DEPLOYER_SECRET }}
+        run: node apps/backend/scripts/write-ci-keys.mjs
+
+      - name: Deploy (token SAC + campaign contract)
+        run: node scripts/deploy.ts
+
+      - name: Collect deployment evidence
+        run: |
+          {
+            echo '## Testnet deployment'
+            echo ''
+            echo '```json'
+            cat data/deploy.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deployment-evidence
+          path: |
+            DEPLOYMENTS.md
+            data/deploy.json

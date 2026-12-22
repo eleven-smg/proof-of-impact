@@ -1,0 +1,18 @@
+# Keep the backend image small and secret-free.
+.git
+.github
+node_modules
+**/node_modules
+contracts
+apps/web
+scripts
+data
+uploads
+*.log
+.env
+.env.*
+coverage
+**/target
+*.md
+!README.md
+.DS_Store

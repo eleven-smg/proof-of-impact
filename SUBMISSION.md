@@ -33,5 +33,10 @@ Donation streams that unlock only when the books, the photos and the auditors ag
 
 ## Known gaps (honest list)
 - Demo-wallet funding (mint to donor/ngo) needs a trustline first — gated for the e2e lifecycle demo (DECISIONS D14).
-- Native contract unit tests need an in-VM or Linux runner on this machine (DECISIONS D13).
+- ~~Native contract unit tests need an in-VM or Linux runner~~ **RESOLVED 2026-12-22:** `cargo test -p campaign --target x86_64-pc-windows-gnu --lib` runs the full suite — **43/43 green** (the ordinal limit only blocks the cdylib/DLL link; DECISIONS D13).
 - Repo not yet public; demo video not yet recorded.
+
+## Human-only items (need the repo owner)
+1. **Push the repo to GitHub** and add the `STELLAR_DEPLOYER_SECRET` repo secret (testnet deployer key) so `deploy.yml` can run. The workflows, Dockerfile and CI keys script are written and locally verified; CI-green and docker-build evidence requires the remote.
+2. **Fund the demo wallets** for the e2e lifecycle demo: after push, run the deploy workflow (or locally `pnpm deploy`), then trustline+mint TUSD to donor/ngo (DECISIONS D14).
+3. **Record the demo video** (P8) once the e2e lifecycle runs against the deployed contract.

@@ -10,8 +10,10 @@
     "web": "tsc --noEmit clean; UI runtime not exercised yet",
     "e2e": "not-run (needs funded demo wallets; see DECISIONS D14 trustline item)"
   },
-  "next_up": "P5-T1: CI/CD (GitHub Actions build+test+deploy workflows) + Dockerfile for the backend; then P6-T1 frontend",
-  "blockers": [],
+  "next_up": "P5-T1 finish (needs GitHub remote + secret for CI verification — human-only, see SUBMISSION.md) or proceed to P6-T1 frontend verification",
+  "blockers": [
+    "P5-T1 verification requires a GitHub remote + STELLAR_DEPLOYER_SECRET repo secret (human-only: push + secret setup). Workflows/Dockerfile/CI-keys script are written; YAML linted; keys script + contract-test script verified locally."
+  ],
   "resolved_blockers": [
     "testnet TxSorobanInvalid on deploy — root cause was CLI passphrase/URL quoting in blind retries; SDK deploy path (scripts/deploy.ts) succeeded (DECISIONS D12)",
     "GNU ld 'export ordinal too large: 84588' — only affects the cdylib (DLL) link; `cargo test --lib` links the test binary fine and the full suite is green (DECISIONS D13)"

@@ -116,6 +116,15 @@ Next: P4-T1 NGO console completion + P4-T2 auditor console implementation.
 - Six new API tests (prefix search, exact 64-hex search, empty match, malformed hash, status filter + invalid status, combined filters). **Backend suite now 28/28 green**, tsc clean.
 - P4-T3 acceptance: public list ✓, detail with metadata+milestones+evidence ✓, CSV export ✓ (tested), metadata searchable by hash ✓.
 
+## 2026-12-23 · P5-T1 — CI/CD + Docker (artifacts complete; GitHub-side verification pending)
+
+- `.github/workflows/ci.yml` — three jobs: backend (pnpm install → `pnpm -r typecheck` → 28 API tests), contract (`cargo test -p campaign` on Linux host — the Windows ordinal-limit issue does not apply there), docker (image build + health smoke-run). YAML linted with pyyaml.
+- `.github/workflows/deploy.yml` — manual `workflow_dispatch` only (testnet deploys must be deliberate): builds wasm via Stellar CLI, materializes the keyring from the `STELLAR_DEPLOYER_SECRET` repo secret, runs `scripts/deploy.ts`, publishes DEPLOYMENTS.md + deploy.json as artifacts and to the job summary.
+- `Dockerfile` — node:24-slim, corepack/pnpm 11.16, manifest-first dependency layer (`--filter "@poi/backend..."`), runs TypeScript directly via Node type stripping, `/app/data` volume, healthcheck. `.dockerignore` keeps secrets (`data/`, `.env`) and unneeded trees out of the image.
+- `apps/backend/scripts/write-ci-keys.mjs` — CI keyring materializer (deployer from secret, fresh random keys for other roles, never prints secrets). **Verified locally** in a temp dir: 7 roles written, deployer derived correctly.
+- `scripts/contract-test.mjs` — now passes `--lib` so the root `pnpm test:contract` works on Windows too. **Verified: 43/43 green, exit 0.**
+- Honest gaps (human-only, logged in SUBMISSION.md): no GitHub remote exists yet, so "CI pipeline green" and "Docker image builds" cannot be evidenced until the repo is pushed and the deployer secret is set. No Docker on this machine to build the image locally.
+
 **P4-T1 backend verified:**
 - `tsc --noEmit` clean for backend, web, shared.
 - 19/19 API tests green (`apps/backend/test/api.test.ts`): NGO-scoped campaign list, ownership enforcement, metadata CRUD + 403s, donor portfolio, CSV export, 404/400 handling.

@@ -19,7 +19,11 @@ if (process.platform === 'win32') {
   if (installed.status === 0 && /x86_64-pc-windows-gnu/.test(installed.stdout)) target = 'x86_64-pc-windows-gnu';
 }
 
-const cargoArgs = ['test', '-p', 'campaign', ...(target ? ['--target', target] : []), ...args];
+// --lib: run only the library unit tests. On Windows the GNU linker cannot
+// link the cdylib (DLL) test artifact ("export ordinal too large"), and the
+// whole suite lives in the lib anyway (src/test.rs is a #[cfg(test)] module).
+// On Linux/macOS --lib is equivalent for this crate.
+const cargoArgs = ['test', '-p', 'campaign', '--lib', ...(target ? ['--target', target] : []), ...args];
 console.log(`$ cargo ${cargoArgs.join(' ')}`);
 const res = spawnSync('cargo', cargoArgs, { cwd: contracts, stdio: 'inherit', shell: process.platform === 'win32' });
 process.exit(res.status ?? 1);
