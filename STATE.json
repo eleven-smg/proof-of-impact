@@ -1,18 +1,18 @@
 {
   "current_version": "v0.1",
-  "current_phase": "P1",
-  "current_task": "P1-T2",
-  "last_commit": "ef86dbe",
-  "updated_at": "2026-12-23T01:00:00Z",
+  "current_phase": "P2",
+  "current_task": "P2-T2",
+  "last_commit": "b830970",
+  "updated_at": "2026-12-23T02:00:00Z",
   "test_status": {
-    "contract": "compiled wasm; testnet deploy RPC issues noted; P2-T1 tests (43 tests in test.rs)",
+    "contract": "43 tests in test.rs; wasm32v1-none compiles; GNU ld ordinal limit blocker on x86_64-pc-windows-gnu",
     "backend": "not-run",
     "web": "not-run",
     "e2e": "not-run"
   },
-  "next_up": "P2-T1: contract core test verification + P2-T2 milestone lifecycle",
+  "next_up": "P2-T2: milestone lifecycle + auditor quorum + release; then P3-T1 backend scaffold",
   "blockers": [
-    "testnet RPC timeout / TxSorobanInvalid on contract deploy",
+    "testnet RPC timeout / TxSorobanInvalid on contract deploy (CLI passphrase parsing)",
     "GNU ld ordinal limit on x86_64-pc-windows-gnu (linker error with k256/p256 deps)"
   ],
   "deployment": {
