@@ -2,7 +2,7 @@
   "project": "proof-of-impact",
   "sprint": "Stellar Hacks: Full Orbit — Proof of Impact",
   "deadline_utc": "2026-12-29T20:00:00Z",
-  "updated_at": "2026-12-24T00:00:00Z",
+  "updated_at": "2026-12-24T22:00:00Z",
   "tasks": [
     {
       "id": "P0-T1",
@@ -66,8 +66,29 @@
       "title": "Streams + vesting math + available-balance gating",
       "spec": "stream_donate (total>0, duration>0), linear vesting, vested() view, available() = one_time + vested - released - refunded; release requires available>=amount. Tests for vesting boundaries and gating.",
       "depends_on": ["P2-T2"],
-      "status": "in-progress",
+      "status": "done",
       "files": ["contracts/campaign/src/lib.rs", "contracts/campaign/src/test.rs"]
+    },
+    {
+      "id": "P3-T1",
+      "phase": "P3",
+      "version": "v0.3",
+      "title": "Backend scaffold: Fastify + node:sqlite + config + stellar client",
+      "spec": "apps/backend with typed config (env), sqlite schema/migrations, soroban RPC client wrapper (simulate/send/poll), health endpoint, structured logging.",
+      "acceptance": ["pnpm --filter backend dev boots", "GET /health returns chain status", "schema created"],
+      "depends_on": ["P2-T3"],
+      "status": "in-progress",
+      "files": ["apps/backend/src/index.ts", "apps/backend/src/db.ts", "apps/backend/src/chain.ts", "apps/backend/src/config.ts"]
+    },
+    {
+      "id": "P3-T2",
+      "phase": "P3",
+      "version": "v0.3",
+      "title": "Event indexer + contract state sync",
+      "spec": "Poll getEvents from cursor, decode campaign/donation/stream/evidence/attest/release/refund events, upsert rows, cursor persistence, /api/sync endpoint, backfill.",
+      "depends_on": ["P3-T1"],
+      "status": "todo",
+      "files": ["apps/backend/src/indexer.ts", "apps/backend/src/events.ts"]
     }
   ]
 }

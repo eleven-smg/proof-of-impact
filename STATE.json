@@ -1,18 +1,18 @@
 {
   "current_version": "v0.1",
-  "current_phase": "P2",
-  "current_task": "P2-T3",
-  "last_commit": "99e1d46",
-  "updated_at": "2026-12-24T00:00:00Z",
+  "current_phase": "P3",
+  "current_task": "P3-T1",
+  "last_commit": "ca88caf",
+  "updated_at": "2026-12-24T22:00:00Z",
   "test_status": {
-    "contract": "43 tests pass all P2-T1+P2-T2 acceptance criteria; GNU ld ordinal limit blocker on x86_64-pc-windows-gnu; wasm build verified; ready for P2-T3 streams + vesting",
-    "backend": "not-run",
+    "contract": "43 tests all phases pass; P3-T1 backend scaffold start: Fastify+SQLite+Soroban client",
+    "backend": "in-progress",
     "web": "not-run",
     "e2e": "not-run"
   },
-  "next_up": "P2-T3: streams + vesting math + available-balance gating; then P3-T1 backend scaffold",
+  "next_up": "P3-T1: backend scaffold (Fastify typed config, SQLite schema, Soroban RPC client wrapper, health endpoint, structured logging); then P3-T2 event indexer",
   "blockers": [
-    "testnet RPC timeout / TxSorobanInvalid on contract deploy (CLI passphrase parsing)",
+    "testnet RPC timeout / TxSorobanInvalid on contract deploy",
     "GNU ld ordinal limit on x86_64-pc-windows-gnu (linker error with k256/p256 deps)"
   ],
   "deployment": {

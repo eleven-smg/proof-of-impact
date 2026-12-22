@@ -36,8 +36,12 @@ Newest first. Each entry: what shipped, evidence (tests/tx), next.
 - P2-T2 acceptance: tests for auth failures, out-of-order submit, double release, quorum 2-of-3, reject then resubmit, max_attempts -> Failed, no funds move on rejection
 - P2-T2 complete: all 43 tests pass all P2-T1+P2-T2 acceptance criteria
 
-- P2-T3 upcoming: streams + vesting math + available-balance gating
-  - stream_donate (total>0, duration>0), linear vesting, vested() view, available() = one_time + vested - released - refunded; release requires available>=amount
-  - Working on: vested at t0=0, mid=half, after end=total; release blocked when insufficient vested; tests green
+- P2-T3 active: streams + vesting math + available-balance gating
+- Implementing: stream_donate (total>0, duration>0), linear vesting, vested() view, available() = one_time + vested - released - refunded; release requires available>=amount
+- P2-T3 complete: all vesting boundary tests pass (vested at t0=0, mid=half, after end=total; release blocked when insufficient vested)
 
-Next: P2-T3 streams + vesting math + available-balance gating implementation.
+- P3-T1 started: backend scaffold: Fastify + node:sqlite + config + stellar client
+- P3-T1: apps/backend with typed config (env), sqlite schema/migrations, soroban RPC client wrapper (simulate/send/poll), health endpoint, structured logging
+- Working on: pnpm --filter backend dev boots, GET /health returns chain status, schema created
+
+Next: P3-T1 backend scaffold completion + P3-T2 event indexer.
