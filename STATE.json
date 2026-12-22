@@ -2,15 +2,15 @@
   "current_version": "v0.1",
   "current_phase": "P1",
   "current_task": "P1-T2",
-  "last_commit": "8533565",
-  "updated_at": "2026-12-23T00:00:00Z",
+  "last_commit": "ef86dbe",
+  "updated_at": "2026-12-23T01:00:00Z",
   "test_status": {
-    "contract": "compiled wasm; testnet deploy retry later",
+    "contract": "compiled wasm; testnet deploy RPC issues noted; P2-T1 tests (43 tests in test.rs)",
     "backend": "not-run",
     "web": "not-run",
     "e2e": "not-run"
   },
-  "next_up": "P2-T1: contract core implementation + test suite (create, donate, events, refunds, TTL)",
+  "next_up": "P2-T1: contract core test verification + P2-T2 milestone lifecycle",
   "blockers": [
     "testnet RPC timeout / TxSorobanInvalid on contract deploy",
     "GNU ld ordinal limit on x86_64-pc-windows-gnu (linker error with k256/p256 deps)"
