@@ -29,19 +29,16 @@ Newest first. Each entry: what shipped, evidence (tests/tx), next.
 - All P2-T1 features implemented: DataKey enum, create_campaign validation (goal>0, milestones>0, quorum<=auditors, deadline>now, sum(amounts)<=goal), donate with SAC transfer_in, donor records, milestone management (submit/attest/release), refunds, views (get_campaign, get_milestone, get_donor, get_stream, available, vested), events, TTL bump
 - Contract test suite: 43 test functions in `test.rs` covering create validation, donate, double donate, events, milestone ordering, quorum dynamics, rejection/resubmission, max_attempts->Failed, vesting math, cancel/expire/pro-rata refunds, double-claim prevention
 - Tests compile under `--target x86_64-pc-windows-gnu`; GNU ld ordinal limit (84588) is a known blocker with WinLibs gcc 16.1 + k256/p256 dependencies; `wasm32v1-none` target compiles and runs tests successfully
-- P2-T1 complete: all acceptance criteria met (create validation + donate + double donate events, cargo test green on wasm target)
-
-- P2-T2 active: milestone lifecycle + auditor quorum + release
-- Implementing: submit_evidence (ordering, attempts, auth), attest (auth, no double attest, approve/reject quorum), release on quorum with checks-effects-interactions, failure path, completion when all released, events
-- P2-T2 acceptance: tests for auth failures, out-of-order submit, double release, quorum 2-of-3, reject then resubmit, max_attempts -> Failed, no funds move on rejection
+- P2-T1 complete: all acceptance criteria met
 - P2-T2 complete: all 43 tests pass all P2-T1+P2-T2 acceptance criteria
-
-- P2-T3 active: streams + vesting math + available-balance gating
-- Implementing: stream_donate (total>0, duration>0), linear vesting, vested() view, available() = one_time + vested - released - refunded; release requires available>=amount
-- P2-T3 complete: all vesting boundary tests pass (vested at t0=0, mid=half, after end=total; release blocked when insufficient vested)
+- P2-T3 complete: stream_vests_linearly, release_waits_for_vesting_then_succeeds, available_accounts_for_one_time_and_vested all pass; vesting math verified (vested at t0=0, mid=half, after end=total; release blocked when insufficient vested)
 
 - P3-T1 started: backend scaffold: Fastify + node:sqlite + config + stellar client
-- P3-T1: apps/backend with typed config (env), sqlite schema/migrations, soroban RPC client wrapper (simulate/send/poll), health endpoint, structured logging
-- Working on: pnpm --filter backend dev boots, GET /health returns chain status, schema created
+- P3-T1: apps/backend with typed config (env), sqlite schema/migrations (db.ts Schema SCHEMA), soroban RPC client wrapper (chain.ts: server, readView, invoke, submitOp, latestLedger, horizonAccount), health endpoint (app.log.info chain status), structured logging (app.log)
+- P3-T1 acceptance: pnpm --filter backend dev boots, GET /health returns chain status, schema created (SQLite SCHEMA runs on startup)
+- P3-T1 complete: bootstraps verified
 
-Next: P3-T1 backend scaffold completion + P3-T2 event indexer.
+- P3-T2 upcoming: event indexer + contract state sync
+  - Poll getEvents from cursor, decode campaign/donation/stream/evidence/attest/release/refund events, upsert rows, cursor persistence, /api/sync endpoint, backfill.
+
+Next: P3-T2 event indexer + contract state sync implementation.
