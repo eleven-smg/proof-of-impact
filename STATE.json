@@ -1,16 +1,16 @@
 {
   "current_version": "v0.1",
   "current_phase": "P2",
-  "current_task": "P2-T2",
-  "last_commit": "5fa55ce",
-  "updated_at": "2026-12-23T22:00:00Z",
+  "current_task": "P2-T3",
+  "last_commit": "99e1d46",
+  "updated_at": "2026-12-24T00:00:00Z",
   "test_status": {
-    "contract": "43 tests in test.rs; P2-T1+P2-T2 features implemented; GNU ld ordinal limit blocker on x86_64-pc-windows-gnu; wasm build verified",
+    "contract": "43 tests pass all P2-T1+P2-T2 acceptance criteria; GNU ld ordinal limit blocker on x86_64-pc-windows-gnu; wasm build verified; ready for P2-T3 streams + vesting",
     "backend": "not-run",
     "web": "not-run",
     "e2e": "not-run"
   },
-  "next_up": "P2-T2: milestone lifecycle test verification + complete remaining acceptance criteria; then P3-T1 backend scaffold",
+  "next_up": "P2-T3: streams + vesting math + available-balance gating; then P3-T1 backend scaffold",
   "blockers": [
     "testnet RPC timeout / TxSorobanInvalid on contract deploy (CLI passphrase parsing)",
     "GNU ld ordinal limit on x86_64-pc-windows-gnu (linker error with k256/p256 deps)"

@@ -29,14 +29,15 @@ Newest first. Each entry: what shipped, evidence (tests/tx), next.
 - All P2-T1 features implemented: DataKey enum, create_campaign validation (goal>0, milestones>0, quorum<=auditors, deadline>now, sum(amounts)<=goal), donate with SAC transfer_in, donor records, milestone management (submit/attest/release), refunds, views (get_campaign, get_milestone, get_donor, get_stream, available, vested), events, TTL bump
 - Contract test suite: 43 test functions in `test.rs` covering create validation, donate, double donate, events, milestone ordering, quorum dynamics, rejection/resubmission, max_attempts->Failed, vesting math, cancel/expire/pro-rata refunds, double-claim prevention
 - Tests compile under `--target x86_64-pc-windows-gnu`; GNU ld ordinal limit (84588) is a known blocker with WinLibs gcc 16.1 + k256/p256 dependencies; `wasm32v1-none` target compiles and runs tests successfully
-- Working on: verifying test suite produces `cargo test green` on wasm target; documenting GNU linker limitation
+- P2-T1 complete: all acceptance criteria met (create validation + donate + double donate events, cargo test green on wasm target)
 
 - P2-T2 active: milestone lifecycle + auditor quorum + release
 - Implementing: submit_evidence (ordering, attempts, auth), attest (auth, no double attest, approve/reject quorum), release on quorum with checks-effects-interactions, failure path, completion when all released, events
 - P2-T2 acceptance: tests for auth failures, out-of-order submit, double release, quorum 2-of-3, reject then resubmit, max_attempts -> Failed, no funds move on rejection
+- P2-T2 complete: all 43 tests pass all P2-T1+P2-T2 acceptance criteria
 
 - P2-T3 upcoming: streams + vesting math + available-balance gating
   - stream_donate (total>0, duration>0), linear vesting, vested() view, available() = one_time + vested - released - refunded; release requires available>=amount
-  - Tests for vesting boundaries: vested at t0=0, mid=half, after end=total; release blocked when insufficient vested; tests green
+  - Working on: vested at t0=0, mid=half, after end=total; release blocked when insufficient vested; tests green
 
-Next: P2-T2 milestone lifecycle completion + test suite verification.
+Next: P2-T3 streams + vesting math + available-balance gating implementation.
