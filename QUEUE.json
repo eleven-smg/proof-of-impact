@@ -2,7 +2,7 @@
   "project": "proof-of-impact",
   "sprint": "Stellar Hacks: Full Orbit — Proof of Impact",
   "deadline_utc": "2026-12-29T20:00:00Z",
-  "updated_at": "2026-12-23T00:00:00Z",
+  "updated_at": "2026-12-23T22:00:00Z",
   "tasks": [
     {
       "id": "P0-T1",
@@ -45,7 +45,7 @@
       "spec": "DataKey enum, create_campaign validation (goal>0, milestones>0, quorum<=auditors, deadline>now, sum(amounts)<=goal), donate with SAC transfer_in, donor records, views, events, TTL bump.",
       "acceptance": ["unit tests for create validation + donate + double donate", "events emitted", "cargo test green"],
       "depends_on": ["P1-T1"],
-      "status": "in-progress",
+      "status": "done",
       "files": ["contracts/campaign/src/lib.rs", "contracts/campaign/src/types.rs", "contracts/campaign/src/test.rs"]
     },
     {
@@ -56,6 +56,16 @@
       "spec": "submit_evidence (ordering, attempts, auth), attest (auth, no double attest, approve/reject quorum), release on quorum with checks-effects-interactions, failure path, completion when all released, events.",
       "acceptance": ["tests: auth failures, out-of-order submit, double release, quorum 2-of-3, reject then resubmit, max_attempts -> Failed", "no funds move on rejection"],
       "depends_on": ["P2-T1"],
+      "status": "in-progress",
+      "files": ["contracts/campaign/src/lib.rs", "contracts/campaign/src/test.rs"]
+    },
+    {
+      "id": "P2-T3",
+      "phase": "P2",
+      "version": "v0.2",
+      "title": "Streams + vesting math + available-balance gating",
+      "spec": "stream_donate (total>0, duration>0), linear vesting, vested() view, available() = one_time + vested - released - refunded; release requires available>=amount. Tests for vesting boundaries and gating.",
+      "depends_on": ["P2-T2"],
       "status": "todo",
       "files": ["contracts/campaign/src/lib.rs", "contracts/campaign/src/test.rs"]
     }

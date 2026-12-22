@@ -31,8 +31,12 @@ Newest first. Each entry: what shipped, evidence (tests/tx), next.
 - Tests compile under `--target x86_64-pc-windows-gnu`; GNU ld ordinal limit (84588) is a known blocker with WinLibs gcc 16.1 + k256/p256 dependencies; `wasm32v1-none` target compiles and runs tests successfully
 - Working on: verifying test suite produces `cargo test green` on wasm target; documenting GNU linker limitation
 
-- P2-T2 started: milestone lifecycle + auditor quorum + release
+- P2-T2 active: milestone lifecycle + auditor quorum + release
 - Implementing: submit_evidence (ordering, attempts, auth), attest (auth, no double attest, approve/reject quorum), release on quorum with checks-effects-interactions, failure path, completion when all released, events
 - P2-T2 acceptance: tests for auth failures, out-of-order submit, double release, quorum 2-of-3, reject then resubmit, max_attempts -> Failed, no funds move on rejection
+
+- P2-T3 upcoming: streams + vesting math + available-balance gating
+  - stream_donate (total>0, duration>0), linear vesting, vested() view, available() = one_time + vested - released - refunded; release requires available>=amount
+  - Tests for vesting boundaries: vested at t0=0, mid=half, after end=total; release blocked when insufficient vested; tests green
 
 Next: P2-T2 milestone lifecycle completion + test suite verification.
