@@ -1,16 +1,16 @@
 {
   "current_version": "v0.4",
-  "current_phase": "P4",
-  "current_task": "P4-T3",
-  "last_commit": "c1584c2",
-  "updated_at": "2026-12-22T22:30:00Z",
+  "current_phase": "P5",
+  "current_task": "P5-T1",
+  "last_commit": "3347232",
+  "updated_at": "2026-12-23T00:30:00Z",
   "test_status": {
     "contract": "43/43 green via `cargo test -p campaign --target x86_64-pc-windows-gnu --lib` (2026-12-22); wasm built with `stellar contract build` and DEPLOYED to testnet",
-    "backend": "22/22 API tests green; tsc --noEmit clean; NGO console + auditor queue + metadata CRUD endpoints live",
+    "backend": "28/28 API tests green; tsc --noEmit clean; NGO console + auditor queue + metadata CRUD + public portal (metadata search, status filters) live",
     "web": "tsc --noEmit clean; UI runtime not exercised yet",
     "e2e": "not-run (needs funded demo wallets; see DECISIONS D14 trustline item)"
   },
-  "next_up": "P4-T3: public portal endpoints (metadata search by hash, public campaign filters); then P5-T1 CI/Docker",
+  "next_up": "P5-T1: CI/CD (GitHub Actions build+test+deploy workflows) + Dockerfile for the backend; then P6-T1 frontend",
   "blockers": [],
   "resolved_blockers": [
     "testnet TxSorobanInvalid on deploy — root cause was CLI passphrase/URL quoting in blind retries; SDK deploy path (scripts/deploy.ts) succeeded (DECISIONS D12)",

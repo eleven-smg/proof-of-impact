@@ -129,11 +129,40 @@ export async function buildApp() {
     }
   });
 
+  const CAMPAIGN_STATUSES = ['Active', 'Completed', 'Failed', 'Cancelled', 'Expired'] as const;
+
   app.get('/api/campaigns', async (req): Promise<CampaignSummaryDTO[]> => {
     const q = req.query as Record<string, string | undefined>;
-    // Public listing supports an optional NGO filter; empty = all campaigns.
+    // Public listing supports optional NGO + status filters; empty = all campaigns.
     const ngo = q.ngo?.trim();
-    return listCampaignRows(ngo || undefined).map((c) => campaignSummary(c));
+    const status = q.status?.trim();
+    if (status && !(CAMPAIGN_STATUSES as readonly string[]).includes(status)) {
+      throw new ActionError(`Invalid status filter. Expected one of: ${CAMPAIGN_STATUSES.join(', ')}.`, 400);
+    }
+    let rows = listCampaignRows(ngo || undefined);
+    if (status) rows = rows.filter((c) => c.status === status);
+    return rows.map((c) => campaignSummary(c));
+  });
+
+  // Public metadata JSON store: find the campaign a metadata hash belongs to
+  // (exact 64-hex match, or a unique prefix of it).
+  app.get('/api/metadata', async (req) => {
+    const q = req.query as Record<string, string | undefined>;
+    const hash = (q.hash ?? '').trim().toLowerCase();
+    if (!/^[0-9a-f]{8,64}$/.test(hash)) {
+      throw new ActionError('Pass ?hash= as 8-64 lowercase hex characters.', 400);
+    }
+    const rows = db()
+      .prepare('SELECT id FROM campaigns WHERE metadata_hash LIKE ? ORDER BY id ASC')
+      .all(`${hash}%`) as Array<{ id: number }>;
+    return {
+      hash,
+      matches: rows.map((r) => ({
+        campaignId: r.id,
+        meta: getCampaignMeta(r.id),
+        explorerUrl: `${config.explorerBase}/contract/${config.contractId}`,
+      })),
+    };
   });
 
   // NGO console dashboard: campaigns owned by the caller's NGO identity.

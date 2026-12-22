@@ -247,6 +247,62 @@ test('GET /api/auditor/queue rejects non-auditor actors', async () => {
   assert.equal(res.statusCode, 403);
 });
 
+// ------------------------------------------------- public portal (P4-T3)
+
+test('GET /api/metadata?hash=<prefix> finds the campaign by metadata hash', async () => {
+  // campaign 1 was seeded with metadata_hash 'a'.repeat(64)
+  const res = await app.inject({ method: 'GET', url: '/api/metadata?hash=aaaaaaaa' });
+  assert.equal(res.statusCode, 200);
+  const body = res.json();
+  assert.equal(body.hash, 'aaaaaaaa');
+  assert.equal(body.matches.length, 1);
+  assert.equal(body.matches[0].campaignId, 1);
+  assert.equal(typeof body.matches[0].meta.title, 'string');
+});
+
+test('GET /api/metadata?hash=<full 64-hex> exact-matches', async () => {
+  const res = await app.inject({ method: 'GET', url: `/api/metadata?hash=${'c'.repeat(64)}` });
+  assert.equal(res.statusCode, 200);
+  const body = res.json();
+  assert.equal(body.matches.length, 1);
+  assert.equal(body.matches[0].campaignId, 3);
+});
+
+test('GET /api/metadata?hash=<no match> returns empty matches', async () => {
+  const res = await app.inject({ method: 'GET', url: '/api/metadata?hash=deadbeef' });
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.json().matches.length, 0);
+});
+
+test('GET /api/metadata rejects malformed or missing hashes', async () => {
+  const bad = await app.inject({ method: 'GET', url: '/api/metadata?hash=zzz' });
+  assert.equal(bad.statusCode, 400);
+  const missing = await app.inject({ method: 'GET', url: '/api/metadata' });
+  assert.equal(missing.statusCode, 400);
+});
+
+test('GET /api/campaigns?status= filters and validates', async () => {
+  const active = await app.inject({ method: 'GET', url: '/api/campaigns?status=Active' });
+  assert.equal(active.statusCode, 200);
+  assert.equal(active.json().length, 3);
+
+  const done = await app.inject({ method: 'GET', url: '/api/campaigns?status=Completed' });
+  assert.equal(done.statusCode, 200);
+  assert.equal(done.json().length, 0);
+
+  const bogus = await app.inject({ method: 'GET', url: '/api/campaigns?status=Bogus' });
+  assert.equal(bogus.statusCode, 400);
+});
+
+test('GET /api/campaigns combines ngo + status filters', async () => {
+  const res = await app.inject({
+    method: 'GET',
+    url: `/api/campaigns?ngo=${encodeURIComponent(ngoAddress)}&status=Active`,
+  });
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.json().length, 2);
+});
+
 test('GET /api/donors/:address returns portfolio with donations and refunds', async () => {
   const res = await app.inject({ method: 'GET', url: `/api/donors/${donorAddress}` });
   assert.equal(res.statusCode, 200);

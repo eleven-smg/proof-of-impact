@@ -109,6 +109,13 @@ Next: P4-T1 NGO console completion + P4-T2 auditor console implementation.
 - Auditor console API (P4-T2 slice): `GET /api/auditor/queue` — active campaigns where the caller is on the auditor panel, with Pending milestones (+ embedded evidence), Approved-unreleased tranches, quorum, and the caller's existing approvals; 403 for non-auditor actors. Quorum approve/release, reject→resubmit, max-attempts→Failed, no-funds-move-on-rejection and completion-event behavior are covered by the green contract suite.
 - Backend API tests: **22/22 green** (`node --test "test/*.test.ts"`), including the three new auditor-queue tests. `tsc --noEmit` clean for backend, web and shared.
 
+## 2026-12-23 · P4-T3 — public portal endpoints
+
+- `GET /api/campaigns?status=<Active|Completed|Failed|Cancelled|Expired>` — validated status filter, combinable with `?ngo=`.
+- `GET /api/metadata?hash=<8-64 hex>` — metadata JSON store search: finds campaigns whose on-chain `metadata_hash` matches (exact or prefix), returns off-chain meta + explorer URL; 400 on malformed/missing hash.
+- Six new API tests (prefix search, exact 64-hex search, empty match, malformed hash, status filter + invalid status, combined filters). **Backend suite now 28/28 green**, tsc clean.
+- P4-T3 acceptance: public list ✓, detail with metadata+milestones+evidence ✓, CSV export ✓ (tested), metadata searchable by hash ✓.
+
 **P4-T1 backend verified:**
 - `tsc --noEmit` clean for backend, web, shared.
 - 19/19 API tests green (`apps/backend/test/api.test.ts`): NGO-scoped campaign list, ownership enforcement, metadata CRUD + 403s, donor portfolio, CSV export, 404/400 handling.
