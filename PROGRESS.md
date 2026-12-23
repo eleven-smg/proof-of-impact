@@ -95,7 +95,7 @@ Next: P4-T1 NGO console completion + P4-T2 auditor console implementation.
 - SAC: `CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH`
 - SAC deploy tx: `04d04624c6091a85b3f677ab3c5001f6cb1561453acb819dcf46a6bff772455e` — Horizon `successful:true`
 - Issuer/deployer: `GBADTUTCW3LQ5NFD72HN6AUCOYWHFIM3OVXX5B5UBRVDWDB6N3EY75U7`
-- Renamed TUSDC → TUSD across config.ts, deploy.ts, .env, seed-evidence.ts, MAP.md, DECISIONS.md, DEPLOYMENTS.md. Added `--token-only` flag to `scripts/deploy.ts` so the token can be re-issued without touching the contract.
+- Renamed the demo asset to TUSD ("Test USDC (TUSD)") across config.ts, deploy.ts, .env, seed-evidence.ts, MAP.md, DECISIONS.md, DEPLOYMENTS.md. Added `--token-only` flag to `scripts/deploy.ts` so the token can be re-issued without touching the contract.
 - Known demo-setup item: minting to donor/ngo needs a trustline first (SAC `mint` → Error #13 otherwise). Does not affect deploy/issuance. Logged as DECISIONS D14.
 
 **Contract unit tests now actually run on this machine:**
