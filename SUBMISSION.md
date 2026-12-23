@@ -20,10 +20,10 @@ Donation streams that unlock only when the books, the photos and the auditors ag
 **Token disclosure:** the donation asset is a clearly-labelled **demo** token, symbol `TUSD`, displayed everywhere as **"Test USDC (TUSD)"**. It is **NOT** official USDC and is issued by our own testnet deployer. `ASSET_MODE=demo`.
 
 ## Links
-- Repo: TBD (local; to be published)
+- Repo: to be published by orchestrator (local clone; see `README.md` for build + run instructions)
 - Live app: local-run — `pnpm install && pnpm dev` (backend `:8787`, web `:5173`); fallback documented in README
 - Contract (testnet): `CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL`
-- Demo video: TBD (recorded in P8)
+- Demo video: script prepared; recording pending (H5)
 
 ## Build status (evidence-based)
 - **Contract:** `campaign` crate compiles to `wasm32v1-none` via `stellar contract build` and is **deployed to testnet** (hashes above). 43 unit tests exist in `contracts/campaign/src/test.rs`; native `cargo test` is blocked by a GNU ld export-ordinal limit on this Windows machine (see DECISIONS D13) — tests to be run via `stellar contract test` / CI Linux.
