@@ -1,5 +1,5 @@
 [workspace]
-members = ["campaign"]
+members = ["campaign", "factory"]
 resolver = "2"
 
 [profile.release]
