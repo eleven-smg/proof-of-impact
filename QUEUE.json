@@ -165,8 +165,8 @@
       "spec": "Extend contract crate to support factory pattern, campaign creation via factory contract, factory-administered quorum and milestones.",
       "acceptance": ["factory contract deploys without ordinal limit issues", "new campaigns created through factory inherit correct params"],
       "depends_on": ["P6-T1"],
-      "status": "in-progress",
-      "files": ["contracts/campaign/src/lib.rs", "contracts/campaign/Cargo.toml", "contracts/factory/src/lib.rs", "contracts/factory/src/test.rs"]
+      "status": "done",
+      "files": ["contracts/campaign/src/lib.rs", "contracts/campaign/Cargo.toml", "contracts/factory/Cargo.toml", "contracts/factory/src/lib.rs"]
     },
     {
       "id": "P8-T1",
