@@ -10,10 +10,22 @@
       "version": "v0.0",
       "title": "North-star map + scope lock",
       "spec": "MAP.md with problem/users/architecture/data model/contract interface/primitives/demo/scope/risks/DoD. DECISIONS.md seeded with D1-D11. BACKLOG.md with explicit non-goals. QUEUE/STATE/PROGRESS/SUBMISSION created.",
-      "acceptance": ["MAP.md exists and covers all 10 sections", "Scope frozen, backlog lists every out-of-scope idea", "DECISIONS.md has rationale for streaming, refunds, quorum, toolchain"],
+      "acceptance": [
+        "MAP.md exists and covers all 10 sections",
+        "Scope frozen, backlog lists every out-of-scope idea",
+        "DECISIONS.md has rationale for streaming, refunds, quorum, toolchain"
+      ],
       "depends_on": [],
       "status": "done",
-      "files": ["MAP.md", "DECISIONS.md", "BACKLOG.md", "QUEUE.json", "STATE.json", "PROGRESS.md", "SUBMISSION.md"]
+      "files": [
+        "MAP.md",
+        "DECISIONS.md",
+        "BACKLOG.md",
+        "QUEUE.json",
+        "STATE.json",
+        "PROGRESS.md",
+        "SUBMISSION.md"
+      ]
     },
     {
       "id": "P1-T1",
@@ -21,10 +33,23 @@
       "version": "v0.1",
       "title": "Repo skeleton + repo-local Rust toolchain + contract crate compiles to wasm",
       "spec": "pnpm workspace (backend, web), contracts/campaign crate with soroban-sdk 30.1, .toolchain setup script, .gitignore, base tsconfig/eslint. `cargo build --target wasm32v1-none --release` produces a wasm.",
-      "acceptance": ["wasm artifact exists", "workspace scripts run", "git initialised with first commit"],
-      "depends_on": ["P0-T1"],
+      "acceptance": [
+        "wasm artifact exists",
+        "workspace scripts run",
+        "git initialised with first commit"
+      ],
+      "depends_on": [
+        "P0-T1"
+      ],
       "status": "done",
-      "files": ["package.json", "pnpm-workspace.yaml", "contracts/campaign/Cargo.toml", "contracts/campaign/src/lib.rs", "scripts/rust-env.ps1", ".gitignore"]
+      "files": [
+        "package.json",
+        "pnpm-workspace.yaml",
+        "contracts/campaign/Cargo.toml",
+        "contracts/campaign/src/lib.rs",
+        "scripts/rust-env.ps1",
+        ".gitignore"
+      ]
     },
     {
       "id": "P1-T2",
@@ -32,10 +57,20 @@
       "version": "v0.1",
       "title": "Testnet identities + demo token + first deploy",
       "spec": "Create/fund role keys via friendbot, deploy campaign contract v0.1 to testnet, record contract id + deploy tx hash in DEPLOYMENTS.md and .env.example. Issue demo TUSD SAC (Test USDC (TUSD)) if official USDC unavailable.",
-      "acceptance": ["contract id recorded with tx hash", "roles funded", "deploy reproducible via scripts/deploy.ts"],
-      "depends_on": ["P1-T1"],
+      "acceptance": [
+        "contract id recorded with tx hash",
+        "roles funded",
+        "deploy reproducible via scripts/deploy.ts"
+      ],
+      "depends_on": [
+        "P1-T1"
+      ],
       "status": "done",
-      "files": ["scripts/deploy.ts", "DEPLOYMENTS.md", ".env.example"]
+      "files": [
+        "scripts/deploy.ts",
+        "DEPLOYMENTS.md",
+        ".env.example"
+      ]
     },
     {
       "id": "P2-T1",
@@ -43,10 +78,20 @@
       "version": "v0.2",
       "title": "Contract core: campaign creation, donations, storage, events, TTL",
       "spec": "DataKey enum, create_campaign validation (goal>0, milestones>0, quorum<=auditors, deadline>now, sum(amounts)<=goal), donate with SAC transfer_in, donor records, views, events, TTL bump.",
-      "acceptance": ["unit tests for create validation + donate + double donate", "events emitted", "cargo test green"],
-      "depends_on": ["P1-T1"],
+      "acceptance": [
+        "unit tests for create validation + donate + double donate",
+        "events emitted",
+        "cargo test green"
+      ],
+      "depends_on": [
+        "P1-T1"
+      ],
       "status": "done",
-      "files": ["contracts/campaign/src/lib.rs", "contracts/campaign/src/types.rs", "contracts/campaign/src/test.rs"]
+      "files": [
+        "contracts/campaign/src/lib.rs",
+        "contracts/campaign/src/types.rs",
+        "contracts/campaign/src/test.rs"
+      ]
     },
     {
       "id": "P2-T2",
@@ -54,10 +99,18 @@
       "version": "v0.2",
       "title": "Milestone lifecycle + auditor quorum + release",
       "spec": "submit_evidence (ordering, attempts, auth), attest (auth, no double attest, approve/reject quorum), release on quorum with checks-effects-interactions, failure path, completion when all released, events.",
-      "acceptance": ["tests: auth failures, out-of-order submit, double release, quorum 2-of-3, reject then resubmit, max_attempts -> Failed", "no funds move on rejection"],
-      "depends_on": ["P2-T1"],
+      "acceptance": [
+        "tests: auth failures, out-of-order submit, double release, quorum 2-of-3, reject then resubmit, max_attempts -> Failed",
+        "no funds move on rejection"
+      ],
+      "depends_on": [
+        "P2-T1"
+      ],
       "status": "done",
-      "files": ["contracts/campaign/src/lib.rs", "contracts/campaign/src/test.rs"]
+      "files": [
+        "contracts/campaign/src/lib.rs",
+        "contracts/campaign/src/test.rs"
+      ]
     },
     {
       "id": "P2-T3",
@@ -65,9 +118,14 @@
       "version": "v0.2",
       "title": "Streams + vesting math + available-balance gating",
       "spec": "stream_donate (total>0, duration>0), linear vesting, vested() view, available() = one_time + vested - released - refunded; release requires available>=amount. Tests for vesting boundaries and gating.",
-      "depends_on": ["P2-T2"],
+      "depends_on": [
+        "P2-T2"
+      ],
       "status": "done",
-      "files": ["contracts/campaign/src/lib.rs", "contracts/campaign/src/test.rs"]
+      "files": [
+        "contracts/campaign/src/lib.rs",
+        "contracts/campaign/src/test.rs"
+      ]
     },
     {
       "id": "P3-T1",
@@ -75,10 +133,21 @@
       "version": "v0.3",
       "title": "Backend scaffold: Fastify + node:sqlite + config + stellar client",
       "spec": "apps/backend with typed config (env), sqlite schema/migrations, soroban RPC client wrapper (simulate/send/poll), health endpoint, structured logging.",
-      "acceptance": ["pnpm --filter backend dev boots", "GET /health returns chain status", "schema created"],
-      "depends_on": ["P2-T3"],
+      "acceptance": [
+        "pnpm --filter backend dev boots",
+        "GET /health returns chain status",
+        "schema created"
+      ],
+      "depends_on": [
+        "P2-T3"
+      ],
       "status": "done",
-      "files": ["apps/backend/src/index.ts", "apps/backend/src/db.ts", "apps/backend/src/chain.ts", "apps/backend/src/config.ts"]
+      "files": [
+        "apps/backend/src/index.ts",
+        "apps/backend/src/db.ts",
+        "apps/backend/src/chain.ts",
+        "apps/backend/src/config.ts"
+      ]
     },
     {
       "id": "P3-T2",
@@ -86,10 +155,19 @@
       "version": "v0.3",
       "title": "Event indexer + contract state sync",
       "spec": "Poll getEvents from cursor, decode campaign/donation/stream/evidence/attest/release/refund events, upsert rows, cursor persistence, /api/sync endpoint, backfill.",
-      "acceptance": ["events from seed reflected in sqlite", "idempotent re-sync", "cursor survives restart"],
-      "depends_on": ["P3-T1"],
+      "acceptance": [
+        "events from seed reflected in sqlite",
+        "idempotent re-sync",
+        "cursor survives restart"
+      ],
+      "depends_on": [
+        "P3-T1"
+      ],
       "status": "done",
-      "files": ["apps/backend/src/indexer.ts", "apps/backend/src/events.ts"]
+      "files": [
+        "apps/backend/src/indexer.ts",
+        "apps/backend/src/events.ts"
+      ]
     },
     {
       "id": "P3-T3",
@@ -97,10 +175,18 @@
       "version": "v0.3",
       "title": "REST API surface",
       "spec": "campaigns list/detail (with chain-derived money views), milestones, donations, attestations, stats, donor portfolio, CSV export, metadata JSON store.",
-      "acceptance": ["all endpoints documented and typed", "api tests green", "csv export valid"],
-      "depends_on": ["P3-T2"],
+      "acceptance": [
+        "all endpoints documented and typed",
+        "api tests green",
+        "csv export valid"
+      ],
+      "depends_on": [
+        "P3-T2"
+      ],
       "status": "done",
-      "files": ["apps/backend/src/app.ts"]
+      "files": [
+        "apps/backend/src/app.ts"
+      ]
     },
     {
       "id": "P4-T1",
@@ -108,10 +194,27 @@
       "version": "v0.4",
       "title": "NGO console",
       "spec": "NGO login via x-poi-actor header, campaign dashboard with create/view/edit, milestone tracking with pending/approved/released status, evidence submission flow (multipart + hash), attestation review (approve/reject with quorum), refund management, donor portfolio view, CSV export, metadata JSON store API.",
-      "acceptance": ["NGO can login and see own campaigns", "campaign CRUD operations work", "milestone status tracking is accurate", "evidence submission with file upload works", "attest flow (approve/reject) respects quorum", "refunds accessible to donors", "donor portfolio shows donation history", "CSV export produces valid file", "metadata JSON store CRUD works"],
-      "depends_on": ["P3-T3"],
+      "acceptance": [
+        "NGO can login and see own campaigns",
+        "campaign CRUD operations work",
+        "milestone status tracking is accurate",
+        "evidence submission with file upload works",
+        "attest flow (approve/reject) respects quorum",
+        "refunds accessible to donors",
+        "donor portfolio shows donation history",
+        "CSV export produces valid file",
+        "metadata JSON store CRUD works"
+      ],
+      "depends_on": [
+        "P3-T3"
+      ],
       "status": "done",
-      "files": ["apps/backend/src/app.ts", "apps/backend/src/store.ts", "apps/backend/src/routes/*.ts", "packages/shared/src/index.ts"]
+      "files": [
+        "apps/backend/src/app.ts",
+        "apps/backend/src/store.ts",
+        "apps/backend/src/routes/*.ts",
+        "packages/shared/src/index.ts"
+      ]
     },
     {
       "id": "P4-T2",
@@ -119,10 +222,21 @@
       "version": "v0.4",
       "title": "Auditor console",
       "spec": "Auditor login, evidence review queue, quorum-based approve/reject decisions, release approval flow, completion tracking when all milestones released, rejection/resubmit path, no funds move on rejection.",
-      "acceptance": ["Auditor can login and see evidence queue", "quorum 2-of-3 approve releases correctly", "reject then resubmit path works", "no funds move on rejection", "completion triggers final event"],
-      "depends_on": ["P4-T1"],
+      "acceptance": [
+        "Auditor can login and see evidence queue",
+        "quorum 2-of-3 approve releases correctly",
+        "reject then resubmit path works",
+        "no funds move on rejection",
+        "completion triggers final event"
+      ],
+      "depends_on": [
+        "P4-T1"
+      ],
       "status": "done",
-      "files": ["apps/backend/src/app.ts", "apps/backend/src/store.ts"]
+      "files": [
+        "apps/backend/src/app.ts",
+        "apps/backend/src/store.ts"
+      ]
     },
     {
       "id": "P4-T3",
@@ -130,10 +244,20 @@
       "version": "v0.4",
       "title": "Public portal + CSV + metadata JSON store",
       "spec": "Public campaign listing with filters, campaign detail page, CSV donation export for any campaign, metadata JSON store browse/search, explorer links throughout.",
-      "acceptance": ["public campaign list shows all active campaigns", "campaign detail page shows full metadata + milestones + evidence", "CSV export works for any campaign", "metadata JSON store searchable by hash"],
-      "depends_on": ["P4-T2"],
+      "acceptance": [
+        "public campaign list shows all active campaigns",
+        "campaign detail page shows full metadata + milestones + evidence",
+        "CSV export works for any campaign",
+        "metadata JSON store searchable by hash"
+      ],
+      "depends_on": [
+        "P4-T2"
+      ],
       "status": "done",
-      "files": ["apps/backend/src/app.ts", "apps/backend/src/store.ts"]
+      "files": [
+        "apps/backend/src/app.ts",
+        "apps/backend/src/store.ts"
+      ]
     },
     {
       "id": "P5-T1",
@@ -141,10 +265,19 @@
       "version": "v0.5",
       "title": "CI/CD + Docker",
       "spec": "GitHub Actions workflows for build+test+deploy, Dockerfile for Fastify+SQLite backend, automated testnet deployment pipeline.",
-      "acceptance": [".github/workflows ci pipeline green", "Docker image builds and runs", "pipeline deploys to testnet automatically"],
-      "depends_on": ["P4-T3"],
+      "acceptance": [
+        ".github/workflows ci pipeline green",
+        "Docker image builds and runs",
+        "pipeline deploys to testnet automatically"
+      ],
+      "depends_on": [
+        "P4-T3"
+      ],
       "status": "done",
-      "files": [".github/workflows/*.yml", "Dockerfile"]
+      "files": [
+        ".github/workflows/*.yml",
+        "Dockerfile"
+      ]
     },
     {
       "id": "P6-T1",
@@ -152,10 +285,29 @@
       "version": "v0.6",
       "title": "Frontend React app",
       "spec": "React app consuming the REST API, campaign creation flow, dashboard, donor portfolio, CSV import/export, metadata JSON store browse.",
-      "acceptance": ["React app boots and connects to API", "create campaign flow works", "donor portfolio displays donations", "CSV import works", "metadata JSON store browse works"],
-      "depends_on": ["P5-T1"],
+      "acceptance": [
+        "React app boots and connects to API",
+        "create campaign flow works",
+        "donor portfolio displays donations",
+        "CSV import works",
+        "metadata JSON store browse works"
+      ],
+      "depends_on": [
+        "P5-T1"
+      ],
       "status": "done",
-      "files": ["apps/web/src/main.tsx", "apps/web/src/App.tsx", "apps/web/src/components/ui.tsx", "apps/web/src/lib/api.ts", "apps/web/src/pages/Dashboard.tsx", "apps/web/src/pages/CampaignDetail.tsx", "apps/web/src/pages/CreateCampaign.tsx", "apps/web/src/pages/AuditorConsole.tsx", "apps/web/src/pages/Portfolio.tsx", "apps/web/src/pages/MetadataBrowser.tsx"]
+      "files": [
+        "apps/web/src/main.tsx",
+        "apps/web/src/App.tsx",
+        "apps/web/src/components/ui.tsx",
+        "apps/web/src/lib/api.ts",
+        "apps/web/src/pages/Dashboard.tsx",
+        "apps/web/src/pages/CampaignDetail.tsx",
+        "apps/web/src/pages/CreateCampaign.tsx",
+        "apps/web/src/pages/AuditorConsole.tsx",
+        "apps/web/src/pages/Portfolio.tsx",
+        "apps/web/src/pages/MetadataBrowser.tsx"
+      ]
     },
     {
       "id": "P7-T1",
@@ -163,10 +315,20 @@
       "version": "v0.7",
       "title": "Multi-contract factory support",
       "spec": "Extend contract crate to support factory pattern, campaign creation via factory contract, factory-administered quorum and milestones.",
-      "acceptance": ["factory contract deploys without ordinal limit issues", "new campaigns created through factory inherit correct params"],
-      "depends_on": ["P6-T1"],
-      "status": "done",
-      "files": ["contracts/campaign/src/lib.rs", "contracts/campaign/Cargo.toml", "contracts/factory/Cargo.toml", "contracts/factory/src/lib.rs"]
+      "acceptance": [
+        "factory contract deploys without ordinal limit issues",
+        "new campaigns created through factory inherit correct params"
+      ],
+      "depends_on": [
+        "P6-T1"
+      ],
+      "status": "in-progress",
+      "files": [
+        "contracts/campaign/src/lib.rs",
+        "contracts/campaign/Cargo.toml",
+        "contracts/factory/Cargo.toml",
+        "contracts/factory/src/lib.rs"
+      ]
     },
     {
       "id": "P8-T1",
@@ -174,8 +336,15 @@
       "version": "v0.8",
       "title": "Full end-to-end testnet deployment + audit",
       "spec": "Real testnet contract deployment with funded deployer, full lifecycle test (create -> donate -> attest -> release), video demonstration, judge guide + submission package.",
-      "acceptance": ["real testnet contract deployed with tx hash", "end-to-end lifecycle verified (create/donate/attest/release)", "video demo recorded", "judge guide + submission ready"],
-      "depends_on": ["P7-T1"],
+      "acceptance": [
+        "real testnet contract deployed with tx hash",
+        "end-to-end lifecycle verified (create/donate/attest/release)",
+        "video demo recorded",
+        "judge guide + submission ready"
+      ],
+      "depends_on": [
+        "P7-T1"
+      ],
       "status": "todo",
       "files": []
     }

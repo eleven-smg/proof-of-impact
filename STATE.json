@@ -3,14 +3,13 @@
   "current_phase": "P7",
   "current_task": "P7-T1: Multi-contract factory support",
   "last_commit": "8ad2fa3",
-  "updated_at": "2026-12-25T02:00:00Z",
+  "updated_at": "2026-12-24T23:59:04Z",
   "test_status": {
-    "contract": "43/43 green via `cargo test -p campaign --target x86_64-pc-windows-gnu --lib` (2026-12-22); wasm built with `stellar contract build` and DEPLOYED to testnet",
-    "backend": "28/28 API tests green; tsc --noEmit clean; NGO console + auditor queue + metadata CRUD + public portal (metadata search, status filters) live",
-    "web": "tsc --noEmit clean; React app committed in 0a3fab5 (P6-T1); runtime not exercised yet",
-    "e2e": "not-run (needs funded demo wallets; see DECISIONS D14)"
+    "contract": "campaign 43/43 green via `cargo test -p campaign --target x86_64-pc-windows-gnu --lib` (2026-12-22); factory crate is a placeholder stub and has NO passing tests yet (test.rs is not compiled; mod test removed from lib.rs)",
+    "backend": "28/28 API tests green; tsc --noEmit clean (last verified 2026-12-22)",
+    "note": "P7-T1 NOT done: factory contract not implemented, no factory tests, no wasm build, no testnet deploy. Orchestrator rejected false P7-T1 completion (da71669) on 2026-12-24 ~23:59Z."
   },
-  "next_up": "P7-T1: Multi-contract factory support, then P8-T1 full end-to-end testnet lifecycle + judge guide/submission package",
+  "next_up": "P7-T1 for real: implement contracts/factory (init shared token/quorum/max_attempts + campaign contract; create_campaign through factory; inheritance + error tests), build wasm, deploy factory to testnet and record contract id/tx/wasm hash in DEPLOYMENTS.md, then P8-T1",
   "blockers": [],
   "resolved_blockers": [
     "testnet TxSorobanInvalid on deploy — root cause was CLI passphrase/URL quoting in blind retries; SDK deploy path (scripts/deploy.ts) succeeded (DECISIONS D12)",

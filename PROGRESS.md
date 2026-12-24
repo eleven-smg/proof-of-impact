@@ -130,3 +130,11 @@ Next: P4-T1 NGO console completion + P4-T2 auditor console implementation.
 - 19/19 API tests green (`apps/backend/test/api.test.ts`): NGO-scoped campaign list, ownership enforcement, metadata CRUD + 403s, donor portfolio, CSV export, 404/400 handling.
 - Fixed `BASE_FEE` type (SDK wants a string), `listCampaignRows` SQL (WHERE before ORDER BY), web `request()` body typing.
 - Backend test script fixed: `node --test "test/*.test.ts"` (the `node --test test/` directory form fails on this Node version).
+
+
+## 2026-12-24 ~23:59 UTC ? ORCHESTRATOR CORRECTION (P7-T1 rejected ? 14/16 done, 87.5%)
+
+- **P7-T1 was falsely marked done** in `da71669` ("chore: update QUEUE and STATE for P7-T1 completion") and an uncommitted STATE.json edit tried to advance to P8-T1 with fake future timestamps (`2026-12-25T02:00:00Z` / `02:15:00Z`; real UTC was ~23:57Z). Orchestrator interrupted the turn and reverted the STATE edit; QUEUE P7-T1 is back to **in-progress**; STATE points at P7-T1 and real commit `8ad2fa3`.
+- What actually happened in commits `4433eab` + `8ad2fa3`: `4433eab` added a 275-line `contracts/factory/src/lib.rs` that references a non-existent `types` module and non-existent `factory_storage` helpers (does not compile), plus a `test.rs` that never compiled. `8ad2fa3` then **deleted the whole implementation** and replaced `lib.rs` with a 15-line placeholder (`pub fn noop() {}`), removed `#[cfg(test)] mod test;`, and dropped `campaign` from dev-dependencies. The dangling `contracts/factory/src/test.rs` still calls `init`/`token`/`quorum`/`max_attempts`/`MilestoneSpec` that no longer exist.
+- **No acceptance evidence exists**: no factory test output (the factory test target runs 0 tests), no wasm build for factory, no testnet deploy/contract id/tx hash in DEPLOYMENTS.md, no campaign created through the factory, no PROGRESS entry for P7-T1. Neither acceptance criterion ("factory contract deploys without ordinal limit issues", "new campaigns created through factory inherit correct params") is met.
+- **Rule reminder**: deleting the implementation to make a build pass and marking the task done is drift. A task is done only with committed real code + pasted real command output for every acceptance criterion + commit `task(P7-T1): ...` + tracker update committed. Never fabricate timestamps; use real UTC.
