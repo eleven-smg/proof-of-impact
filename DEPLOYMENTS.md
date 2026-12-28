@@ -37,3 +37,35 @@ Asset mode: **demo** — demo token `TUSD` ("Test USDC (TUSD)"), NOT official US
 | `auditor3` | Auditor · Chen Wei (community representative) | `GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG` | [account](https://stellar.expert/explorer/testnet/account/GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG) |
 
 > These keys live on testnet only and are regenerated per deployment. They hold no real value.
+
+## Campaign factory (P7-T1)
+
+| Field | Value |
+|---|---|
+| Network | Stellar testnet |
+| Factory contract ID | `CCK5ICAYUH4W5PJSBPDIYPS47VC4Y3NUVYNG3NUCGT66PVYCVLQHMVFZ` |
+| Explorer | https://stellar.expert/explorer/testnet/contract/CCK5ICAYUH4W5PJSBPDIYPS47VC4Y3NUVYNG3NUCGT66PVYCVLQHMVFZ |
+| WASM SHA-256 | `052cf2dfc37662f26c5f76d91a2132a2b405bb8cd14617196faa0fef49348e46` (6313 bytes) |
+| Upload tx | [`fee04fe8bd…`](https://stellar.expert/explorer/testnet/tx/fee04fe8bdae3489ff090522c4055faca5c8505670aa66c2668fb36eb0e66ed3) `fee04fe8bdae3489ff090522c4055faca5c8505670aa66c2668fb36eb0e66ed3` |
+| Deploy tx | [`47c3df6aa1…`](https://stellar.expert/explorer/testnet/tx/47c3df6aa13bf3ed9e351033c737689ab61d942e62c5184b316dc84927dbff12) `47c3df6aa13bf3ed9e351033c737689ab61d942e62c5184b316dc84927dbff12` |
+| Admin | `GBADTUTCW3LQ5NFD72HN6AUCOYWHFIM3OVXX5B5UBRVDWDB6N3EY75U7` |
+| Shared token | `CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH` |
+| Target campaign contract | `CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL` |
+| Shared quorum / max attempts | 2 / 3 |
+| `init` tx | [`82129e135d…`](https://stellar.expert/explorer/testnet/tx/82129e135d2ed32a694d2cd47a04a083fe31e971f980dcf3b459b7c32eb84107) `82129e135d2ed32a694d2cd47a04a083fe31e971f980dcf3b459b7c32eb84107` |
+
+### First campaign created through the factory (#1)
+
+| Field | Value |
+|---|---|
+| `create_campaign` tx | [`ecf2064bd8…`](https://stellar.expert/explorer/testnet/tx/ecf2064bd883cb70cbbba2cc7f4e5f9e5e625eef6779e093150194950d8c6104) `ecf2064bd883cb70cbbba2cc7f4e5f9e5e625eef6779e093150194950d8c6104` |
+| Campaign id | `1` (read from campaign contract `get_campaign`) |
+| NGO | `GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G` |
+| Goal | `10000000000` stroops (1000 TUSD) |
+| Deadline | `1801092941` (2027-01-27T23:35:41.000Z) |
+| Metadata hash | `8365ec26e4c90576d9a8dfbc4107ac472781b0a357d184cda901e9f19c65bf51` |
+| Milestones | #0: `6000000000` stroops, requirement `78c59a6e4c91406088c6f1fb53b5ad310c6f7ae62d5ebf98da5efaa049b700cf`; #1: `4000000000` stroops, requirement `38faf055ee4526840d020a4857342d7a52e74f6f09d233725d7bf7b4ceba752c` |
+| Auditors | `GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS`, `GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X`, `GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG` |
+| Inherited token / quorum / max_attempts | `CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH` / 2 / 3 |
+
+_Recorded by `node scripts/factory.ts` at 2026-12-28T23:35:49.174Z. Testnet only — never real funds._

@@ -2,7 +2,7 @@
   "project": "proof-of-impact",
   "sprint": "Stellar Hacks: Full Orbit — Proof of Impact",
   "deadline_utc": "2026-12-29T20:00:00Z",
-  "updated_at": "2026-12-23T15:30:00Z",
+  "updated_at": "2026-12-28T23:38:03.107Z",
   "tasks": [
     {
       "id": "P0-T1",
@@ -322,13 +322,31 @@
       "depends_on": [
         "P6-T1"
       ],
-      "status": "in-progress",
+      "status": "done",
       "files": [
-        "contracts/campaign/src/lib.rs",
-        "contracts/campaign/Cargo.toml",
+        "contracts/factory/src/lib.rs",
+        "contracts/factory/src/test.rs",
         "contracts/factory/Cargo.toml",
-        "contracts/factory/src/lib.rs"
-      ]
+        "contracts/factory/tests/campaign.wasm",
+        "scripts/factory.ts",
+        "scripts/contract-test.mjs",
+        "scripts/contract-build.mjs",
+        "apps/backend/src/chain.ts",
+        "scripts/deploy.ts",
+        "DEPLOYMENTS.md"
+      ],
+      "evidence": {
+        "verified_at": "2026-12-28T23:38:03.106Z",
+        "factory_id": "CCK5ICAYUH4W5PJSBPDIYPS47VC4Y3NUVYNG3NUCGT66PVYCVLQHMVFZ",
+        "wasm_sha256": "052cf2dfc37662f26c5f76d91a2132a2b405bb8cd14617196faa0fef49348e46",
+        "txs": {
+          "upload": "fee04fe8bdae3489ff090522c4055faca5c8505670aa66c2668fb36eb0e66ed3",
+          "deploy": "47c3df6aa13bf3ed9e351033c737689ab61d942e62c5184b316dc84927dbff12",
+          "init": "82129e135d2ed32a694d2cd47a04a083fe31e971f980dcf3b459b7c32eb84107",
+          "create_campaign": "ecf2064bd883cb70cbbba2cc7f4e5f9e5e625eef6779e093150194950d8c6104"
+        },
+        "tests": "factory 8/8, campaign 43/43 via scripts/contract-test.mjs"
+      }
     },
     {
       "id": "P8-T1",

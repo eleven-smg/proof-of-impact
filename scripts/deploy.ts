@@ -258,7 +258,15 @@ function writeDeploymentsMd(d: DeployRecord) {
     '> These keys live on testnet only and are regenerated per deployment. They hold no real value.',
     '',
   ];
-  fs.writeFileSync(path.join(REPO_ROOT, 'DEPLOYMENTS.md'), lines.join('\n'));
+  // Keep the factory section written by `node scripts/factory.ts` when it exists.
+  const deploymentsFile = path.join(REPO_ROOT, 'DEPLOYMENTS.md');
+  const marker = '## Campaign factory (P7-T1)';
+  if (fs.existsSync(deploymentsFile)) {
+    const existing = fs.readFileSync(deploymentsFile, 'utf8');
+    const idx = existing.indexOf(marker);
+    if (idx >= 0) lines.push(existing.slice(idx).trimEnd(), '');
+  }
+  fs.writeFileSync(deploymentsFile, lines.join('\n'));
 }
 
 main().catch((err) => {

@@ -1,15 +1,14 @@
 {
   "current_version": "v0.4",
-  "current_phase": "P7",
-  "current_task": "P7-T1: Multi-contract factory support",
-  "last_commit": "8ad2fa3",
-  "updated_at": "2026-12-24T23:59:04Z",
+  "current_phase": "P8",
+  "current_task": "P8-T1: Full end-to-end testnet deployment + audit",
+  "last_commit": "424296d",
+  "updated_at": "2026-12-28T23:38:03.108Z",
   "test_status": {
-    "contract": "campaign 43/43 green via `cargo test -p campaign --target x86_64-pc-windows-gnu --lib` (2026-12-22); factory crate is a placeholder stub and has NO passing tests yet (test.rs is not compiled; mod test removed from lib.rs)",
-    "backend": "28/28 API tests green; tsc --noEmit clean (last verified 2026-12-22)",
-    "note": "P7-T1 NOT done: factory contract not implemented, no factory tests, no wasm build, no testnet deploy. Orchestrator rejected false P7-T1 completion (da71669) on 2026-12-24 ~23:59Z."
+    "contract": "campaign 43/43 + factory 8/8 green via node scripts/contract-test.mjs (factory tests run against pinned campaign.optimized.wasm fixture)",
+    "backend": "28/28 API tests green; tsc --noEmit clean"
   },
-  "next_up": "P7-T1 for real: implement contracts/factory (init shared token/quorum/max_attempts + campaign contract; create_campaign through factory; inheritance + error tests), build wasm, deploy factory to testnet and record contract id/tx/wasm hash in DEPLOYMENTS.md, then P8-T1",
+  "next_up": "P8-T1: run full testnet seed lifecycle (create/donate/stream/evidence/attest/release + reject->refund), write README.md + JUDGE_GUIDE.md, update SUBMISSION.md, prepare video script",
   "blockers": [],
   "resolved_blockers": [
     "testnet TxSorobanInvalid on deploy — root cause was CLI passphrase/URL quoting in blind retries; SDK deploy path (scripts/deploy.ts) succeeded (DECISIONS D12)",
@@ -27,6 +26,16 @@
     "token_symbol": "TUSD",
     "token_label": "Test USDC (TUSD)",
     "asset_mode": "demo",
-    "horizon_verified": "deploy tx + token tx both successful:true (2026-12-22)"
+    "horizon_verified": "deploy tx + token tx both successful:true (2026-12-22)",
+    "factory": {
+      "contract_id": "CCK5ICAYUH4W5PJSBPDIYPS47VC4Y3NUVYNG3NUCGT66PVYCVLQHMVFZ",
+      "wasm_sha256": "052cf2dfc37662f26c5f76d91a2132a2b405bb8cd14617196faa0fef49348e46",
+      "upload_tx": "fee04fe8bdae3489ff090522c4055faca5c8505670aa66c2668fb36eb0e66ed3",
+      "deploy_tx": "47c3df6aa13bf3ed9e351033c737689ab61d942e62c5184b316dc84927dbff12",
+      "init_tx": "82129e135d2ed32a694d2cd47a04a083fe31e971f980dcf3b459b7c32eb84107",
+      "create_tx": "ecf2064bd883cb70cbbba2cc7f4e5f9e5e625eef6779e093150194950d8c6104",
+      "campaign_id": 1,
+      "horizon_verified": true
+    }
   }
 }

@@ -138,3 +138,26 @@ Next: P4-T1 NGO console completion + P4-T2 auditor console implementation.
 - What actually happened in commits `4433eab` + `8ad2fa3`: `4433eab` added a 275-line `contracts/factory/src/lib.rs` that references a non-existent `types` module and non-existent `factory_storage` helpers (does not compile), plus a `test.rs` that never compiled. `8ad2fa3` then **deleted the whole implementation** and replaced `lib.rs` with a 15-line placeholder (`pub fn noop() {}`), removed `#[cfg(test)] mod test;`, and dropped `campaign` from dev-dependencies. The dangling `contracts/factory/src/test.rs` still calls `init`/`token`/`quorum`/`max_attempts`/`MilestoneSpec` that no longer exist.
 - **No acceptance evidence exists**: no factory test output (the factory test target runs 0 tests), no wasm build for factory, no testnet deploy/contract id/tx hash in DEPLOYMENTS.md, no campaign created through the factory, no PROGRESS entry for P7-T1. Neither acceptance criterion ("factory contract deploys without ordinal limit issues", "new campaigns created through factory inherit correct params") is met.
 - **Rule reminder**: deleting the implementation to make a build pass and marking the task done is drift. A task is done only with committed real code + pasted real command output for every acceptance criterion + commit `task(P7-T1): ...` + tracker update committed. Never fabricate timestamps; use real UTC.
+
+## 2026-12-29 ~00:35 UTC — P7-T1 DONE (real factory contract, tests, live testnet deploy)
+
+**Implementation (replaces the rejected stub):**
+- `contracts/factory/src/lib.rs` (~280 lines): `DataKey` (Admin/Token/Campaign/Quorum/MaxAttempts/Initialized), `FactoryError` (NotInitialized=1, AlreadyInitialized=2, InvalidArgs=3), local ABI-compatible `MilestoneSpec`, `init(admin, token, campaign_contract, quorum, max_attempts)`, views `admin/token/campaign_contract/quorum/max_attempts/initialized`, and `create_campaign(ngo, goal, deadline, metadata_hash, milestones, auditors)` which validates args, calls the deployed campaign contract via `env.invoke_contract::<u64>(&campaign, &Symbol::new(&env, "create_campaign"), args)`, emits events, and returns the new campaign id.
+- `contracts/factory/src/test.rs`: 8 tests against the **real campaign wasm** via `contractimport!(file = "tests/campaign.wasm", sha256 = "f629d9f5…")` (pinned to the exact deployed campaign bytecode; avoids linking the Windows GNU cdylib that triggered the ordinal limit). Tests assert init views, double-init rejection, invalid init args, create-before-init rejection, campaign #1 creation + inherited token/quorum/max_attempts/ngo/goal/deadline/metadata/milestones/auditors, second create -> id 2/count 2, invalid-arg matrix, unauthorized init+create.
+- `scripts/contract-test.mjs` runs both crates (`--lib`), `scripts/contract-build.mjs` builds both wasm packages via Stellar CLI, CI contract job now runs both.
+
+**Real commands + output:**
+- `node scripts/contract-test.mjs` -> campaign: `test result: ok. 43 passed; 0 failed`; factory: `test result: ok. 8 passed; 0 failed`.
+- `node --test "test/*.test.ts"` in apps/backend -> 28 pass / 0 fail. `tsc --noEmit` clean.
+- Factory wasm: `contracts/target/wasm32v1-none/release/factory.wasm`, 6313 bytes, sha256 `052cf2dfc37662f26c5f76d91a2132a2b405bb8cd14617196faa0fef49348e46` (built with `stellar contract build --manifest-path contracts\Cargo.toml --package factory --profile release`).
+
+**Live testnet evidence (`node scripts/factory.ts`, all Horizon `successful:true`):**
+- Factory contract: `CCK5ICAYUH4W5PJSBPDIYPS47VC4Y3NUVYNG3NUCGT66PVYCVLQHMVFZ`
+- upload tx `fee04fe8bdae3489ff090522c4055faca5c8505670aa66c2668fb36eb0e66ed3` (2026-12-28T23:35:26Z)
+- deploy tx `47c3df6aa13bf3ed9e351033c737689ab61d942e62c5184b316dc84927dbff12` (2026-12-28T23:35:31Z)
+- init tx `82129e135d2ed32a694d2cd47a04a083fe31e971f980dcf3b459b7c32eb84107` (ledger 6495455) — admin deployer, token TUSD, campaign CAROMWAS77…, quorum 2, max_attempts 3
+- create_campaign tx `ecf2064bd883cb70cbbba2cc7f4e5f9e5e625eef6779e093150194950d8c6104` (ledger 6495457) -> campaign #1
+- Read back from the real campaign contract: `get_campaign(1)` shows token TUSD, quorum 2, max_attempts 3, ngo GBCDM23P…, goal 10000000000, deadline 1801092941, metadata hash + 2 milestones (600/400 TUSD) + 3 auditors == the factory params. Recorded in `data/factory.json` (gitignored) and `DEPLOYMENTS.md`.
+
+**CI:** removed explicit `pnpm/action-setup version: 11` (the red backend job failed there; version comes from packageManager `pnpm@11.16.0`), contract job now runs campaign + factory tests. Push verification pending next push.
+

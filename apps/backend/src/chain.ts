@@ -91,8 +91,17 @@ export async function readView<T = unknown>(
   args: xdr.ScVal[] = [],
 ): Promise<T> {
   if (!config.contractId) throw new Error('CONTRACT_ID not configured');
+  return readViewOn<T>(config.contractId, method, args);
+}
+
+/** Read-only simulated call against any contract (e.g. the factory or token SAC). */
+export async function readViewOn<T = unknown>(
+  contractId: string,
+  method: string,
+  args: xdr.ScVal[] = [],
+): Promise<T> {
   const account = await server.getAccount(sourceAccount());
-  const contract = new Contract(config.contractId);
+  const contract = new Contract(contractId);
   const tx = new TransactionBuilder(account, {
     fee: BASE_FEE,
     networkPassphrase: config.networkPassphrase,

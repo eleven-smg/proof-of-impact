@@ -12,8 +12,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
-        with:
-          version: 11
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -40,7 +38,10 @@ jobs:
       # links fine; the Windows GNU "export ordinal too large" issue is
       # Windows-specific (see DECISIONS.md D13) and does not apply here.
       - name: cargo test -p campaign
-        run: cargo test -p campaign
+        run: cargo test -p campaign --lib
+        working-directory: contracts
+      - name: cargo test -p factory (against deployed campaign wasm fixture)
+        run: cargo test -p factory --lib
         working-directory: contracts
       # The wasm artifact itself is built + deployed locally with the Stellar
       # CLI (`pnpm contract:build`, `pnpm deploy`) because soroban-sdk's build
