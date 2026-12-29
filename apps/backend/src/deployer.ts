@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
-import { Address, Asset, Keypair, Operation, hash as sha256, xdr } from '@stellar/stellar-sdk';
+import { Address, Asset, Horizon, Keypair, Operation, TransactionBuilder, hash as sha256, xdr } from '@stellar/stellar-sdk';
 import { config } from './config.ts';
-import { addrVal, i128Val, invokeOn, submitOp } from './chain.ts';
+import { BASE_FEE, addrVal, i128Val, invokeOn, submitOp } from './chain.ts';
 
 export { sha256 };
 
@@ -49,6 +49,28 @@ function contractDataKey(contractId: string): string {
     }),
   );
   return key.toXDR('base64');
+}
+
+/**
+ * Create a classic trustline for asset `code`/`issuerPublic` on the holder's
+ * account (needed before SAC mint — DECISIONS D14).
+ * Classic operations cannot go through Soroban RPC's prepareTransaction, so
+ * this submits directly to Horizon.
+ */
+export async function changeTrust(code: string, issuerPublic: string, holder: Keypair): Promise<string> {
+  const asset = new Asset(code, issuerPublic);
+  const horizon = new Horizon.Server(config.horizonUrl);
+  const account = await horizon.loadAccount(holder.publicKey());
+  const tx = new TransactionBuilder(account, {
+    fee: BASE_FEE,
+    networkPassphrase: config.networkPassphrase,
+  })
+    .addOperation(Operation.changeTrust({ asset }))
+    .setTimeout(60)
+    .build();
+  tx.sign(holder);
+  const res = await horizon.submitTransaction(tx);
+  return res.hash;
 }
 
 export async function mintToken(tokenId: string, to: string, amount: bigint, issuer: Keypair): Promise<string> {

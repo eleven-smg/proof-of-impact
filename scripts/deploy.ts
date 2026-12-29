@@ -258,13 +258,19 @@ function writeDeploymentsMd(d: DeployRecord) {
     '> These keys live on testnet only and are regenerated per deployment. They hold no real value.',
     '',
   ];
-  // Keep the factory section written by `node scripts/factory.ts` when it exists.
+  // Keep the factory section (`scripts/factory.ts`) and the end-to-end seed
+  // section (`scripts/seed.ts`) when they exist.
   const deploymentsFile = path.join(REPO_ROOT, 'DEPLOYMENTS.md');
-  const marker = '## Campaign factory (P7-T1)';
+  const markers = ['## Campaign factory (P7-T1)', '## End-to-end testnet lifecycle (P8-T1)'];
   if (fs.existsSync(deploymentsFile)) {
     const existing = fs.readFileSync(deploymentsFile, 'utf8');
-    const idx = existing.indexOf(marker);
-    if (idx >= 0) lines.push(existing.slice(idx).trimEnd(), '');
+    const idx = existing.indexOf(markers[0]);
+    if (idx >= 0) {
+      lines.push(existing.slice(idx).trimEnd(), '');
+    } else {
+      const seedIdx = existing.indexOf(markers[1]);
+      if (seedIdx >= 0) lines.push(existing.slice(seedIdx).trimEnd(), '');
+    }
   }
   fs.writeFileSync(deploymentsFile, lines.join('\n'));
 }

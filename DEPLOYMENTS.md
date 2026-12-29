@@ -69,3 +69,48 @@ Asset mode: **demo** — demo token `TUSD` ("Test USDC (TUSD)"), NOT official US
 | Inherited token / quorum / max_attempts | `CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH` / 2 / 3 |
 
 _Recorded by `node scripts/factory.ts` at 2026-12-28T23:35:49.174Z. Testnet only — never real funds._
+
+## End-to-end testnet lifecycle (P8-T1)
+
+_Recorded from `data/seed.json` at 2026-12-28T23:50:55.318Z by `node scripts/seed.ts`. All transactions are real Stellar testnet transactions; every hash was checked against Horizon (`successful:true`)._
+
+| Field | Value |
+|---|---|
+| Contract | `CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL` |
+| Token (demo) | `CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH` (`demo`) |
+| Total on-chain txs | 19 |
+
+### Campaign A — Solar lamps for 3 villages (#5)
+
+Lifecycle: create -> donate 500 TUSD -> stream 250 TUSD over 900s -> milestone #0 evidence + 2-of-3 attestations -> 200 TUSD tranche released -> milestone #1 evidence + 1-of-2 approval (still pending).
+
+| Step | Tx |
+|---|---|
+| `create` | [`91766e7535…`](https://stellar.expert/explorer/testnet/tx/91766e75357a14dac7394621e6e3660dce537394275b85bacf0c39ca3da913af) `91766e75357a14dac7394621e6e3660dce537394275b85bacf0c39ca3da913af` |
+| `donate` | [`2a69b1577a…`](https://stellar.expert/explorer/testnet/tx/2a69b1577ab62a875d27f5b34fe1f8c56f94a2ce5241041a6c996b87b3c79afd) `2a69b1577ab62a875d27f5b34fe1f8c56f94a2ce5241041a6c996b87b3c79afd` |
+| `stream` | [`29aa23510a…`](https://stellar.expert/explorer/testnet/tx/29aa23510a6b0839dacff5b8f1258e856fe74e8ce7ad4193230ecfec7e97c0b8) `29aa23510a6b0839dacff5b8f1258e856fe74e8ce7ad4193230ecfec7e97c0b8` |
+| `m1Evidence` | [`f0a0eab1a8…`](https://stellar.expert/explorer/testnet/tx/f0a0eab1a8c4733243686acaa9c968a04e5fd89a5e249592c5fcdd054a0a4497) `f0a0eab1a8c4733243686acaa9c968a04e5fd89a5e249592c5fcdd054a0a4497` |
+| `m1Attest1` | [`e946cd2ae3…`](https://stellar.expert/explorer/testnet/tx/e946cd2ae397efb29c7b81da8a923773944c2658c532e16604754624c64be4d0) `e946cd2ae397efb29c7b81da8a923773944c2658c532e16604754624c64be4d0` |
+| `m1Attest2` | [`9c995e2944…`](https://stellar.expert/explorer/testnet/tx/9c995e29445e1667836e03f6ed550e263438b4f529965cb11e96274dbf691a86) `9c995e29445e1667836e03f6ed550e263438b4f529965cb11e96274dbf691a86` |
+| `m2Evidence` | [`25f790623f…`](https://stellar.expert/explorer/testnet/tx/25f790623f533b596b664bd8f92a7cdac911ea836ab1768bdbafc80ae1e73239) `25f790623f533b596b664bd8f92a7cdac911ea836ab1768bdbafc80ae1e73239` |
+| `m2Attest1` | [`124ea4a4c3…`](https://stellar.expert/explorer/testnet/tx/124ea4a4c354898703157501b88e64bfba418c64c1e3ab48b9a51903c529f1fd) `124ea4a4c354898703157501b88e64bfba418c64c1e3ab48b9a51903c529f1fd` |
+
+### Campaign B — Clean water for Kibera school (#6)
+
+Lifecycle: create -> donate 150 + 100 TUSD -> milestone #0 attempt 1 rejected 2-of-3 -> resubmitted -> attempt 2 rejected 2-of-3 -> max attempts reached -> campaign Failed -> both donors claim refunds.
+
+| Step | Tx |
+|---|---|
+| `create` | [`474554ade0…`](https://stellar.expert/explorer/testnet/tx/474554ade036ad81f1891cd4dbc361cfab42be2fb8c2ea3609732f8afdd9ac07) `474554ade036ad81f1891cd4dbc361cfab42be2fb8c2ea3609732f8afdd9ac07` |
+| `donate1` | [`70da53526f…`](https://stellar.expert/explorer/testnet/tx/70da53526f85a68dc578fb40e09dc4da6aa9f766e3f68ea5ea93db4b8ca9fe57) `70da53526f85a68dc578fb40e09dc4da6aa9f766e3f68ea5ea93db4b8ca9fe57` |
+| `donate2` | [`58a18b4b69…`](https://stellar.expert/explorer/testnet/tx/58a18b4b690a852d992960d9f73f588b436d1dabb45da85bcade227c76784592) `58a18b4b690a852d992960d9f73f588b436d1dabb45da85bcade227c76784592` |
+| `m1Evidence1` | [`b160782f6a…`](https://stellar.expert/explorer/testnet/tx/b160782f6a48f286ab9a5c6f8b0d1d8df88ec84824dbff1b82e18e3b99150a81) `b160782f6a48f286ab9a5c6f8b0d1d8df88ec84824dbff1b82e18e3b99150a81` |
+| `m1Reject1a` | [`ef88ef6bca…`](https://stellar.expert/explorer/testnet/tx/ef88ef6bcadd62a93b634c3301a72910c3f255e767b8c25c586e35e1215f129f) `ef88ef6bcadd62a93b634c3301a72910c3f255e767b8c25c586e35e1215f129f` |
+| `m1Reject1b` | [`d824f2c9ea…`](https://stellar.expert/explorer/testnet/tx/d824f2c9ea1f5f3e306934516e978f1ad9c6a331f3ace85a21133552aa9fe37c) `d824f2c9ea1f5f3e306934516e978f1ad9c6a331f3ace85a21133552aa9fe37c` |
+| `m1Evidence2` | [`d582da5425…`](https://stellar.expert/explorer/testnet/tx/d582da5425e52358d8e4f14900c10f9febe760ebfbb4758cc003f40827bb5ef3) `d582da5425e52358d8e4f14900c10f9febe760ebfbb4758cc003f40827bb5ef3` |
+| `m1Reject2a` | [`5d784304ce…`](https://stellar.expert/explorer/testnet/tx/5d784304cec6dc88dbc09ef157636dc6342a508c66358e777955e697ece03844) `5d784304cec6dc88dbc09ef157636dc6342a508c66358e777955e697ece03844` |
+| `m1Reject2b` | [`4c74bdd886…`](https://stellar.expert/explorer/testnet/tx/4c74bdd886e22f7f3dd42b8eb8f7f8ad27559d926f7bd35a5387459a09542e7e) `4c74bdd886e22f7f3dd42b8eb8f7f8ad27559d926f7bd35a5387459a09542e7e` |
+| `refund1` | [`fe0ce42954…`](https://stellar.expert/explorer/testnet/tx/fe0ce4295429824d989c260e631194a661b2f75da6e54d5a524e54a15002b0af) `fe0ce4295429824d989c260e631194a661b2f75da6e54d5a524e54a15002b0af` |
+| `refund2` | [`2b48165167…`](https://stellar.expert/explorer/testnet/tx/2b48165167a3fde4122232fb266ed8ff9f837d25fb063a3c1229045b810e37d0) `2b48165167a3fde4122232fb266ed8ff9f837d25fb063a3c1229045b810e37d0` |
+
+_Testnet only — never real funds. Data file (gitignored): `data/seed.json`._

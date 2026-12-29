@@ -23,6 +23,26 @@ export const server = new rpc.Server(config.rpcUrl, {
 
 export const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
+/** Transport-level RPC failures (as opposed to deterministic contract errors). */
+function isTransientRpcError(err: unknown): boolean {
+  const msg = err instanceof Error ? `${err.message} ${(err as { cause?: { code?: string } }).cause?.code ?? ''}` : String(err);
+  return /fetch failed|connect timeout|timeout|timed out|ECONN|ETIMEDOUT|ENOTFOUND|EAI_AGAIN|socket|network|503|429|Account not found/i.test(msg);
+}
+
+/** Retry a read-only / transport RPC call with linear backoff. */
+export async function withRpcRetry<T>(label: string, fn: () => Promise<T>, attempts = 6): Promise<T> {
+  let lastErr: unknown;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastErr = err;
+      if (i < attempts - 1) await sleep(700 * (i + 1));
+    }
+  }
+  throw new Error(`${label} failed after ${attempts} attempts: ${(lastErr as Error)?.message ?? String(lastErr)}`);
+}
+
 // ------------------------------------------------------------- scval utils
 
 export const addrVal = (a: string): xdr.ScVal => new Address(a).toScVal();
@@ -100,7 +120,9 @@ export async function readViewOn<T = unknown>(
   method: string,
   args: xdr.ScVal[] = [],
 ): Promise<T> {
-  const account = await server.getAccount(sourceAccount());
+  const account = await withRpcRetry(`getAccount(${sourceAccount().slice(0, 6)}…)`, () =>
+    server.getAccount(sourceAccount()),
+  );
   const contract = new Contract(contractId);
   const tx = new TransactionBuilder(account, {
     fee: BASE_FEE,
@@ -110,7 +132,7 @@ export async function readViewOn<T = unknown>(
     .setTimeout(30)
     .build();
 
-  const sim = await server.simulateTransaction(tx);
+  const sim = await withRpcRetry(`simulate ${method}`, () => server.simulateTransaction(tx));
   if (rpc.Api.isSimulationError(sim)) {
     throw new Error(`simulate ${method} failed: ${sim.error}`);
   }
@@ -157,7 +179,9 @@ export async function submitOp(
   signer: Keypair,
   label = 'operation',
 ): Promise<InvokeResult> {
-  const account = await server.getAccount(signer.publicKey());
+  const account = await withRpcRetry(`getAccount(${signer.publicKey().slice(0, 6)}…)`, () =>
+    server.getAccount(signer.publicKey()),
+  );
   const tx = new TransactionBuilder(account, {
     fee: BASE_FEE,
     networkPassphrase: config.networkPassphrase,
@@ -166,10 +190,29 @@ export async function submitOp(
     .setTimeout(120)
     .build();
 
-  const prepared = await server.prepareTransaction(tx);
+  // Retry only transient transport failures; deterministic contract errors are thrown immediately.
+  let prepared;
+  for (let i = 0; ; i++) {
+    try {
+      prepared = await server.prepareTransaction(tx);
+      break;
+    } catch (err) {
+      if (i >= 4 || !isTransientRpcError(err)) throw err;
+      await sleep(800 * (i + 1));
+    }
+  }
   prepared.sign(signer);
 
-  const sent = await server.sendTransaction(prepared);
+  let sent;
+  for (let i = 0; ; i++) {
+    try {
+      sent = await server.sendTransaction(prepared);
+      break;
+    } catch (err) {
+      if (i >= 4 || !isTransientRpcError(err)) throw err;
+      await sleep(800 * (i + 1));
+    }
+  }
   if (sent.status === 'ERROR') {
     const detail = sent.errorResult ? sent.errorResult.toXDR('base64') : JSON.stringify(sent);
     throw new Error(`submit ${label} rejected by RPC: ${detail}`);
@@ -177,7 +220,13 @@ export async function submitOp(
 
   const hash = sent.hash;
   for (let i = 0; i < 45; i++) {
-    const res = await server.getTransaction(hash);
+    let res;
+    try {
+      res = await server.getTransaction(hash);
+    } catch {
+      await sleep(1000);
+      continue;
+    }
     if (res.status === rpc.Api.GetTransactionStatus.SUCCESS) {
       return {
         hash,

@@ -160,4 +160,26 @@ Next: P4-T1 NGO console completion + P4-T2 auditor console implementation.
 - Read back from the real campaign contract: `get_campaign(1)` shows token TUSD, quorum 2, max_attempts 3, ngo GBCDM23P…, goal 10000000000, deadline 1801092941, metadata hash + 2 milestones (600/400 TUSD) + 3 auditors == the factory params. Recorded in `data/factory.json` (gitignored) and `DEPLOYMENTS.md`.
 
 **CI:** removed explicit `pnpm/action-setup version: 11` (the red backend job failed there; version comes from packageManager `pnpm@11.16.0`), contract job now runs campaign + factory tests. Push verification pending next push.
+## 2026-12-29 ~01:05 UTC — P8-T1 DONE (full 19-tx testnet lifecycle + docs + judge guide)
+
+**Demo wallet funding (resolves D14):**
+- Added `changeTrust` in `apps/backend/src/deployer.ts` (classic `Operation.changeTrust` submitted to Horizon, because Soroban RPC `prepareTransaction` rejects classic ops with "transaction contains unsupported operation type: OperationTypeChangeTrust") and `scripts/fund-demo.ts` (trustline + SAC mint, idempotent).
+- Real testnet txs: ngo trustline `2124a9f4...7055`, mint `fed36c46...d699`; donor trustline `eabd9f0a...85ee`, mint `b03b181b...bd09`; donor2 trustline `7d61fd80...a169`, mint `1129b89a...7e92` (full hashes in STATE.json).
+
+**RPC reliability fix:** through the tunnel, transient RPC errors were masked by the SDK as "Account not found: <addr>" (rpc.Server.getAccountEntry catches all errors). Added `withRpcRetry` + transient-only retries around getAccount / simulate / prepare / send / getTransaction polling in `apps/backend/src/chain.ts`.
+
+**Full lifecycle seed (`node scripts/seed.ts --force`):**
+- Successful run output: `[seed] done in 282s · 19 on-chain txs · A=#5, B=#6` -> `ready: Campaign A=#5, Campaign B=#6, 19 txs`.
+- Every one of the 19 tx hashes in `data/seed.json` was re-checked against Horizon: **19/19 successful:true** (2026-12-28T23:46:16Z … 23:50:21Z).
+- Campaign A #5 "Solar lamps for 3 villages": create, donate 500 TUSD, stream 250 TUSD/900s, m1 evidence, 2 attestations (200 TUSD released), m2 evidence, 1 attestation (still pending 1/2). On-chain read: status Active, deposited 750 TUSD, released 200 TUSD, milestones [Released, Pending, Locked], 1 stream.
+- Campaign B #6 "Clean water for Kibera school": create, 2 donations (150+100), attempt1 evidence + 2 rejections, attempt2 evidence + 2 rejections -> Failed, refunds claimed by both donors. On-chain read: status Failed, deposited 250 TUSD, refunded 250 TUSD, milestones [Failed, Locked].
+- Earlier interrupted seed runs created partial campaigns #2/#3/#4 (RPC/trustline failures before fixes); they remain on testnet/SQLite as harmless history. Campaign #1 is the factory-launched campaign.
+- `scripts/seed.ts` now also writes the "End-to-end testnet lifecycle (P8-T1)" section of `DEPLOYMENTS.md`; `scripts/deploy.ts` preserves factory + seed sections on re-run.
+
+**Docs + verification tooling:**
+- `README.md` (architecture, live IDs + tx hashes, run commands, judge walkthrough, honest gaps), `JUDGE_GUIDE.md` (click-by-click walkthrough + independent verification), `VIDEO_SCRIPT.md` (scene-by-scene script, labeled **NOT RECORDED YET** — human-only), `docs/BUILD.md` (Windows wasm/test recipe), rewritten `SUBMISSION.md` (current counts: 43+8+28 tests, 19 seed txs, factory, real links).
+- `scripts/demo-smoke.ts` (replaces the broken `pnpm smoke` target): read-only live testnet verification -> **12/12 PASS** (factory initialized + points at campaign contract, Campaign A Active/released, Campaign B Failed/refunded).
+- Re-verified: `node scripts/contract-test.mjs` 43/43 + 8/8; backend 28/28; tsc clean.
+
+**Blind judge audit after seed (before committing):** 76/100 BLOCK — gaps: uncommitted deliverables, stale SUBMISSION/trackers, missing video (human-only), broken `pnpm smoke`, README pointing to missing BUILD-RECIPE, UI gaps, unverified CI/Docker/fresh-clone. Fixing docs/tooling/commit gaps now; video + GitHub push remain human-only.
 

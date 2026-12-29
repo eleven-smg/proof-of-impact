@@ -2,7 +2,7 @@
   "project": "proof-of-impact",
   "sprint": "Stellar Hacks: Full Orbit — Proof of Impact",
   "deadline_utc": "2026-12-29T20:00:00Z",
-  "updated_at": "2026-12-28T23:38:03.107Z",
+  "updated_at": "2026-12-29T00:47:06.210Z",
   "tasks": [
     {
       "id": "P0-T1",
@@ -363,8 +363,38 @@
       "depends_on": [
         "P7-T1"
       ],
-      "status": "todo",
-      "files": []
+      "status": "done",
+      "files": [
+        "scripts/fund-demo.ts",
+        "scripts/seed.ts",
+        "scripts/demo-smoke.ts",
+        "apps/backend/src/chain.ts",
+        "apps/backend/src/deployer.ts",
+        "docs/BUILD.md",
+        "README.md",
+        "JUDGE_GUIDE.md",
+        "VIDEO_SCRIPT.md",
+        "SUBMISSION.md",
+        "DEPLOYMENTS.md"
+      ],
+      "evidence": {
+        "verified_at": "2026-12-29T00:47:06.210Z",
+        "seed": {
+          "campaign_a": 5,
+          "campaign_b": 6,
+          "txs": 19,
+          "all_horizon_successful": true,
+          "seeded_at": "2026-12-28T23:50:55.318Z",
+          "totals": "A: 8 txs (Active, 750 TUSD deposited, 200 TUSD released, 1 pending 1/2 approval); B: 11 txs (Failed after 2 rejected attempts, 250/250 TUSD refunded)"
+        },
+        "fund_demo": "trustline + SAC mint for ngo/donor/donor2 via scripts/fund-demo.ts (6 real testnet txs)",
+        "smoke": "node scripts/demo-smoke.ts -> 12/12 live testnet checks PASS",
+        "tests": "campaign 43/43, factory 8/8, backend 28/28; tsc backend+web clean",
+        "human_pending": [
+          "demo video recording (VIDEO_SCRIPT.md prepared, NOT RECORDED YET)",
+          "GitHub Actions run on latest commits after push"
+        ]
+      }
     }
   ]
 }

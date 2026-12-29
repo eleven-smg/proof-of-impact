@@ -1,14 +1,15 @@
 {
-  "current_version": "v0.4",
+  "current_version": "v1.0",
   "current_phase": "P8",
-  "current_task": "P8-T1: Full end-to-end testnet deployment + audit",
-  "last_commit": "424296d",
-  "updated_at": "2026-12-28T23:38:03.108Z",
+  "current_task": "P8-T1 complete: end-to-end testnet lifecycle + docs",
+  "last_commit": "b110f71",
+  "updated_at": "2026-12-29T00:47:06.210Z",
   "test_status": {
-    "contract": "campaign 43/43 + factory 8/8 green via node scripts/contract-test.mjs (factory tests run against pinned campaign.optimized.wasm fixture)",
-    "backend": "28/28 API tests green; tsc --noEmit clean"
+    "contract": "campaign 43/43 + factory 8/8 green via node scripts/contract-test.mjs",
+    "backend": "28/28 API tests green (node --test \"test/*.test.ts\"); tsc --noEmit backend+web clean",
+    "live": "demo-smoke 12/12 PASS against testnet (factory initialized, #5 Active released 200 TUSD, #6 Failed refunded 250 TUSD)"
   },
-  "next_up": "P8-T1: run full testnet seed lifecycle (create/donate/stream/evidence/attest/release + reject->refund), write README.md + JUDGE_GUIDE.md, update SUBMISSION.md, prepare video script",
+  "next_up": "Final housekeeping: docs/FEATURE-GUIDE.md + docs/tour/onboarding.html + ROADMAP.md, fresh blind judge, then DONE.md if all verified",
   "blockers": [],
   "resolved_blockers": [
     "testnet TxSorobanInvalid on deploy — root cause was CLI passphrase/URL quoting in blind retries; SDK deploy path (scripts/deploy.ts) succeeded (DECISIONS D12)",
@@ -36,6 +37,25 @@
       "create_tx": "ecf2064bd883cb70cbbba2cc7f4e5f9e5e625eef6779e093150194950d8c6104",
       "campaign_id": 1,
       "horizon_verified": true
+    },
+    "seed": {
+      "campaign_a_id": 5,
+      "campaign_b_id": 6,
+      "txs": 19,
+      "all_horizon_successful": true,
+      "seeded_at": "2026-12-28T23:50:55.318Z"
+    },
+    "fund_demo_txs": {
+      "ngo_trustline": "2124a9f44e166abf6dd15f758d8318045db4bd755a8c7f9b7193cfea7e717055",
+      "ngo_mint": "fed36c46ce561d35f50b81c3dc37dcab9e721d9eac0552dee81a24a5394ed699",
+      "donor_trustline": "eabd9f0aa2bbda55d93585f74f609e997e671ebe424dfdd5f593aed7d02085ee",
+      "donor_mint": "b03b181b19a810567e8096ac62c00d2e3509fc61d6ead5e8c861365ce128bd09",
+      "donor2_trustline": "7d61fd80db280f816e9c458c8d709f0322e88be633f06e04470c56175185a169",
+      "donor2_mint": "1129b89a5d643c77ffbad43007b7bddaaddab111978a36c6dfbdd0231d017e92"
     }
-  }
+  },
+  "human_pending": [
+    "record demo video following VIDEO_SCRIPT.md",
+    "push latest commits and verify GitHub Actions green"
+  ]
 }
