@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proof of Impact — Guided Tour</title>
+  <style>
+    :root {
+      --ink-950: #0b0c0f;
+      --ink-900: #101114;
+      --ink-800: #18191c;
+      --ink-700: #25262a;
+      --ink-600: #383a3e;
+      --moss-500: #8c926e;
+      --moss-400: #a0a888;
+      --moss-300: #b4ba99;
+      --moss-200: #c8d0b5;
+      --moss-100: #dce2da;
+      --red-500: #e85d5d;
+      --red-400: #f0a0a0;
+      --amber-glow: #d2a848;
+    }
+
+    html { box-sizing: borderbox; }
+    *, *:before, *:after { box-sizing: inherit; }
+
+    body {
+      margin: 0; padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--ink-950);
+      color: var(--moss-200);
+      line-height: 1.5;
+    }
+
+    /* Slide container */
+    #tour { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .slide.active { display: flex; }
+
+    /* ---- Navigation ---- */
+    .nav { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; gap: 0.5rem; }
+    .nav-dot {
+      width: 0.75rem; height: 0.75rem;
+      border: 2px solid var(--moss-300);
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .nav-dot.active { background: var(--moss-500); border-color: var(--moss-500); }
+    .nav-dot:hover { border-color: var(--moss-400); }
+
+    /* ---- Prev/Next buttons ---- */
+    .nav-btn {
+      position: absolute; padding: 0.5rem; background: var(--ink-800);
+      border: 1px solid var(--ink-600); color: var(--moss-300);
+      font-size: 1.25rem; cursor: pointer; border-radius: 4px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .nav-btn:hover { background: var(--ink-700); border-color: var(--moss-400); color: var(--moss-400); }
+    #prev { left: 1rem; }
+    #next { right: 1rem; }
+
+    /* ---- Footer ---- */
+    .footer {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 0.75rem 1rem;
+      font-size: 0.75rem; color: var(--moss-200/60);
+      text-align: center; border-top: 1px solid var(--ink-600/50);
+    }
+
+    /* ---- Slide content ---- */
+    .slide h1 { margin: 0 0 1rem; font-size: 2rem; font-weight: 600; letter-spacing: -0.02em; }
+    .slide h2 { margin: 0 0 1rem; font-size: 1.25rem; font-weight: 500; color: var(--moss-300); }
+    .slide p { margin: 0 0 1rem; color: var(--moss-200/70); font-size: 0.95rem; }
+    .slide .hint { color: var(--moss-200/50); font-size: 0.8rem; }
+
+    /* Dashboard slide */
+    .dash { width: 100%; max-width: 640px; }
+    .dash .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-bottom 2rem; }
+    .stat-card {
+      background: var(--ink-800); border: 1px solid var(--ink-600/50);
+      border-radius: 12px; padding: 1rem; text-align: center;
+    }
+    .stat-card .value { font-size: 2rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .stat-card .label { font-size: 0.75rem; color: var(--moss-200/50); text-transform: uppercase; letter-spacing: 0.1em; }
+    .camp-list { margin-top: 1rem; }
+    .camp-card {
+      background: var(--ink-800); border: 1px solid var(--ink-600/50);
+      border-radius 12px; padding 1rem; margin-bottom 0.75rem;
+    }
+    .camp-card .header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom 0.5rem; }
+    .camp-card .title { font-weight: 500; }
+    .camp-card .status { padding 0.25rem 0.5rem; border-radius 4px; font-size 0.75rem; font-weight 500; }
+    .camp-card .active { background: var(--moss-500/20); color: var(--moss-400); }
+    .camp-card .failed { background: var(--red-500/20); color: var(--red-400); }
+    .camp-card .pending { background: var(--amber-glow/20); color: var(--moss-300); }
+
+    /* Campaign A detail slide */
+    .detail-a { width: 100%; max-width: 640px; }
+    .detail-a .status-pill { display: inline-block; padding 0.25rem 0.5rem; border-radius 4px; font-size 0.75rem; font-weight 500; margin-right 0.5rem; }
+    .status-released { background: var(--moss-500/20); color: var(--moss-400); }
+    .status-pending { background: var(--amber-glow/20); color: var(--moss-300); }
+    .status-locked { background: var(--ink-600/30); color: var(--moss-300); }
+    .status-failed { background: var(--red-500/20); color: var(--red-400); }
+    .ms-row { display: grid; grid-template-columns: auto 1fr auto; gap 1rem; align-items: start; margin-bottom 0.75rem; }
+    .ms-row .num { font-family: monospace; color: var(--moss-400); }
+    .ms-row .status { padding 0.1rem 0.4rem; border-radius 4px; font-size 0.7rem; }
+    .ms-row .amount { font-family: monospace; }
+    .ms-row .released { color: var(--moss-400); }
+    .ms-row .pending { color: var(--amber-glow); }
+    .ms-row .locked { color: var(--moss-300); }
+    .ms-row .failed { color: var(--red-400); }
+
+    /* Campaign B detail slide */
+    .detail-b { width: 100%; max-width: 640px; }
+    .detail-b .status-failed { background: var(--red-500/30); color: var(--red-400); margin-bottom 1rem; display: inline-block; padding 0.5rem; border-radius 6px; }
+    .ms-b-row { margin-bottom 0.75rem; padding-bottom 0.75rem; border-bottom 1px solid var(--ink-600/30); }
+    .ms-b-row:last-child { border-bottom: none; }
+
+    /* NGO console slide */
+    .ngo-console { width: 100%; max-width: 640px; }
+    .ngo-console .camp-summary { background: var(--ink-800); border 1px solid var(--ink-600/50); border-radius 12px; padding 1rem; margin-bottom 1rem; }
+    .ngo-console .meta-editor { background: var(--ink-800); border 1px solid var(--ink-600/50); border-radius 12px; padding 1rem; }
+    .ngo-console .field { margin-bottom 0.75rem; }
+    .ngo-console .field label { display block; font-size 0.75rem; text-transform uppercase; letter-spacing 0.05rem; color var(--moss-200/50); margin-bottom 0.25rem; }
+    .ngo-console .field input, .ngo-console .field select { width 100%; background var(--ink-950); border 1px solid var(--ink-600); color var(--moss-200); padding 0.5rem; border-radius 6px; }
+
+    /* Auditor console slide */
+    .auditor-console { width: 100%; max-width: 640px; }
+    .auditor-console .queue-item { background var(--ink-800); border 1px solid var(--ink-600/50); border-radius 12px; padding 1rem; margin-bottom 1rem; }
+    .auditor-console .pending-ms { background var(--ink-800); border 1px solid var(--amber-glow/50); border-radius 8px; padding 0.75rem; margin-bottom 0.5rem; }
+    .auditor-console .reason-field { margin-top 0.5rem; }
+    .auditor-console .reason-field input { width 100%; background var(--ink-950); border 1px solid var(--ink-600); color var(--moss-200); padding 0.5rem; border-radius 6px; font-size 0.85rem; }
+
+    /* Donor portfolio slide */
+    .donor-portfolio { width: 100%; max-width: 640px; }
+    .donor-portfolio .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap 1rem; margin-bottom 1rem; }
+    .stat-box { background var(--ink-800); border 1px solid var(--ink-600/50); border-radius 10px; padding 0.75rem; text-align center; }
+    .stat-box .value { font-size 1.5rem; font-weight 600; }
+    .stat-box .label { font-size 0.7rem; color var(--moss-200/50); text-transform uppercase; letter-spacing 0.05rem; margin-top 0.25rem; }
+    .donations-list .donation { background var(--ink-800); border 1px solid var(--ink-600/50); border-radius 8px; padding 0.75rem; margin-bottom 0.5rem; }
+    .donation .kind { font-size 0.75rem; color var(--moss-200/50); }
+    .donation .amount { font-family monospace; font-weight 600; }
+    .refunds-list .refund { background var(--ink-800); border 1px solid var(--ink-600/50); border-radius 8px; padding 0.75rem; margin-bottom 0.5rem; }
+    .refund .amount { font-family monospace; }
+
+    /* Create campaign slide */
+    .create-camp { width: 100%; max-width: 640px; }
+    .create-camp .form-section { margin-bottom 1.5rem; }
+    .create-camp .form-section h3 { font-size 0.85rem; text-transform uppercase; letter-spacing 0.05rem; color var(--moss-300); margin-bottom 0.5rem; }
+    .create-camp .field { margin-bottom 0.75rem; }
+    .create-camp .field label { display block; font-size 0.75rem; text-transform uppercase; letter-spacing 0.05rem; color var(--moss-200/50); margin-bottom 0.25rem; }
+    .create-camp .field input, .create-camp .field select, .create-camp .field textarea { width 100%; background var(--ink-950); border 1px solid var(--ink-600); color var(--moss-200); padding 0.5rem; border-radius 6px; font-family inherit; }
+    .create-camp .field textarea { min-height 80px; resize vertical; }
+    .create-camp .milestone-row { display grid; grid-template-columns: 1fr 1fr 1fr; gap 0.75rem; align-items start; margin-bottom 0.75rem; }
+    .create-camp .milestone-row .field { margin-bottom 0; }
+    .create-camp .add-ms { text-align center; margin 1rem 0; }
+    .create-camp .add-ms button { background var(--moss-500); color var(--ink-950); padding 0.5rem 1rem; border none; border-radius 6px; cursor pointer; font-size 0.85rem; }
+    .create-camp .goal-sum { font-size 0.75rem; color var(--moss-200/50); margin-top 0.25rem; }
+
+    /* Metadata browser slide */
+    .metadata-browse { width: 100%; max-width: 640px; }
+    .metadata-browse .search-form { background var(--ink-800); border 1px solid var(--ink-600/50); border-radius 12px; padding 1rem; margin-bottom 1rem; }
+    .metadata-browse .search-form input { width 100%; background var(--ink-950); border 1px solid var(--ink-600); color var(--moss-200); padding 0.5rem; border-radius 6px; font-family monospace; }
+    .metadata-browse .search-form button { margin-left 0.5rem; padding 0.5rem 1rem; background var(--moss-500); color var(--ink-950); border none; border-radius 6px; cursor pointer; }
+    .metadata-browse .result { margin-top 1rem; }
+    .metadata-browse .result .camp-link { color var(--moss-400); text-decoration underline; }
+    .metadata-browse .result .raw-json { background var(--ink-950); border 1px solid var(--ink-600); border-radius 6px; padding 1rem; font-size 0.75rem; font-family monospace; overflow-x auto; }
+
+    /* No-js / fallthrough */
+    .no-js { padding 2rem; text-align center; }
+  </style>
+</head>
+<body>
+  <div id="tour">
+    <!-- Slide 1: Dashboard -->
+    <div class="slide active" id="slide-1">
+      <div class="dash">
+        <h1>Proof of Impact — Dashboard</h1>
+        <p class="hint">The verified donation streams overview — every dollar is gated behind auditor quorum approval.</p>
+
+        <div class="stats">
+          <div class="stat-card"><div class="value">3</div><div class="label">Campaigns</div></div>
+          <div class="stat-card"><div class="value">682 TUSD</div><div class="label">Donated</div></div>
+          <div class="stat-card"><div class="value">341 TUSD</div><div class="label">Released</div></div>
+          <div class="stat-card"><div class="value">182 TUSD</div><div class="label">Locked / refunded</div></div>
+        </div>
+
+        <div class="camp-list">
+          <div class="camp-card active">
+            <div class="header">
+              <div class="title">#5 Solar lamps for 3 villages</div>
+              <span class="status active">Active</span>
+            </div>
+            <div class="meta">Volta Region, Ghana · Clean energy</div>
+            <div class="progress">
+              <div>Raised 500 of 1200 TUSD (42%)</div>
+              <div class="progress-bar"><div style="width:42%"></div></div>
+              <div>released 28% · countdown 18d 03h</div>
+            </div>
+            <div class="meta">1 of 3 milestones released · 4 evidence · 3 attestations</div>
+          </div>
+          <div class="camp-card failed">
+            <div class="header">
+              <div class="title">#6 Clean water for Kibera school</div>
+              <span class="status failed">Failed</span>
+            </div>
+            <div class="meta">Kibera, Nairobi, Kenya · Water & sanitation</div>
+            <div class="progress">
+              <div>Raised 250 of 400 TUSD (63%)</div>
+              <div class="progress-bar"><div style="width:63%"></div></div>
+              <div>released 0% · refunds open</div>
+            </div>
+            <div class="meta">2 of 2 milestones failed · 2 refunds claimed</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2: Campaign A detail (#5) -->
+    <div class="slide" id="slide-2">
+      <div class="detail-a">
+        <h1>Campaign Detail — #5 Solar lamps for 3 villages</h1>
+        <p class="hint">Full campaign page — milestones, donations, streams, attestations, activity.</p>
+
+        <div class="status-row">
+          <span class="status-pill released">Released</span>
+          <span class="status-pill pending">In review</span>
+          <span class="status-pill locked">Locked</span>
+        </div>
+
+        <h2>Milestones</h2>
+        <div class="ms-row">
+          <span class="num">#1</span>
+          <div>
+            <div class="title">Pilot: 120 lamps in Village A</div>
+            <div class="description">Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.</div>
+            <div class="requirement">Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head.</div>
+          </div>
+          <span class="amount">200.00 TUSD</span>
+          <span class="released">Released</span>
+        </div>
+        <div class="ms-row">
+          <span class="num">#2</span>
+          <div>
+            <div class="title">Village B and C rollout</div>
+            <div class="description">Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.</div>
+            <div class="requirement">Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet.</div>
+          </div>
+          <span class="amount">300.00 TUSD</span>
+          <span class="pending">In review</span>
+        </div>
+        <div class="ms-row">
+          <span class="num">#3</span>
+          <div>
+            <div class="title">12-month maintenance & monitoring</div>
+            <div class="description">Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.</div>
+            <div class="requirement">Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey.</div>
+          </div>
+          <span class="amount">700.00 TUSD</span>
+          <span class="locked">Locked</span>
+        </div>
+
+        <h2>Donations (2)</h2>
+        <div class="donation-summary">
+          <div>Amina: once — 500.00 TUSD · <a href="#" class="tx-link">2a69b15…c79afd</a></div>
+          <div>Kofi: stream 900s — 250.00 TUSD · <a href="#" class="tx-link">29aa235…c0b8</a></div>
+        </div>
+
+        <h2>Streams & vesting</h2>
+        <div class="vesting-bar"><div style="width:100%"></div> 100% vested · 900s</div>
+
+        <h2>Attestations (3)</h2>
+        <div class="attest-list">
+          <div>Amara — APPROVE · milestone 1</div>
+          <div>Luis — APPROVE · milestone 1 (quorum reached, 200 TUSD released)</div>
+          <div>Chen — pending</div>
+        </div>
+
+        <h2>Activity</h2>
+        <div class="activity-feed">
+          <div>campaign.created · 91766e7…c3da913af</div>
+          <div>donated · 2a69b15…c79afd</div>
+          <div>evidence submitted · milestone 1</div>
+          <div>attested · Amara, Luis · milestone 1 released</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: Campaign B detail (#6) -->
+    <div class="slide" id="slide-3">
+      <div class="detail-b">
+        <h1>Campaign Detail — #6 Clean water for Kibera school</h1>
+        <p class="hint">Demonstrates the accountability path: weak evidence rejected twice, campaign fails, donors refunded.</p>
+
+        <span class="status-failed">Failed — refunds open</span>
+
+        <h2>Milestones</h2>
+        <div class="ms-b-row">
+          <span class="num">#1</span>
+          <div>
+            <div class="title">Borehole survey, permits & test drilling</div>
+            <div class="description">Licensed hydrogeologist survey, county abstraction permit and test drilling of the school borehole.</div>
+            <div class="requirement">Licensed hydrogeologist survey report, county permit, itemised drilling contractor invoice.</div>
+          </div>
+          <span class="amount">150.00 TUSD</span>
+          <span class="failed">Failed</span>
+        </div>
+        <div class="ms-b-row">
+          <span class="num">#2</span>
+          <div>
+            <div class="title">Storage tank, filtration & handover</div>
+            <div class="description">5,000 L storage tank, three-stage filtration, plumbing and handover to the school board.</div>
+            <div class="requirement">Delivery note + serial numbers for tank and filters, installation photos, water quality lab certificate.</div>
+          </div>
+          <span class="amount">250.00 TUSD</span>
+          <span class="locked">Locked</span>
+        </div>
+
+        <h2>Attestations (4)</h2>
+        <div class="attest-list">
+          <div>Amara — REJECT · "The receipt is an un‑itemised handwritten note: no vendor, no registration number, no date."</div>
+          <div>Luis — REJECT · "Agree with auditor 1. Rejected — resubmit with a proper invoice, permit and survey report."</div>
+          <div>Luis — REJECT · "Photo is underexposed, carries no geo‑tag and does not match the school coordinates."</div>
+          <div>Chen — REJECT · "As community representative I visited the site: no rig, no survey stakes, no permit posted."</div>
+        </div>
+
+        <h2>Refunds</h2>
+        <div class="refunds-summary">
+          <div>Amina: 150.00 TUSD claimed · <a href="#" class="tx-link">fe0ce42…5af</a></div>
+          <div>Kofi: 100.00 TUSD claimed · <a href="#" class="tx-link">2b48165…e8ff9</a></div>
+        </div>
+
+        <h2>Activity</h2>
+        <div class="activity-feed">
+          <div>campaign.created · 474554a…dd9ac07</div>
+          <div>donated1 · 70da535…ea5ea93</div>
+          <div>donated2 · 58a18b4…84592</div>
+          <div>rejected 2‑of‑3 · max‑attempts hit · FAILED</div>
+          <div>refund1 · fe0ce42…5af</div>
+          <div>refund2 · 2b48165…e8ff9</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4: NGO Console -->
+    <div class="slide" id="slide-4">
+      <div class="ngo-console">
+        <h1>NGO Console</h1>
+        <p class="hint">Manage campaign metadata and view your campaigns' state.</p>
+
+        <div class="camp-summary">
+          <div><strong>#5 Solar lamps for 3 villages</strong> — Active · 500 / 1200 TUSD raised · 28% released</div>
+          <button class="btn-primary" style="width:100%">Edit metadata</button>
+        </div>
+
+        <div class="camp-summary">
+          <div><strong>#6 Clean water for Kibera school</strong> — Failed · 250 / 400 TUSD raised · refunds open</div>
+          <button class="btn-primary" style="width:100%">Edit metadata</button>
+        </div>
+
+        <!-- Metadata editor for campaign #5 -->
+        <div class="meta-editor" style="display:none">
+          <div class="field"><label>Title</label><input value="Solar lamps for 3 villages"></div>
+          <div class="field"><label>NGO name</label><input value="Solar Future Collective"></div>
+          <div class="field"><label>Location</label><input value="Volta Region, Ghana"></div>
+          <div class="field"><label>Category</label><select><option value="Community" selected>Community</option><option value="Water">Water</option><option value="Education">Education</option><option value="Health">Health</option><option value="Climate">Climate</option><option value="Disaster relief">Disaster relief</option></select></div>
+          <div class="field"><label>Summary</label><textarea>Clean light for 480 students and 1,100 residents across three off‑grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on‑chain evidence hashes.</textarea></div>
+          <div class="field"><label>Milestone 1 title</label><input value="Pilot: 120 lamps in Village A"></div>
+          <div class="field"><label>Milestone 1 description</label><input value="Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households."></div>
+          <div class="field"><label>Milestone 1 requirement</label><input value="Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."></div>
+          <button class="btn-primary" style="width:100%">Save metadata</button>
+          <p class="hint">Saves to off‑chain SQLite/JSON only — on‑chain metadata hash unchanged.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5: Auditor Console -->
+    <div class="slide" id="slide-5">
+      <div class="auditor-console">
+        <h1>Auditor Console</h1>
+        <p class="hint">Review pending milestones and attest (approve/reject) with quorum enforcement.</p>
+
+        <div class="queue-item">
+          <div><strong>#5 Solar lamps for 3 villages</strong> — milestone #2 "Village B and C rollout"</div>
+          <div class="meta">NGO Solar Future Collective · quorum 2 · 1 pending · 1 approved awaiting vesting</div>
+          <div class="pending-ms">
+            <div><strong>300.00 TUSD</strong> — In review</div>
+            <div class="requirement">Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet.</div>
+          </div>
+          <div class="meta">attempts 1 · approvals 1/2</div>
+          <div class="reason-field">
+            <label>Reason (hashed on-chain, shown to the NGO)</label>
+            <input placeholder="Why approve or reject? (min 4 characters — hashed on-chain)">
+          </div>
+          <div style="margin-top 0.75rem; display:flex; gap 0.5rem">
+            <button class="btn-primary" disabled>Approve</button>
+            <button class="btnGhost" disabled>Reject</button>
+          </div>
+        </div>
+
+        <h2>Already approved — Try release</h2>
+        <div class="queue-item">
+          <div>Milestone #1 — 200.00 TUSD · Released · Approved · funds vested</div>
+          <button class="btnGhost">Try release</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 6: Donor Portfolio -->
+    <div class="slide" id="slide-6">
+      <div class="donor-portfolio">
+        <h1>Donor Portfolio</h1>
+        <p class="hint">Every donation and refund indexed from testnet events.</p>
+
+        <div class="stats">
+          <div class="stat-box"><div class="value">500.00 TUSD</div><div class="label">Donated</div></div>
+          <div class="stat-box"><div class="value">0 TUSD</div><div class="label">Refunded</div></div>
+          <div class="stat-box"><div class="value">0 TUSD</div><div class="label">Still locked*</div></div>
+          <div class="stat-box"><div class="value">Donor · Amina Diallo</div><div class="label">Account</div></div>
+        </div>
+
+        <h2>Donations (2)</h2>
+        <div class="donations-list">
+          <div class="donation">
+            <div class="kind">once · 500.00 TUSD</div>
+            <div><a href="#" class="tx-link">campaign #5</a></div>
+            <div class="amount">500.00 TUSD</div>
+          </div>
+          <div class="donation">
+            <div class="kind">stream 900s · 250.00 TUSD</div>
+            <div><a href="#" class="tx-link">campaign #5</a></div>
+            <div class="amount">250.00 TUSD</div>
+          </div>
+        </div>
+
+        <h2>Refunds (1)</h2>
+        <div class="refunds-list">
+          <div class="refund">150.00 TUSD · <a href="#" class="tx-link">campaign #6</a></div>
+        </div>
+
+        <p class="hint">* "Still locked" is a display estimate bounded by campaign balances; per‑donor refund accounting is pull‑based in the contract (claim_refund).</p>
+      </div>
+    </div>
+
+    <!-- Slide 7: Create Campaign -->
+    <div class="slide" id="slide-7">
+      <div class="create-camp">
+        <h1>New Campaign</h1>
+        <p class="hint">Only the NGO role can open a campaign. Goal = sum of milestone amounts.</p>
+
+        <div class="form-section">
+          <div class="field"><label>Title</label><input placeholder="Clean water for Kandi"></div>
+          <div class="field"><label>NGO name</label><input placeholder="Solar Future Collective"></div>
+          <div class="field"><label>Location</label><input placeholder="Kandi, Burkina Faso"></div>
+          <div class="field"><label>Category</label>
+            <select>
+              <option value="Community" selected>Community</option>
+              <option value="Water">Water</option>
+              <option value="Education">Education</option>
+              <option value="Health">Health</option>
+              <option value="Climate">Climate</option>
+              <option value="Disaster relief">Disaster relief</option>
+            </select>
+          </div>
+          <div class="field"><label>Summary</label><textarea placeholder="What the money is for, in one or two sentences."></textarea></div>
+          <div class="field"><label>Deadline</label><input type="datetime-local"></div>
+          <div class="field"><label>Auditor quorum</label><input min="1" value="2"></div>
+          <div class="field"><label>Max evidence attempts</label><input min="1" max="10" value="2"></div>
+        </div>
+
+        <div class="form-section">
+          <h3>Auditor panel</h3>
+          <div class="field"><label>auditor1 · Amara Okafor</label><input type="checkbox" checked></div>
+          <div class="field"><label>auditor2 · Luis Ferreira</label><input type="checkbox" checked></div>
+          <div class="field"><label>auditor3 · Chen Wei</label><input type="checkbox" checked></div>
+        </div>
+
+        <div class="form-section">
+          <h3>Milestones (goal = sum of amounts)</h3>
+          <div class="milestone-row">
+            <div><label>Milestone 1 title</label><input placeholder="Drill & test borehole"></div>
+            <div><label>Description</label><input placeholder="What gets done"></div>
+            <div><label>Requirement</label><input placeholder="Photos + invoice"></div>
+            <div><label>TUSD</label><input inputMode="decimal" placeholder="150"></div>
+          </div>
+          <div class="milestone-row">
+            <div><label>Milestone 2 title</label><input placeholder="Storage tank, filtration & handover"></div>
+            <div><label>Description</label><input placeholder="5,000 L tank, three‑stage filtration"></div>
+            <div><label>Requirement</label><input placeholder="Delivery note + serial numbers"></div>
+            <div><label>TUSD</label><input inputMode="decimal" placeholder="250"></div>
+          </div>
+        </div>
+
+        <div class="goal-sum">Goal: 400.00 TUSD (150 + 250)</div>
+
+        <div class="add-ms"><button>+ Add milestone</button></div>
+
+        <div class="form-section">
+          <button class="btn-primary" disabled>Create campaign (real testnet tx)</button>
+          <span class="hint">disabled until title, at least one milestone amount > 0, and a deadline are set</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 8: Metadata Browser -->
+    <div class="slide" id="slide-8">
+      <div class="metadata-browse">
+        <h1>Metadata JSON Store</h1>
+        <p class="hint">Search by SHA‑256 hash prefix — only the hash is on‑chain; files live off‑chain.</p>
+
+        <div class="search-form">
+          <input type="text" placeholder="e.g. the metadata_hash shown on a campaign" />
+          <button>Search</button>
+        </div>
+
+        <div class="result" style="display:none">
+          <div class="camp-link">Campaign #5 · Solar lamps for 3 villages <span class="tx-link">(contract on explorer)</span></div>
+          <div class="meta">Title: Solar lamps for 3 villages · NGO: Solar Future Collective · Volta Region, Ghana · Clean energy</div>
+          <div class="summary">Clean light for 480 students and 1,100 residents across three off‑grid villages in the Volta Region.</div>
+          <ol>
+            <li>Pilot: 120 lamps in Village A — Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head.</li>
+            <li>Village B and C rollout — Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet.</li>
+            <li>12-month maintenance & monitoring — Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey.</li>
+          </ol>
+          <details>
+            <summary>raw JSON</summary>
+            <pre><code>{ "meta": { "title": "Solar lamps for 3 villages", "ngoName": "Solar Future Collective", "location": "Volta Region, Ghana", "category": "Clean energy", "summary": "Clean light for 480 students and 1,100 residents across three off‑grid villages in the Volta Region.", "milestones": [ { "title": "Pilot: 120 lamps in Village A", "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.", "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head." }, { "title": "Village B and C rollout", "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.", "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet." }, { "title": "12-month maintenance & monitoring", "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.", "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey." } ] }, "metadataHash": "8365ec2…c6bf51" }</code></pre>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 9: Header & Footer mockup -->
+    <div class="slide" id="slide-9">
+      <div style="position:fixed; inset:0; padding:1rem; display:flex; justify-content:space-between; align-items:center; background:var(--ink-900); border-bottom:1px solid var(--ink-600/50)">
+        <div style="display:flex; align-items:center; gap 1rem">
+          <span style="grid h-8 w-8 place-items-center rounded-xl bg-moss-500 font-black text-ink-950">P</span>
+          <span style="font-weight bold; font-size 1.25">Proof of <span style="color var(--moss-400)">Impact</span></span>
+        </div>
+        <select style="padding 0.5rem; background var(--ink-950); border 1px solid var(--ink-600); color var(--moss-200)">
+          <option value="ngo">ngo · Solar Future Collective</option>
+          <option value="donor">donor · Amina Diallo</option>
+          <option value="donor2">donor2 · Kofi Mensah</option>
+          <option value="auditor1">auditor1 · Amara Okafor</option>
+          <option value="auditor2">auditor2 · Luis Ferreira</option>
+          <option value="auditor3">auditor3 · Chen Wei</option>
+        </select>
+      </div>
+      <footer class="footer">
+        Demo signer — testnet keys only. Donation asset: Test USDC (TUSD) — a clearly‑labelled demo token, not official USDC.
+      </footer>
+    </div>
+
+    <!-- Slide 10: How to run the real app -->
+    <div class="slide" id="slide-10">
+      <div class="dash">
+        <h1>How to Run the Real App</h1>
+        <ol>
+          <li><strong>Install</strong>: <code>pnpm install</code> (or <code>$env:CI="true"; pnpm install --frozen-lockfile</code> in non-interactive shell)</li>
+          <li><strong>First run</strong>: <code>node scripts/judge.mjs</code> (same as <code>pnpm judge</code>)
+            <br><em>This deploys/seeds on Stellar testnet (~2–3 minutes, real transactions), then starts both servers.</em></li>
+          <li>Or, if already deployed: <code>pnpm dev</code> — starts backend on <code>127.0.0.1:8787</code> and web on <code>http://localhost:5173</code>.</li>
+          <li><strong>Open</strong>: <code>http://localhost:5173</code></li>
+          <li><strong>Health</strong>: <code>http://127.0.0.1:8787/api/health</code></li>
+          <li><strong>Stop</strong>: Ctrl+C in the terminal running <code>judge.mjs</code></li>
+        </ol>
+
+        <p><strong>Recorded deployment data:</strong></p>
+        <ul>
+          <li>Contract ID: <code>CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL</code></li>
+          <li>Token (TUSD) SAC: <code>CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH</code></li>
+          <li>Factory: <code>CCK5ICAYUH4W5PJSBPDIYPS47VC4Y3NUVYNG3NUCGT66PVYCVLQHMVFZ</code></li>
+          <li>Campaign A (#5) — "Solar lamps for 3 villages": milestone 1 Released (200 TUSD), milestone 2 Pending (1/2 approvals), milestone 3 Locked (700 TUSD)</li>
+          <li>Campaign B (#6) — "Clean water for Kibera school": Failed (2 rejections → max attempts, refunds open); refunds already claimed (donor 150 TUSD + donor2 100 TUSD)</li>
+          <li>19 total on-chain transactions (8 for A + 11 for B)</li>
+          <li>Demo identities (testnet keys in <code>data/keys.json</code>): ngo · Solar Future Collective, donor · Amina Diallo, donor2 · Kofi Mensah, auditor1 · Amara Okafor, auditor2 · Luis Ferreira, auditor3 · Chen Wei</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Slide management
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.nav-dot');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+
+    let currentSlide = 0;
+    const totalSlides = slides.length;
+
+    function showSlide(idx) {
+      // Wrap around
+      if (idx < 0) idx = totalSlides - 1;
+      if (idx >= totalSlides) idx = 0;
+
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === idx);
+      });
+
+      dots.forEach((d, i) => {
+        d.classList.toggle('active', i === idx);
+      });
+
+      currentSlide = idx;
+    }
+
+    function nextSlide() { showSlide(currentSlide + 1); }
+    function prevSlide() { showSlide(currentSlide - 1); }
+
+    // Button clicks
+    nextBtn.addEventListener('click', nextSlide);
+    prevBtn.addEventListener('click', prevSlide);
+
+    // Dot clicks
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => showSlide(i));
+    });
+
+    // Keyboard navigation (arrow keys)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // Initialize: show first slide
+    showSlide(0);
+  </script>
+</body>
+</html>
