@@ -1,6 +1,6 @@
 import { NavLink, Route, Routes } from 'react-router-dom';
 import { useActorState, useAsync } from './lib/hooks';
-import { api, STATIC_SNAPSHOT } from './lib/api';
+import { api, STATIC_SNAPSHOT, staticCampaignIds } from './lib/api';
 import { TokenProvider } from './components/ui';
 import Dashboard from './pages/Dashboard';
 import CampaignDetail from './pages/CampaignDetail';
@@ -23,6 +23,7 @@ export default function App() {
   const { actor, setActor, roles, isNgo, isAuditor, isDonor } = useActorState();
   const health = useAsync(() => api.health(), [], { pollMs: 15000 });
   const symbol = health.data?.tokenSymbol ?? 'TUSD';
+  const snapshotIds = STATIC_SNAPSHOT ? staticCampaignIds() : [];
 
   return (
     <TokenProvider value={{ symbol, decimals: 7 }}>
@@ -32,7 +33,8 @@ export default function App() {
             role="status"
             className="border-b border-moss-500/30 bg-moss-500/10 px-4 py-2 text-center text-xs leading-relaxed text-moss-100 sm:text-sm"
           >
-            Read-only static snapshot of live Stellar testnet state (campaigns #1, #5, #6). Run{' '}
+            Read-only static snapshot of live Stellar testnet state
+            {snapshotIds.length ? ` (campaigns ${snapshotIds.map((id) => `#${id}`).join(', ')})` : ''}. Run{' '}
             <code className="rounded bg-ink-900 px-1.5 py-0.5 font-mono text-moss-300">node scripts/judge.mjs</code> locally
             for live transactions.
           </div>

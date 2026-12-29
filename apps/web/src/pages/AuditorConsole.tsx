@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { shortKey } from '@poi/shared';
-import { api } from '../lib/api';
+import { api, STATIC_SNAPSHOT } from '../lib/api';
 import { useActorState, useAsync } from '../lib/hooks';
 import { Card, Empty, ErrorNote, Field, Money, SectionTitle, Spinner, StatusPill, btnGhost, btnPrimary, inputCls } from '../components/ui';
 
@@ -126,9 +126,15 @@ export default function AuditorConsole() {
                 <ul className="mt-2 space-y-1 text-xs">
                   {m.evidence.map((e) => (
                     <li key={e.id} className="flex flex-wrap items-center gap-2 text-moss-200/70">
-                      <a className="text-moss-400 underline" href={e.url} target="_blank" rel="noreferrer">
-                        {e.filename}
-                      </a>
+                      {STATIC_SNAPSHOT ? (
+                        <span className="text-moss-200/50" title="Evidence files need the live API — run locally">
+                          {e.filename}
+                        </span>
+                      ) : (
+                        <a className="text-moss-400 underline" href={e.url} target="_blank" rel="noreferrer">
+                          {e.filename}
+                        </a>
+                      )}
                       <span className="font-mono text-moss-200/40">{e.hash.slice(0, 12)}…</span>
                       <span>{(e.size / 1024).toFixed(1)} KiB</span>
                       {e.note ? <span className="text-moss-200/50">“{e.note}”</span> : null}

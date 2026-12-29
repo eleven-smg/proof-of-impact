@@ -71,3 +71,9 @@ Why it matters: the earlier blind `stellar contract deploy` CLI retries hit `TxS
 
 ## D18 — Human-only items: video not recorded, GitHub CI push verification pending
 **2026-12-29 · noted.** Two remaining items are outside the agent's reach and are explicitly left for a human: (1) the demo video has not been recorded; (2) verification that the GitHub CI workflow runs correctly on push is pending (needs an actual push to GitHub). These are tracked as open, non-code tasks and must not be reported as done until a person completes them.
+
+## D19 — Local launcher spawns Node/Vite directly, no backend --watch
+**2026-12-29 — accepted.** `scripts/dev.mjs` previously ran `pnpm`/`node --watch apps/backend/src/index.ts`; in the judge flow this caused repeated backend restarts (watch triggered by runtime SQLite/data files) and concurrent pnpm runs could corrupt node_modules. Now it spawns `process.execPath` for the API and the Vite JS entry directly, without `--watch`. Result: `node scripts/judge.mjs` reliably serves web `:5173` and API `:8787` and stayed stable while recording the demo video.
+
+## D20 — Static read-only snapshot for public hosting
+**2026-12-29 — accepted.** GitHub Pages only serves static files, so `scripts/snapshot-api.mjs` captures every GET the UI calls (36 endpoints from the live seeded backend) into `apps/web/src/demo-snapshot.json`. The `static` Vite mode (`VITE_STATIC_SNAPSHOT=1`, `VITE_BASE=./`, HashRouter, relative asset base) serves GETs from that snapshot, rejects writes with a clear Read-only

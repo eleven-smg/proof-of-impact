@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { explorerContract, formatAmount, pct, relativeTime, shortKey, type MilestoneDTO } from '@poi/shared';
-import { api } from '../lib/api';
+import { api, STATIC_SNAPSHOT } from '../lib/api';
 import { useActorState, useAsync } from '../lib/hooks';
 import {
   Card,
@@ -60,11 +60,17 @@ function MilestoneRow({ m }: { m: MilestoneDTO }) {
               <>
                 {' '}
                 ·{' '}
-                {m.evidence.map((e) => (
-                  <a key={e.id} className="text-moss-400 underline" href={e.url} target="_blank" rel="noreferrer">
-                    {e.filename}
-                  </a>
-                ))}
+                {m.evidence.map((e) =>
+                  STATIC_SNAPSHOT ? (
+                    <span key={e.id} className="text-moss-200/50" title="Evidence files need the live API — run locally">
+                      {e.filename}
+                    </span>
+                  ) : (
+                    <a key={e.id} className="text-moss-400 underline" href={e.url} target="_blank" rel="noreferrer">
+                      {e.filename}
+                    </a>
+                  ),
+                )}
               </>
             ) : null}
           </span>
@@ -177,9 +183,15 @@ export default function CampaignDetail() {
           </div>
           <div className="flex items-center gap-2">
             <StatusPill status={k.status} />
-            <a className={btnGhost} href={`/api/export/donations.csv?campaignId=${k.id}`} target="_blank" rel="noreferrer">
-              CSV
-            </a>
+            {STATIC_SNAPSHOT ? (
+              <span className={`${btnGhost} cursor-not-allowed opacity-40`} title="CSV export needs the live API — run locally">
+                CSV
+              </span>
+            ) : (
+              <a className={btnGhost} href={`/api/export/donations.csv?campaignId=${k.id}`} target="_blank" rel="noreferrer">
+                CSV
+              </a>
+            )}
           </div>
         </div>
         {d.meta.summary ? <p className="mt-3 text-sm leading-relaxed text-moss-100/80">{d.meta.summary}</p> : null}

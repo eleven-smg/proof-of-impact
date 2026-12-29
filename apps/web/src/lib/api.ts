@@ -21,7 +21,7 @@ const ACTOR_EVENT = 'poi-actor-change';
 /** True only for the read-only GitHub Pages build (`vite build --mode static`). */
 export const STATIC_SNAPSHOT = import.meta.env.VITE_STATIC_SNAPSHOT === '1';
 export const STATIC_SNAPSHOT_MESSAGE =
-  'Read-only static demo snapshot — run locally with node scripts/judge.mjs for live transactions.';
+  'Read-only static demo snapshot — run locally with `node scripts/judge.mjs` for live transactions.';
 const SNAPSHOT: Record<string, unknown> = snapshotJson as Record<string, unknown>;
 
 /** Same canonical key scheme as scripts/snapshot-api.mjs. */
@@ -32,6 +32,39 @@ function snapshotKey(rawPath: string): string {
   const params = [...url.searchParams.entries()].sort(([a], [b]) => a.localeCompare(b));
   const qs = params.length ? `?${new URLSearchParams(params).toString()}` : '';
   return `${pathname}${qs}`;
+}
+
+/** Look up a captured GET response: exact key, else /api/metadata hash-prefix, else pathname. */
+function lookupSnapshot(rawPath: string): unknown {
+  const url = new URL(rawPath, 'http://snapshot.local');
+  let pathname = url.pathname.replace(/\/+$/, '');
+  if (!pathname) pathname = '/';
+  const exact = snapshotKey(rawPath);
+  if (Object.prototype.hasOwnProperty.call(SNAPSHOT, exact)) return SNAPSHOT[exact];
+  if (pathname === '/api/metadata') {
+    const wanted = (url.searchParams.get('hash') ?? '').toLowerCase();
+    if (wanted) {
+      for (const [key, value] of Object.entries(SNAPSHOT)) {
+        if (!key.startsWith('/api/metadata?')) continue;
+        const stored = (new URLSearchParams(key.slice(key.indexOf('?') + 1)).get('hash') ?? '').toLowerCase();
+        if (stored && stored.startsWith(wanted) && value && typeof value === 'object') {
+          return { ...(value as Record<string, unknown>), hash: wanted };
+        }
+      }
+    }
+  }
+  if (Object.prototype.hasOwnProperty.call(SNAPSHOT, pathname)) return SNAPSHOT[pathname];
+  return undefined;
+}
+
+/** Campaign ids present in the captured `/api/campaigns` list (for the banner). */
+export function staticCampaignIds(): number[] {
+  const list = SNAPSHOT['/api/campaigns'];
+  if (!Array.isArray(list)) return [];
+  const ids = list
+    .map((row) => (row && typeof row === 'object' ? (row as { campaign?: { id?: unknown } }).campaign?.id : undefined))
+    .filter((id): id is number => typeof id === 'number');
+  return [...new Set(ids)];
 }
 
 export function currentActor(): string {
@@ -76,11 +109,10 @@ async function request<T>(path: string, opts: PoiRequestOpts = {}): Promise<T> {
   if (STATIC_SNAPSHOT) {
     const method = (opts.method ?? 'GET').toUpperCase();
     if (method !== 'GET') throw new ApiError(STATIC_SNAPSHOT_MESSAGE, 409);
-    const key = snapshotKey(path);
-    if (!Object.prototype.hasOwnProperty.call(SNAPSHOT, key)) {
-      throw new ApiError(STATIC_SNAPSHOT_MESSAGE, 409);
-    }
-    return structuredClone(SNAPSHOT[key]) as T;
+    const data = lookupSnapshot(path);
+    if (data === undefined) throw new ApiError(STATIC_SNAPSHOT_MESSAGE, 409);
+    // Own copy per caller so UI edits never mutate the embedded snapshot table.
+    return structuredClone(data) as T;
   }
   const headers = new Headers(opts.headers);
   headers.set('x-poi-actor', opts.actor ?? currentActor());

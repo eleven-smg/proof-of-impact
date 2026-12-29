@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Proof of Impact — milestone-gated donation vault on Stellar testnet</title>
+    <meta
+      name="description"
+      content="Donation streams that unlock only when the books, the photos and the auditors agree. Milestone-gated Soroban vault + factory on Stellar testnet."
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07140f;
+        --panel: #0d2118;
+        --line: #1f4634;
+        --text: #e6f4ec;
+        --muted: #9dc3ae;
+        --accent: #49d18a;
+        --accent-dark: #0f3a28;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+        background: radial-gradient(1100px 520px at 15% -10%, #12452f 0%, var(--bg) 58%);
+        color: var(--text);
+        line-height: 1.55;
+      }
+      main { max-width: 980px; margin: 0 auto; padding: 56px 22px 72px; }
+      .eyebrow {
+        display: inline-block;
+        border: 1px solid var(--line);
+        background: var(--accent-dark);
+        color: var(--accent);
+        border-radius: 999px;
+        padding: 5px 12px;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+      h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.05; margin: 20px 0 14px; letter-spacing: -0.02em; }
+      .lede { color: var(--muted); font-size: clamp(17px, 2.4vw, 21px); max-width: 760px; margin: 0 0 30px; }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 40px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        text-decoration: none; font-weight: 650; font-size: 15px;
+        padding: 12px 18px; border-radius: 12px;
+        border: 1px solid var(--line); color: var(--text); background: var(--panel);
+      }
+      .btn.primary { background: var(--accent); border-color: var(--accent); color: #062015; }
+      .btn:hover { filter: brightness(1.08); }
+      h2 { font-size: 21px; margin: 38px 0 14px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+      .card { background: rgba(13, 33, 24, 0.92); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+      .card h3 { margin: 0 0 8px; font-size: 16px; }
+      .card p { margin: 0; color: var(--muted); font-size: 14px; }
+      .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 4px; }
+      .v { font-size: 14px; word-break: break-all; }
+      code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      code { background: #0a1b13; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+      .notice {
+        margin-top: 34px; padding: 16px 18px; border-radius: 12px;
+        border: 1px solid #6b5a1f; background: rgba(90, 70, 15, 0.25); color: #f4e7b0; font-size: 14px;
+      }
+      footer { margin-top: 42px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+      a { color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="eyebrow">Stellar Hacks: Full Orbit · Stellar testnet</span>
+      <h1>Proof of Impact</h1>
+      <p class="lede">
+        Donation streams that unlock only when the books, the photos and the auditors agree.
+        A milestone-gated Soroban vault + factory: donor money sits in escrow and moves tranche by tranche
+        only when an independent auditor panel verifies hashed evidence. Failed or expired campaigns refund donors pro-rata.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="app/">Open the app snapshot →</a>
+        <a class="btn" href="tour/onboarding.html">Guided tour</a>
+        <a class="btn" href="demo/proof-of-impact-demo.mp4">Watch demo video (MP4)</a>
+        <a class="btn" href="https://github.com/eleven-smg/proof-of-impact/tree/orbit/proof-of-impact-v1">Source on GitHub</a>
+      </div>
+
+      <h2>What is live on Stellar testnet</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Campaign vault</h3>
+          <div class="k">Contract ID</div>
+          <div class="v mono">CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL</div>
+        </div>
+        <div class="card">
+          <h3>Factory</h3>
+          <div class="k">Contract ID</div>
+          <div class="v mono">CCK5ICAYUH4W5PJSBPDIYPS47VC4Y3NUVYNG3NUCGT66PVYCVLQHMVFZ</div>
+        </div>
+        <div class="card">
+          <h3>Campaign #5 — Active</h3>
+          <p>“Solar lamps for 3 villages”: 750 TUSD deposited, milestone 1 verified and 200 TUSD released, milestone 2 in review (1 of 2 approvals), milestone 3 locked, 250 TUSD streaming.</p>
+        </div>
+        <div class="card">
+          <h3>Campaign #6 — Failed</h3>
+          <p>“Clean water for Kibera school”: evidence rejected twice, campaign marked Failed, both donors refunded their full pro-rata share (250 TUSD total).</p>
+        </div>
+        <div class="card">
+          <h3>Tests &amp; CI</h3>
+          <p>79 tests green: campaign 43/43, factory 8/8, backend 28/28. GitHub Actions CI green on pushed commits (backend, contract, Docker jobs).</p>
+        </div>
+        <div class="card">
+          <h3>Lifecycle proof</h3>
+          <p>19 real testnet transactions seeded end-to-end (donate, stream, evidence, attest, release, reject, fail, refund), all <code>successful:true</code> on Horizon.</p>
+        </div>
+      </div>
+
+      <div class="notice">
+        <strong>Read-only hosted snapshot.</strong> The hosted app is a static capture of live testnet state for reviewers;
+        transactions are disabled there. To run the live app with real testnet transactions, clone the repo and run
+        <code>pnpm install</code> then <code>node scripts/judge.mjs</code>. The donation token is a clearly labelled demo token
+        (“Test USDC (TUSD)”), not official USDC and not real money.
+      </div>
+
+      <footer>
+        Docs in the repo: <a href="https://github.com/eleven-smg/proof-of-impact/blob/orbit/proof-of-impact-v1/README.md">README</a> ·
+        <a href="https://github.com/eleven-smg/proof-of-impact/blob/orbit/proof-of-impact-v1/JUDGE_GUIDE.md">Judge guide</a> ·
+        <a href="https://github.com/eleven-smg/proof-of-impact/blob/orbit/proof-of-impact-v1/docs/FEATURE-GUIDE.md">Feature guide</a> ·
+        <a href="https://github.com/eleven-smg/proof-of-impact/blob/orbit/proof-of-impact-v1/ROADMAP.md">Roadmap</a> ·
+        <a href="https://github.com/eleven-smg/proof-of-impact/blob/orbit/proof-of-impact-v1/DONE.md">Evidence (DONE.md)</a>
+      </footer>
+    </main>
+  </body>
+</html>

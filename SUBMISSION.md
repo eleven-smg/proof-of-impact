@@ -33,10 +33,13 @@ Full hash-by-hash tables: `DEPLOYMENTS.md` and `JUDGE_GUIDE.md`. Raw seed record
 
 ## Links
 - Repo: https://github.com/eleven-smg/proof-of-impact (branch `orbit/proof-of-impact-v1`)
+- Hosted read-only snapshot (GitHub Pages): https://eleven-smg.github.io/proof-of-impact/app/ — static capture of live testnet state; writes are disabled
+- Hosted guided tour: https://eleven-smg.github.io/proof-of-impact/tour/onboarding.html
 - Build + run instructions: [`README.md`](README.md)
 - Judge walkthrough: [`JUDGE_GUIDE.md`](JUDGE_GUIDE.md)
-- Demo video script: [`VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md) — recording pending (human-only)
-- Live app: local-run — `node scripts/judge.mjs` (or `pnpm dev`); backend `127.0.0.1:8787`, web `localhost:5173`
+- Feature guide: [`docs/FEATURE-GUIDE.md`](docs/FEATURE-GUIDE.md) · Roadmap: [`ROADMAP.md`](ROADMAP.md) · Final evidence: [`DONE.md`](DONE.md)
+- Demo video: [`docs/demo/proof-of-impact-demo.mp4`](docs/demo/proof-of-impact-demo.mp4) (silent screencast of the real running app; narration script in [`VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md))
+- Live app (full transactions): run locally — `node scripts/judge.mjs`; backend `127.0.0.1:8787`, web `localhost:5173`
 
 ## Build status (evidence-based)
 - **Contracts:** Rust/Soroban `campaign` crate (18 public functions) + `factory` crate (shared token/quorum/max_attempts, cross-contract `create_campaign`).
@@ -47,17 +50,17 @@ Full hash-by-hash tables: `DEPLOYMENTS.md` and `JUDGE_GUIDE.md`. Raw seed record
 - **Backend:** Fastify + `node:sqlite` indexer + Soroban RPC client. `tsc --noEmit` clean. **28/28** API tests green (`node --test "test/*.test.ts"`). RPC reads/writes retry transient network errors; demo-token funding via trustline + SAC mint works (`scripts/fund-demo.ts`, resolves DECISIONS D14).
 - **Web:** React + Vite, 7 routes (`/`, `/campaigns/:id`, `/create`, `/ngo`, `/auditor`, `/portfolio`, `/metadata`). `tsc --noEmit` clean.
 - **Scripts:** `scripts/deploy.ts`, `scripts/factory.ts`, `scripts/fund-demo.ts`, `scripts/seed.ts` (19 real lifecycle txs), `scripts/judge.mjs`, `scripts/setup.mjs`, `scripts/contract-build.mjs`, `scripts/contract-test.mjs`.
-- **CI/CD:** `.github/workflows/ci.yml` (backend typecheck+28 tests, contract 43+8 tests, Docker build+health smoke) and manual `deploy.yml`. Workflows configured and locally mirrored; GitHub-side runs still need a push/verification after the latest commits.
+- **CI/CD:** `.github/workflows/ci.yml` (backend typecheck+28 tests, contract 43+8 tests, Docker build+health smoke) and manual `deploy.yml`. **Verified green on GitHub:** run `52517303367` on `404a06d` completed **success** (all three jobs); earlier run `52427989947` on `f21c7b0` also succeeded. The manual `deploy.yml` still needs `STELLAR_DEPLOYER_SECRET`.
+- **Static hosting:** `scripts/snapshot-api.mjs` + `scripts/build-static.mjs` emit a read-only static snapshot to `docs/app/` (36 captured GET endpoints, HashRouter, relative base, read-only banner); served from GitHub Pages.
 
 ## Known gaps (honest list)
-- **Demo video** is not recorded yet — recording needs a human screen capture; `VIDEO_SCRIPT.md` gives the full 2–3 minute scene-by-scene script and click paths.
 - Demo asset only (`TUSD`), testnet only, keys are local demo keys in gitignored `data/keys.json` (never real funds).
 - Evidence files and metadata live in local `data/` storage; only their hashes go on-chain.
 - Some actions (evidence upload, refund claim from the portfolio) are available through the API and console views; the web UI does not expose a button for every contract action (see `JUDGE_GUIDE.md`).
 - No external NGO pilot or user validation yet.
-- GitHub Actions run status on the latest commit is not yet verified from this offline/local session (workflows updated locally).
+- GitHub Pages hosts a read-only snapshot; live transactions require running the app locally with `node scripts/judge.mjs`.
+- Manual `deploy.yml` workflow has not been dispatched (needs the `STELLAR_DEPLOYER_SECRET` repository secret).
 
-## Human-only items (need the repo owner)
-1. **Record the demo video** following `VIDEO_SCRIPT.md` and attach it to the submission.
-2. **Push the latest commits** to `https://github.com/eleven-smg/proof-of-impact` and confirm the CI workflow (`backend`, `contract`, `docker`) is green on GitHub; optionally add `STELLAR_DEPLOYER_SECRET` if running the manual deploy workflow.
-3. Optional: fund a real pilot with an NGO using the factory + campaign contracts.
+## Owner-only / optional items
+1. Add `STELLAR_DEPLOYER_SECRET` repository secret if the manual deploy workflow should be dispatched from GitHub.
+2. Optional: fund a real pilot with an NGO using the factory + campaign contracts.

@@ -3,8 +3,8 @@ import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv } from 'vite';
 
 export default defineConfig(({ mode }) => {
-  // Vite loads apps/web/.env.<mode>; VITE_BASE is './' for the static snapshot build.
-  const env = loadEnv(mode, process.cwd(), 'VITE_');
+  // Read .env* from apps/web even when vite is launched from the repo root.
+  const env = loadEnv(mode, import.meta.dirname, 'VITE_');
   return {
     base: env.VITE_BASE || '/',
     plugins: [react(), tailwindcss()],

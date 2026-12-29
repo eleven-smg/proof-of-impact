@@ -2506,8 +2506,8 @@
     "ok": true,
     "network": "testnet",
     "contractId": "CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL",
-    "latestLedger": 6506271,
-    "indexedLedger": 6506270,
+    "latestLedger": 6507749,
+    "indexedLedger": 6507748,
     "assetMode": "demo",
     "tokenSymbol": "TUSD"
   },
@@ -3314,8 +3314,8 @@
     "assetMode": "demo",
     "network": "testnet",
     "contractId": "CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL",
-    "latestLedger": 6506271,
-    "indexedLedger": 6506271,
-    "indexedAt": 1798555019867
+    "latestLedger": 6507749,
+    "indexedLedger": 6507748,
+    "indexedAt": 1798562405012
   }
 }

@@ -19,8 +19,9 @@ function normalizeKey(rawPath) {
   return `${pathname}${qs}`;
 }
 
-async function fetchJson(rawPath) {
-  const res = await fetch(API_BASE + rawPath);
+async function fetchJson(rawPath, actor) {
+  const headers = actor ? { 'x-poi-actor': actor } : {};
+  const res = await fetch(API_BASE + rawPath, { headers });
   const text = await res.text();
   if (!res.ok) {
     throw new Error(`GET ${rawPath} -> ${res.status}: ${text.slice(0, 200)}`);
@@ -30,10 +31,10 @@ async function fetchJson(rawPath) {
 
 const snapshot = {};
 const order = [];
-async function capture(rawPath) {
+async function capture(rawPath, actor) {
   const key = normalizeKey(rawPath);
   if (key in snapshot) return snapshot[key];
-  const data = await fetchJson(rawPath);
+  const data = await fetchJson(rawPath, actor);
   snapshot[key] = data;
   order.push(key);
   return data;
@@ -42,14 +43,14 @@ async function capture(rawPath) {
 async function main() {
   // 1. Base read endpoints used by the web app.
   const basePaths = [
-    '/api/health',
-    '/api/roles',
-    '/api/stats',
-    '/api/campaigns',
-    '/api/ngo/campaigns',
-    '/api/auditor/queue',
+    ['/api/health'],
+    ['/api/roles'],
+    ['/api/stats'],
+    ['/api/campaigns'],
+    ['/api/ngo/campaigns', 'ngo'],
+    ['/api/auditor/queue', 'auditor1'],
   ];
-  for (const p of basePaths) await capture(p);
+  for (const [p, actor] of basePaths) await capture(p, actor);
 
   // 2. Per-campaign endpoints for every campaign the API lists.
   const campaigns = snapshot['/api/campaigns'] || [];
@@ -67,7 +68,7 @@ async function main() {
   const roles = snapshot['/api/roles'] || [];
   for (const role of roles) {
     if (typeof role?.publicKey === 'string' && /^G[A-Z2-7]{55}$/.test(role.publicKey)) {
-      await capture(`/api/donors/${role.publicKey}`);
+      await capture(`/api/donors/${role.publicKey}`, role.role);
     }
   }
 
