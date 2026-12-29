@@ -4,6 +4,15 @@ Donation streams that unlock only when the books, the photos and the auditors ag
 
 Proof of Impact is a Soroban campaign vault on Stellar. An NGO opens a campaign with a goal, a deadline and an ordered list of milestones. Donors give once or stream their gift linearly over time; the money sits in escrow. When the NGO finishes a milestone it submits an evidence bundle (invoices, receipts, photos), and only the SHA-256 hashes go on-chain. A pre-committed auditor panel attests; on quorum the milestone tranche is released to the NGO, and streams can never be spent ahead of verification. Rejections return the milestone for another attempt, and after `max_attempts` failures - or after the deadline, or an NGO cancel before any release - donors claim pro-rata refunds. Every transition emits an event, so the public ledger is the audit trail.
 
+## Project docs
+
+- [`docs/FEATURE-GUIDE.md`](docs/FEATURE-GUIDE.md) — complete feature inventory of the shipped build (contract, backend, web, scripts, tests, CI) plus honest gaps and API-only controls.
+- [`docs/tour/onboarding.html`](docs/tour/onboarding.html) — self-contained 10-slide visual tour (opens by double-click, arrow keys / Back / Next, read-only mockups built from the shipped UI source).
+- [`ROADMAP.md`](ROADMAP.md) — numbered phases/steps with real verification evidence and honest statuses.
+- [`DONE.md`](DONE.md) — final evidence snapshot (contract IDs, tx hashes, tests, CI run, recorded video, hosted links, submission URL).
+- [`JUDGE_GUIDE.md`](JUDGE_GUIDE.md) / [`SUBMISSION.md`](SUBMISSION.md) / [`DEPLOYMENTS.md`](DEPLOYMENTS.md) / [`DECISIONS.md`](DECISIONS.md).
+- [`docs/demo/proof-of-impact-demo.mp4`](docs/demo/proof-of-impact-demo.mp4) — 2:17 silent screencast recorded from the real running app against the testnet seed (narration script: [`VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md)).
+
 ## What works now
 
 ### Campaign contract (`contracts/campaign`)
@@ -177,18 +186,18 @@ Locally verified test totals (run on this repository):
 - Factory contract: **8/8** unit tests (`contracts/factory/src/test.rs`, against a campaign wasm fixture).
 - Backend: **28/28** API tests (`apps/backend/test/`), plus workspace typechecks.
 
-CI workflows are configured in `.github/workflows` but are not claimed to be green on GitHub yet:
+CI workflows are configured in `.github/workflows` and verified green on GitHub — **run `52517303367` on commit `404a06d`: completed / success** (all three jobs):
 
 - `ci.yml` (on push and pull request) has three jobs: `backend` (`pnpm install --frozen-lockfile`, `pnpm -r typecheck`, `pnpm --filter @poi/backend test`), `contract` (`cargo test -p campaign --lib` and `cargo test -p factory --lib` on Linux), and `docker` (build the backend image and smoke-test `/api/health`).
-- `deploy.yml` is manual (`workflow_dispatch`) only: builds the wasm with Stellar CLI 30.1.0, materializes the demo keyring from the `STELLAR_DEPLOYER_SECRET` repository secret, runs `node scripts/deploy.ts`, and uploads `DEPLOYMENTS.md` and `data/deploy.json` as artifacts. It needs the repo pushed and the secret added by the repo owner.
+- `deploy.yml` is manual (`workflow_dispatch`) only: builds the wasm with Stellar CLI 30.1.0, materializes the demo keyring from the `STELLAR_DEPLOYER_SECRET` repository secret, runs `node scripts/deploy.ts`, and uploads `DEPLOYMENTS.md` and `data/deploy.json` as artifacts. It needs the repo owner to add the `STELLAR_DEPLOYER_SECRET` secret before dispatch; the recorded deployment was performed locally with real testnet transactions.
 
 ## Honest gaps
 
-- **Demo video is not recorded** - human-only item.
+- **Demo video** — recorded (`docs/demo/proof-of-impact-demo.mp4`, silent 2:17 screencast of the real app; narration script in `VIDEO_SCRIPT.md`).
 - **TUSD is a demo asset**, issued by our testnet deployer and labelled "Test USDC (TUSD)". It is not official USDC and holds no real value. `ASSET_MODE=official` is supported only by pointing `TOKEN_ID` at an externally funded official testnet USDC SAC.
 - **Testnet only** - no mainnet deployment, no real funds, no production custody or KYC.
 - **Local demo signer** - the backend holds testnet secret keys in gitignored `data/keys.json` and signs transactions on behalf of roles. There is no wallet-extension or hardware-signer flow.
 - **No external NGO validation yet** - the NGO, donors and auditors are demo identities; no real NGO has piloted or validated the workflow.
 - **Evidence storage is local** - files live under `data/evidence`; only SHA-256 hashes are on-chain (no IPFS pinning).
 - **Web UI coverage** - evidence upload, refund claim, expiry, factory launch and judge seed/resync are implemented in the contract/API/scripts but have no dedicated buttons in the web app. The web "New campaign" form calls the campaign contract directly; factory-created campaigns come from `scripts/factory.ts`.
-- **CI/deploy workflows are configured but not verified on GitHub** - the repo has not been pushed and the deploy secret has not been added.
+- **CI green; manual deploy workflow not dispatched** — CI (`backend`, `contract`, `docker`) passed on GitHub; the manual `deploy.yml` still needs `STELLAR_DEPLOYER_SECRET` to be added by the repo owner.

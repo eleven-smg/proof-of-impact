@@ -1,6 +1,6 @@
 import { NavLink, Route, Routes } from 'react-router-dom';
 import { useActorState, useAsync } from './lib/hooks';
-import { api } from './lib/api';
+import { api, STATIC_SNAPSHOT } from './lib/api';
 import { TokenProvider } from './components/ui';
 import Dashboard from './pages/Dashboard';
 import CampaignDetail from './pages/CampaignDetail';
@@ -27,6 +27,16 @@ export default function App() {
   return (
     <TokenProvider value={{ symbol, decimals: 7 }}>
       <div className="min-h-screen bg-ink-950 font-sans text-moss-50 antialiased">
+        {STATIC_SNAPSHOT ? (
+          <div
+            role="status"
+            className="border-b border-moss-500/30 bg-moss-500/10 px-4 py-2 text-center text-xs leading-relaxed text-moss-100 sm:text-sm"
+          >
+            Read-only static snapshot of live Stellar testnet state (campaigns #1, #5, #6). Run{' '}
+            <code className="rounded bg-ink-900 px-1.5 py-0.5 font-mono text-moss-300">node scripts/judge.mjs</code> locally
+            for live transactions.
+          </div>
+        ) : null}
         <header className="sticky top-0 z-20 border-b border-ink-600/50 bg-ink-950/90 backdrop-blur">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
             <NavLink to="/" className="mr-2 flex items-center gap-2">

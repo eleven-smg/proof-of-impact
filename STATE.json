@@ -1,15 +1,15 @@
 {
   "current_version": "v1.0",
-  "current_phase": "P8",
-  "current_task": "P8-T1 complete: end-to-end testnet lifecycle + docs",
+  "current_phase": "P9",
+  "current_task": "P9 distribution + final audit: GitHub Pages static snapshot, recorded demo video, DoraHacks submission, DONE.md, blind judge",
   "last_commit": "b110f71",
-  "updated_at": "2026-12-29T00:47:06.210Z",
+  "updated_at": "2026-12-29T14:43:06.179Z",
   "test_status": {
     "contract": "campaign 43/43 + factory 8/8 green via node scripts/contract-test.mjs",
     "backend": "28/28 API tests green (node --test \"test/*.test.ts\"); tsc --noEmit backend+web clean",
     "live": "demo-smoke 12/12 PASS against testnet (factory initialized, #5 Active released 200 TUSD, #6 Failed refunded 250 TUSD)"
   },
-  "next_up": "Final housekeeping: docs/FEATURE-GUIDE.md + docs/tour/onboarding.html + ROADMAP.md, fresh blind judge, then DONE.md if all verified",
+  "next_up": "Push static-snapshot commit, enable GitHub Pages and verify URLs, replace demo video with clean recording, submit DoraHacks BUIDL, write DONE.md, fresh blind judge, final push + CI green",
   "blockers": [],
   "resolved_blockers": [
     "testnet TxSorobanInvalid on deploy — root cause was CLI passphrase/URL quoting in blind retries; SDK deploy path (scripts/deploy.ts) succeeded (DECISIONS D12)",
@@ -55,7 +55,15 @@
     }
   },
   "human_pending": [
-    "record demo video following VIDEO_SCRIPT.md",
-    "push latest commits and verify GitHub Actions green"
-  ]
+    "Optional: add STELLAR_DEPLOYER_SECRET repo secret if the manual deploy workflow should be dispatched from GitHub",
+    "Optional: fund a real NGO pilot on testnet using the factory + campaign contracts"
+  ],
+  "progress_p9": {
+    "updated_at": "2026-12-29T14:43:06.179Z",
+    "dev_mjs_direct_spawn": "scripts/dev.mjs spawns node/vite directly and backend without --watch (fixes judge start + mid-recording restarts)",
+    "static_snapshot": "scripts/snapshot-api.mjs + scripts/build-static.mjs + apps/web static mode (HashRouter, read-only snapshot, banner) built to docs/app",
+    "pages_url": "pending verification",
+    "video": "re-recording in progress",
+    "dorahacks": "pending submission"
+  }
 }

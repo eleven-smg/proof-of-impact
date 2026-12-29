@@ -14,6 +14,8 @@
     "backend": "pnpm --filter @poi/backend dev",
     "web": "pnpm --filter @poi/web dev",
     "build": "pnpm --filter @poi/web build",
+    "build:static": "node scripts/build-static.mjs",
+    "snapshot": "node scripts/snapshot-api.mjs",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm run test:contract && pnpm --filter @poi/backend test",
     "test:contract": "node scripts/contract-test.mjs",

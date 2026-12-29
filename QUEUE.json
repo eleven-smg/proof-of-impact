@@ -2,7 +2,7 @@
   "project": "proof-of-impact",
   "sprint": "Stellar Hacks: Full Orbit — Proof of Impact",
   "deadline_utc": "2026-12-29T20:00:00Z",
-  "updated_at": "2026-12-29T00:47:06.210Z",
+  "updated_at": "2026-12-29T14:43:06.179Z",
   "tasks": [
     {
       "id": "P0-T1",
@@ -395,6 +395,161 @@
           "GitHub Actions run on latest commits after push"
         ]
       }
+    },
+    {
+      "id": "P9-T1",
+      "phase": "P9",
+      "version": "v1.0",
+      "title": "Fix local judge startup (direct node/vite spawn, no --watch backend restarts)",
+      "spec": "scripts/dev.mjs spawns node --watch for backend and pnpm for vite; under node scripts/judge.mjs the backend restarted repeatedly and concurrent pnpm installs broke node_modules. Spawn direct Node binary and Vite binary, run backend without --watch.",
+      "acceptance": [
+        "node scripts/judge.mjs serves web :5173 and API :8787",
+        "GET /api/health returns 200",
+        "backend stays up during a recording"
+      ],
+      "depends_on": [
+        "P8-T1"
+      ],
+      "status": "done",
+      "files": [
+        "scripts/dev.mjs"
+      ]
+    },
+    {
+      "id": "P9-T2",
+      "phase": "P9",
+      "version": "v1.0",
+      "title": "Read-only static snapshot build + GitHub Pages hosting",
+      "spec": "Capture live API GETs into apps/web/src/demo-snapshot.json; static mode serves GETs from snapshot, rejects writes, uses HashRouter + relative base, shows read-only banner; build to docs/app; enable Pages from branch /docs.",
+      "acceptance": [
+        "docs/app/index.html + relative assets exist",
+        "local static bundle serves 200",
+        "public GitHub Pages URLs return 200"
+      ],
+      "depends_on": [
+        "P9-T1"
+      ],
+      "status": "in_progress",
+      "files": [
+        "scripts/snapshot-api.mjs",
+        "scripts/build-static.mjs",
+        "apps/web/src/demo-snapshot.json",
+        "apps/web/.env.static",
+        "apps/web/src/vite-env.d.ts",
+        "apps/web/src/lib/api.ts",
+        "apps/web/src/main.tsx",
+        "apps/web/src/App.tsx",
+        "apps/web/vite.config.ts",
+        "docs/app/"
+      ]
+    },
+    {
+      "id": "P9-T3",
+      "phase": "P9",
+      "version": "v1.0",
+      "title": "Record real demo video from the running app and commit it",
+      "spec": "Headless Chrome via playwright-core captures the real React app against the live local API (seeded testnet state); ffmpeg encodes 1280x720 H.264 MP4 with captions; frames inspected; saved as docs/demo/proof-of-impact-demo.mp4.",
+      "acceptance": [
+        "mp4 plays, 1280x720 H.264",
+        "frames show real app data (no loading/errors)",
+        "file committed in docs/demo"
+      ],
+      "depends_on": [
+        "P9-T1"
+      ],
+      "status": "in_progress",
+      "files": [
+        "docs/demo/proof-of-impact-demo.mp4",
+        "VIDEO_SCRIPT.md"
+      ]
+    },
+    {
+      "id": "P9-T4",
+      "phase": "P9",
+      "version": "v1.0",
+      "title": "Submit/edit the Proof of Impact BUIDL on DoraHacks (Stellar Hacks: Full Orbit)",
+      "spec": "Use the signed-in Chrome session to fill the Build form with repo, description, tags, contract IDs/txs, video and live URLs; capture confirmation.",
+      "acceptance": [
+        "submission created or updated",
+        "confirmation/URL recorded in DONE.md and SUBMISSION.md"
+      ],
+      "depends_on": [
+        "P9-T2",
+        "P9-T3"
+      ],
+      "status": "pending",
+      "files": [
+        "SUBMISSION.md",
+        "DONE.md"
+      ]
+    },
+    {
+      "id": "P9-T5",
+      "phase": "P9",
+      "version": "v1.0",
+      "title": "Final docs + trackers pass (DONE.md, ROADMAP.md, README, JUDGE_GUIDE, FEATURE-GUIDE, SUBMISSION, STATE, PROGRESS)",
+      "spec": "Replace stale claims with verified evidence; add links to feature guide/tour/roadmap/DONE/video/Pages; keep honest gap list.",
+      "acceptance": [
+        "DONE.md exists with real hashes/IDs/URLs",
+        "grep finds no stale not-pushed/not-recorded claims",
+        "STATE.next_up and human_pending current"
+      ],
+      "depends_on": [
+        "P9-T2",
+        "P9-T3",
+        "P9-T4"
+      ],
+      "status": "pending",
+      "files": [
+        "DONE.md",
+        "ROADMAP.md",
+        "README.md",
+        "JUDGE_GUIDE.md",
+        "SUBMISSION.md",
+        "VIDEO_SCRIPT.md",
+        "docs/FEATURE-GUIDE.md",
+        "STATE.json",
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "P9-T6",
+      "phase": "P9",
+      "version": "v1.0",
+      "title": "Fresh blind judge audit after deliverables",
+      "spec": "Independent rubric review (Working product 30 / Innovation 25 / Market fit 25 / Code quality 20) verifying files, commands, Horizon and hosted URLs; record score and fix gaps.",
+      "acceptance": [
+        "judge report recorded in PROGRESS.md",
+        "any below-threshold gaps fixed or listed honestly"
+      ],
+      "depends_on": [
+        "P9-T5"
+      ],
+      "status": "pending",
+      "files": [
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "P9-T7",
+      "phase": "P9",
+      "version": "v1.0",
+      "title": "Final commit, push and green GitHub Actions on HEAD",
+      "spec": "Commit all verified work with trackers, push orbit/proof-of-impact-v1, confirm CI conclusion success for the pushed HEAD.",
+      "acceptance": [
+        "git status clean",
+        "origin HEAD == local HEAD",
+        "CI run for HEAD completed success"
+      ],
+      "depends_on": [
+        "P9-T6"
+      ],
+      "status": "pending",
+      "files": [
+        "STATE.json",
+        "PROGRESS.md",
+        "DONE.md"
+      ]
     }
   ]
 }

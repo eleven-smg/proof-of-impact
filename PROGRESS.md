@@ -183,3 +183,11 @@ Next: P4-T1 NGO console completion + P4-T2 auditor console implementation.
 
 **Blind judge audit after seed (before committing):** 76/100 BLOCK — gaps: uncommitted deliverables, stale SUBMISSION/trackers, missing video (human-only), broken `pnpm smoke`, README pointing to missing BUILD-RECIPE, UI gaps, unverified CI/Docker/fresh-clone. Fixing docs/tooling/commit gaps now; video + GitHub push remain human-only.
 
+
+
+## 2026-12-29 ~14:45 UTC — P9 distribution work in progress
+
+- **Local launcher fixed:** `scripts/dev.mjs` now spawns Node/Vite binaries directly (no pnpm, no `--watch` on the backend). This removed the repeated backend restarts that corrupted an earlier recording and broke `node scripts/judge.mjs` in non-TTY shells. Verified: judge launcher served web `http://localhost:5173` (200) and API `http://127.0.0.1:8787/api/health` (200) with no restart loop.
+- **Static read-only snapshot built:** `scripts/snapshot-api.mjs` captures 36 live API GET responses (health, roles, stats, campaigns 1–6 with streams/meta, auditor queue, NGO campaigns, 6 donor portfolios, 6 metadata searches) into `apps/web/src/demo-snapshot.json` (140,466 bytes). Static mode (`VITE_STATIC_SNAPSHOT=1`, `apps/web/.env.static`) serves GETs from the snapshot, rejects writes with a clear read-only error, switches to HashRouter, uses relative base `./`, and shows a top read-only banner. `scripts/build-static.mjs` builds to `docs/app/` (index.html 632 B, JS 409,617 B, CSS 29,115 B; assets referenced as `./assets/...`). Normal dev/live mode is unchanged. Verified: web tsc clean; backend tests 28/28; static bundle served locally with 200s.
+- **Docs refreshed (in progress):** stale "repo not pushed / CI not verified / video human-only" lines replaced in `README.md`, `JUDGE_GUIDE.md`, `docs/FEATURE-GUIDE.md`; project doc links added to README; `ROADMAP.md` created with phases P0–P9 and real evidence. SUBMISSION/VIDEO_SCRIPT/DONE still being updated.
+- **Next:** enable GitHub Pages from `docs/`, verify public URLs, replace demo video with clean recording, submit DoraHacks BUIDL, write DONE.md, run fresh blind judge, final push + CI.

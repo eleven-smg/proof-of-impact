@@ -1,0 +1,3321 @@
+{
+  "/api/auditor/queue": [
+    {
+      "campaignId": 1,
+      "ngo": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+      "meta": {
+        "title": "Untitled campaign",
+        "summary": "",
+        "location": "",
+        "category": "",
+        "imageUrl": "",
+        "ngoName": "",
+        "milestones": []
+      },
+      "quorum": 2,
+      "pending": [],
+      "approvedUnreleased": [],
+      "alreadyAttested": 0
+    },
+    {
+      "campaignId": 2,
+      "ngo": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+      "meta": {
+        "title": "Solar lamps for 3 villages",
+        "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+        "location": "Volta Region, Ghana",
+        "category": "Clean energy",
+        "imageUrl": "",
+        "ngoName": "Solar Future Collective",
+        "milestones": [
+          {
+            "title": "Pilot: 120 lamps in Village A",
+            "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+            "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+          },
+          {
+            "title": "Village B and C rollout",
+            "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+            "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+          },
+          {
+            "title": "12-month maintenance & monitoring",
+            "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+            "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+          }
+        ]
+      },
+      "quorum": 2,
+      "pending": [],
+      "approvedUnreleased": [],
+      "alreadyAttested": 0
+    },
+    {
+      "campaignId": 3,
+      "ngo": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+      "meta": {
+        "title": "Solar lamps for 3 villages",
+        "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+        "location": "Volta Region, Ghana",
+        "category": "Clean energy",
+        "imageUrl": "",
+        "ngoName": "Solar Future Collective",
+        "milestones": [
+          {
+            "title": "Pilot: 120 lamps in Village A",
+            "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+            "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+          },
+          {
+            "title": "Village B and C rollout",
+            "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+            "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+          },
+          {
+            "title": "12-month maintenance & monitoring",
+            "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+            "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+          }
+        ]
+      },
+      "quorum": 2,
+      "pending": [],
+      "approvedUnreleased": [],
+      "alreadyAttested": 0
+    },
+    {
+      "campaignId": 4,
+      "ngo": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+      "meta": {
+        "title": "Solar lamps for 3 villages",
+        "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+        "location": "Volta Region, Ghana",
+        "category": "Clean energy",
+        "imageUrl": "",
+        "ngoName": "Solar Future Collective",
+        "milestones": [
+          {
+            "title": "Pilot: 120 lamps in Village A",
+            "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+            "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+          },
+          {
+            "title": "Village B and C rollout",
+            "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+            "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+          },
+          {
+            "title": "12-month maintenance & monitoring",
+            "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+            "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+          }
+        ]
+      },
+      "quorum": 2,
+      "pending": [],
+      "approvedUnreleased": [],
+      "alreadyAttested": 0
+    },
+    {
+      "campaignId": 5,
+      "ngo": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+      "meta": {
+        "title": "Solar lamps for 3 villages",
+        "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+        "location": "Volta Region, Ghana",
+        "category": "Clean energy",
+        "imageUrl": "",
+        "ngoName": "Solar Future Collective",
+        "milestones": [
+          {
+            "title": "Pilot: 120 lamps in Village A",
+            "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+            "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+          },
+          {
+            "title": "Village B and C rollout",
+            "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+            "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+          },
+          {
+            "title": "12-month maintenance & monitoring",
+            "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+            "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+          }
+        ]
+      },
+      "quorum": 2,
+      "pending": [
+        {
+          "campaignId": 5,
+          "idx": 1,
+          "amount": "3000000000",
+          "requirementHash": "093bd850318b837d1e1c29baccc10bc7688cb0aa4ed86f26461fefcc6743143e",
+          "status": "Pending",
+          "attempts": 1,
+          "evidenceHash": "c60ffaf6a9d46d3528f9d518e735af3ccd5f157212c5589d83a3748459a131fe",
+          "noteHash": "e4f43dd726f0b0a7750a3e3dce6dd276888409f6b3c704f69710854d7e6a5e53",
+          "approvals": [
+            "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS"
+          ],
+          "rejections": [],
+          "submittedAt": 1798501636,
+          "releasedAt": 0,
+          "meta": {
+            "title": "Village B and C rollout",
+            "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+            "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+          },
+          "evidence": [
+            {
+              "id": 6,
+              "campaignId": 5,
+              "milestoneIdx": 1,
+              "hash": "c60ffaf6a9d46d3528f9d518e735af3ccd5f157212c5589d83a3748459a131fe",
+              "filename": "delivery-note-villages-bc.svg, invoice-SF-2314-suncell.svg",
+              "mime": "application/x-poi-bundle",
+              "size": 4191,
+              "note": "Villages B and C installed; delivery notes and training attendance attached.",
+              "uploader": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+              "txHash": "25f790623f533b596b664bd8f92a7cdac911ea836ab1768bdbafc80ae1e73239",
+              "createdAt": 1798501638,
+              "url": "/api/evidence/c60ffaf6a9d46d3528f9d518e735af3ccd5f157212c5589d83a3748459a131fe/file"
+            },
+            {
+              "id": 5,
+              "campaignId": 5,
+              "milestoneIdx": 1,
+              "hash": "ab2e24e084cd1d7af8b2fdee63796cad7144e0b5d2ac99dbe91da18106d108ac",
+              "filename": "invoice-SF-2314-suncell.svg",
+              "mime": "image/svg+xml",
+              "size": 2487,
+              "note": "Villages B and C installed; delivery notes and training attendance attached.",
+              "uploader": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+              "txHash": "25f790623f533b596b664bd8f92a7cdac911ea836ab1768bdbafc80ae1e73239",
+              "createdAt": 1798501638,
+              "url": "/api/evidence/ab2e24e084cd1d7af8b2fdee63796cad7144e0b5d2ac99dbe91da18106d108ac/file"
+            },
+            {
+              "id": 4,
+              "campaignId": 5,
+              "milestoneIdx": 1,
+              "hash": "4210c9bd0c2bec8ccef6a4853c398d9253b4b14afa475e0dce9505d8f28e929d",
+              "filename": "delivery-note-villages-bc.svg",
+              "mime": "image/svg+xml",
+              "size": 1704,
+              "note": "Villages B and C installed; delivery notes and training attendance attached.",
+              "uploader": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+              "txHash": "25f790623f533b596b664bd8f92a7cdac911ea836ab1768bdbafc80ae1e73239",
+              "createdAt": 1798501638,
+              "url": "/api/evidence/4210c9bd0c2bec8ccef6a4853c398d9253b4b14afa475e0dce9505d8f28e929d/file"
+            }
+          ]
+        }
+      ],
+      "approvedUnreleased": [],
+      "alreadyAttested": 1
+    }
+  ],
+  "/api/campaigns": [
+    {
+      "campaign": {
+        "id": 1,
+        "ngo": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+        "token": "CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH",
+        "goal": "10000000000",
+        "deadline": 1801092941,
+        "metadataHash": "8365ec26e4c90576d9a8dfbc4107ac472781b0a357d184cda901e9f19c65bf51",
+        "status": "Active",
+        "deposited": "0",
+        "released": "0",
+        "refunded": "0",
+        "verifiedTotal": "0",
+        "oneTimeTotal": "0",
+        "auditors": [
+          "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS",
+          "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X",
+          "GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG"
+        ],
+        "quorum": 2,
+        "maxAttempts": 3,
+        "milestoneCount": 2,
+        "releasedCount": 0,
+        "donorCount": 0,
+        "createdAt": 1798500946,
+        "refundOpenAt": 0,
+        "refundPool": "0",
+        "refundWeight": "0",
+        "vested": "0",
+        "available": "0",
+        "balance": "0"
+      },
+      "meta": {
+        "title": "Untitled campaign",
+        "summary": "",
+        "location": "",
+        "category": "",
+        "imageUrl": "",
+        "ngoName": "",
+        "milestones": []
+      },
+      "progress": {
+        "raisedPct": 0,
+        "releasedPct": 0,
+        "pendingPct": 0,
+        "lockedPct": 100
+      },
+      "counts": {
+        "evidence": 0,
+        "attestations": 0,
+        "pendingMilestones": 0,
+        "releasedMilestones": 0,
+        "lockedMilestones": 2,
+        "rejectedMilestones": 0
+      }
+    },
+    {
+      "campaign": {
+        "id": 2,
+        "ngo": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+        "token": "CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH",
+        "goal": "12000000000",
+        "deadline": 1800315537,
+        "metadataHash": "25c7f6241b5d73d2daf3c1276f50ecdfa185d9aac66e99ab5772be20033a9c05",
+        "status": "Active",
+        "deposited": "0",
+        "released": "0",
+        "refunded": "0",
+        "verifiedTotal": "0",
+        "oneTimeTotal": "0",
+        "auditors": [
+          "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS",
+          "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X",
+          "GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG"
+        ],
+        "quorum": 2,
+        "maxAttempts": 2,
+        "milestoneCount": 3,
+        "releasedCount": 0,
+        "donorCount": 0,
+        "createdAt": 1798501141,
+        "refundOpenAt": 0,
+        "refundPool": "0",
+        "refundWeight": "0",
+        "vested": "0",
+        "available": "0",
+        "balance": "0"
+      },
+      "meta": {
+        "title": "Solar lamps for 3 villages",
+        "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+        "location": "Volta Region, Ghana",
+        "category": "Clean energy",
+        "imageUrl": "",
+        "ngoName": "Solar Future Collective",
+        "milestones": [
+          {
+            "title": "Pilot: 120 lamps in Village A",
+            "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+            "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+          },
+          {
+            "title": "Village B and C rollout",
+            "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+            "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+          },
+          {
+            "title": "12-month maintenance & monitoring",
+            "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+            "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+          }
+        ]
+      },
+      "progress": {
+        "raisedPct": 0,
+        "releasedPct": 0,
+        "pendingPct": 0,
+        "lockedPct": 100
+      },
+      "counts": {
+        "evidence": 0,
+        "attestations": 0,
+        "pendingMilestones": 0,
+        "releasedMilestones": 0,
+        "lockedMilestones": 3,
+        "rejectedMilestones": 0
+      }
+    },
+    {
+      "campaign": {
+        "id": 3,
+        "ngo": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+        "token": "CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH",
+        "goal": "12000000000",
+        "deadline": 1800315708,
+        "metadataHash": "25c7f6241b5d73d2daf3c1276f50ecdfa185d9aac66e99ab5772be20033a9c05",
+        "status": "Active",
+        "deposited": "0",
+        "released": "0",
+        "refunded": "0",
+        "verifiedTotal": "0",
+        "oneTimeTotal": "0",
+        "auditors": [
+          "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS",
+          "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X",
+          "GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG"
+        ],
+        "quorum": 2,
+        "maxAttempts": 2,
+        "milestoneCount": 3,
+        "releasedCount": 0,
+        "donorCount": 0,
+        "createdAt": 1798501311,
+        "refundOpenAt": 0,
+        "refundPool": "0",
+        "refundWeight": "0",
+        "vested": "0",
+        "available": "0",
+        "balance": "0"
+      },
+      "meta": {
+        "title": "Solar lamps for 3 villages",
+        "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+        "location": "Volta Region, Ghana",
+        "category": "Clean energy",
+        "imageUrl": "",
+        "ngoName": "Solar Future Collective",
+        "milestones": [
+          {
+            "title": "Pilot: 120 lamps in Village A",
+            "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+            "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+          },
+          {
+            "title": "Village B and C rollout",
+            "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+            "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+          },
+          {
+            "title": "12-month maintenance & monitoring",
+            "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+            "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+          }
+        ]
+      },
+      "progress": {
+        "raisedPct": 0,
+        "releasedPct": 0,
+        "pendingPct": 0,
+        "lockedPct": 100
+      },
+      "counts": {
+        "evidence": 0,
+        "attestations": 0,
+        "pendingMilestones": 0,
+        "releasedMilestones": 0,
+        "lockedMilestones": 3,
+        "rejectedMilestones": 0
+      }
+    },
+    {
+      "campaign": {
+        "id": 4,
+        "ngo": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+        "token": "CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH",
+        "goal": "12000000000",
+        "deadline": 1800315830,
+        "metadataHash": "25c7f6241b5d73d2daf3c1276f50ecdfa185d9aac66e99ab5772be20033a9c05",
+        "status": "Active",
+        "deposited": "7500000000",
+        "released": "0",
+        "refunded": "0",
+        "verifiedTotal": "0",
+        "oneTimeTotal": "5000000000",
+        "auditors": [
+          "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS",
+          "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X",
+          "GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG"
+        ],
+        "quorum": 2,
+        "maxAttempts": 2,
+        "milestoneCount": 3,
+        "releasedCount": 0,
+        "donorCount": 2,
+        "createdAt": 1798501436,
+        "refundOpenAt": 0,
+        "refundPool": "0",
+        "refundWeight": "0",
+        "vested": "2500000000",
+        "available": "7500000000",
+        "balance": "7500000000"
+      },
+      "meta": {
+        "title": "Solar lamps for 3 villages",
+        "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+        "location": "Volta Region, Ghana",
+        "category": "Clean energy",
+        "imageUrl": "",
+        "ngoName": "Solar Future Collective",
+        "milestones": [
+          {
+            "title": "Pilot: 120 lamps in Village A",
+            "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+            "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+          },
+          {
+            "title": "Village B and C rollout",
+            "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+            "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+          },
+          {
+            "title": "12-month maintenance & monitoring",
+            "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+            "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+          }
+        ]
+      },
+      "progress": {
+        "raisedPct": 62.5,
+        "releasedPct": 0,
+        "pendingPct": 0,
+        "lockedPct": 100
+      },
+      "counts": {
+        "evidence": 0,
+        "attestations": 0,
+        "pendingMilestones": 0,
+        "releasedMilestones": 0,
+        "lockedMilestones": 3,
+        "rejectedMilestones": 0
+      }
+    },
+    {
+      "campaign": {
+        "id": 5,
+        "ngo": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+        "token": "CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH",
+        "goal": "12000000000",
+        "deadline": 1800315973,
+        "metadataHash": "25c7f6241b5d73d2daf3c1276f50ecdfa185d9aac66e99ab5772be20033a9c05",
+        "status": "Active",
+        "deposited": "7500000000",
+        "released": "2000000000",
+        "refunded": "0",
+        "verifiedTotal": "2000000000",
+        "oneTimeTotal": "5000000000",
+        "auditors": [
+          "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS",
+          "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X",
+          "GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG"
+        ],
+        "quorum": 2,
+        "maxAttempts": 2,
+        "milestoneCount": 3,
+        "releasedCount": 1,
+        "donorCount": 2,
+        "createdAt": 1798501576,
+        "refundOpenAt": 0,
+        "refundPool": "0",
+        "refundWeight": "0",
+        "vested": "2500000000",
+        "available": "5500000000",
+        "balance": "5500000000"
+      },
+      "meta": {
+        "title": "Solar lamps for 3 villages",
+        "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+        "location": "Volta Region, Ghana",
+        "category": "Clean energy",
+        "imageUrl": "",
+        "ngoName": "Solar Future Collective",
+        "milestones": [
+          {
+            "title": "Pilot: 120 lamps in Village A",
+            "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+            "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+          },
+          {
+            "title": "Village B and C rollout",
+            "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+            "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+          },
+          {
+            "title": "12-month maintenance & monitoring",
+            "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+            "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+          }
+        ]
+      },
+      "progress": {
+        "raisedPct": 62.5,
+        "releasedPct": 16.66,
+        "pendingPct": 0,
+        "lockedPct": 83.33
+      },
+      "counts": {
+        "evidence": 6,
+        "attestations": 3,
+        "pendingMilestones": 1,
+        "releasedMilestones": 1,
+        "lockedMilestones": 1,
+        "rejectedMilestones": 0
+      }
+    },
+    {
+      "campaign": {
+        "id": 6,
+        "ngo": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+        "token": "CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH",
+        "goal": "4000000000",
+        "deadline": 1799711173,
+        "metadataHash": "607f3ad49348d0b1ae3b92ad659119b145000177ad0ffd6ed06e00a9e6ceb931",
+        "status": "Failed",
+        "deposited": "2500000000",
+        "released": "0",
+        "refunded": "2500000000",
+        "verifiedTotal": "0",
+        "oneTimeTotal": "2500000000",
+        "auditors": [
+          "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS",
+          "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X",
+          "GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG"
+        ],
+        "quorum": 2,
+        "maxAttempts": 2,
+        "milestoneCount": 2,
+        "releasedCount": 0,
+        "donorCount": 2,
+        "createdAt": 1798501651,
+        "refundOpenAt": 1798501776,
+        "refundPool": "2500000000",
+        "refundWeight": "2500000000",
+        "vested": "0",
+        "available": "0",
+        "balance": "0"
+      },
+      "meta": {
+        "title": "Clean water for Kibera school",
+        "summary": "A borehole, storage tank and filtration for a 640-pupil primary school in Kibera, Nairobi. Two milestones, both independently audited before a single token moves. This campaign demonstrates the accountability path: weak evidence is rejected twice and donors are refunded.",
+        "location": "Kibera, Nairobi, Kenya",
+        "category": "Water & sanitation",
+        "imageUrl": "",
+        "ngoName": "Solar Future Collective",
+        "milestones": [
+          {
+            "title": "Borehole survey, permits & test drilling",
+            "description": "Licensed hydrogeologist survey, county abstraction permit and test drilling of the school borehole.",
+            "requirement": "Licensed hydrogeologist survey report, county permit, itemised drilling contractor invoice."
+          },
+          {
+            "title": "Storage tank, filtration & handover",
+            "description": "5,000 L storage tank, three-stage filtration, plumbing and handover to the school board.",
+            "requirement": "Delivery note + serial numbers for tank and filters, installation photos, water quality lab certificate."
+          }
+        ]
+      },
+      "progress": {
+        "raisedPct": 62.5,
+        "releasedPct": 0,
+        "pendingPct": 0,
+        "lockedPct": 100
+      },
+      "counts": {
+        "evidence": 4,
+        "attestations": 4,
+        "pendingMilestones": 0,
+        "releasedMilestones": 0,
+        "lockedMilestones": 1,
+        "rejectedMilestones": 1
+      }
+    }
+  ],
+  "/api/campaigns/1": {
+    "campaign": {
+      "id": 1,
+      "ngo": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+      "token": "CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH",
+      "goal": "10000000000",
+      "deadline": 1801092941,
+      "metadataHash": "8365ec26e4c90576d9a8dfbc4107ac472781b0a357d184cda901e9f19c65bf51",
+      "status": "Active",
+      "deposited": "0",
+      "released": "0",
+      "refunded": "0",
+      "verifiedTotal": "0",
+      "oneTimeTotal": "0",
+      "auditors": [
+        "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS",
+        "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X",
+        "GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG"
+      ],
+      "quorum": 2,
+      "maxAttempts": 3,
+      "milestoneCount": 2,
+      "releasedCount": 0,
+      "donorCount": 0,
+      "createdAt": 1798500946,
+      "refundOpenAt": 0,
+      "refundPool": "0",
+      "refundWeight": "0",
+      "vested": "0",
+      "available": "0",
+      "balance": "0"
+    },
+    "meta": {
+      "title": "Untitled campaign",
+      "summary": "",
+      "location": "",
+      "category": "",
+      "imageUrl": "",
+      "ngoName": "",
+      "milestones": []
+    },
+    "progress": {
+      "raisedPct": 0,
+      "releasedPct": 0,
+      "pendingPct": 0,
+      "lockedPct": 100
+    },
+    "counts": {
+      "evidence": 0,
+      "attestations": 0,
+      "pendingMilestones": 0,
+      "releasedMilestones": 0,
+      "lockedMilestones": 2,
+      "rejectedMilestones": 0
+    },
+    "milestones": [
+      {
+        "campaignId": 1,
+        "idx": 0,
+        "amount": "6000000000",
+        "requirementHash": "78c59a6e4c91406088c6f1fb53b5ad310c6f7ae62d5ebf98da5efaa049b700cf",
+        "status": "Locked",
+        "attempts": 0,
+        "evidenceHash": null,
+        "noteHash": null,
+        "approvals": [],
+        "rejections": [],
+        "submittedAt": 0,
+        "releasedAt": 0,
+        "meta": null,
+        "evidence": []
+      },
+      {
+        "campaignId": 1,
+        "idx": 1,
+        "amount": "4000000000",
+        "requirementHash": "38faf055ee4526840d020a4857342d7a52e74f6f09d233725d7bf7b4ceba752c",
+        "status": "Locked",
+        "attempts": 0,
+        "evidenceHash": null,
+        "noteHash": null,
+        "approvals": [],
+        "rejections": [],
+        "submittedAt": 0,
+        "releasedAt": 0,
+        "meta": null,
+        "evidence": []
+      }
+    ],
+    "evidence": [],
+    "attestations": [],
+    "donations": [],
+    "streams": [],
+    "refunds": [],
+    "activity": [
+      {
+        "id": "0027897775387639808-0000000000",
+        "ledger": 6495457,
+        "txHash": "ecf2064bd883cb70cbbba2cc7f4e5f9e5e625eef6779e093150194950d8c6104",
+        "topic": "created",
+        "campaignId": 1,
+        "summary": "Campaign #1 opened · goal 10000000000 · 2 milestones",
+        "createdAt": 1798500946
+      }
+    ]
+  },
+  "/api/campaigns/1/meta": {
+    "title": "Untitled campaign",
+    "summary": "",
+    "location": "",
+    "category": "",
+    "imageUrl": "",
+    "ngoName": "",
+    "milestones": []
+  },
+  "/api/campaigns/1/streams": [],
+  "/api/campaigns/2": {
+    "campaign": {
+      "id": 2,
+      "ngo": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+      "token": "CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH",
+      "goal": "12000000000",
+      "deadline": 1800315537,
+      "metadataHash": "25c7f6241b5d73d2daf3c1276f50ecdfa185d9aac66e99ab5772be20033a9c05",
+      "status": "Active",
+      "deposited": "0",
+      "released": "0",
+      "refunded": "0",
+      "verifiedTotal": "0",
+      "oneTimeTotal": "0",
+      "auditors": [
+        "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS",
+        "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X",
+        "GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG"
+      ],
+      "quorum": 2,
+      "maxAttempts": 2,
+      "milestoneCount": 3,
+      "releasedCount": 0,
+      "donorCount": 0,
+      "createdAt": 1798501141,
+      "refundOpenAt": 0,
+      "refundPool": "0",
+      "refundWeight": "0",
+      "vested": "0",
+      "available": "0",
+      "balance": "0"
+    },
+    "meta": {
+      "title": "Solar lamps for 3 villages",
+      "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+      "location": "Volta Region, Ghana",
+      "category": "Clean energy",
+      "imageUrl": "",
+      "ngoName": "Solar Future Collective",
+      "milestones": [
+        {
+          "title": "Pilot: 120 lamps in Village A",
+          "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+          "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+        },
+        {
+          "title": "Village B and C rollout",
+          "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+          "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+        },
+        {
+          "title": "12-month maintenance & monitoring",
+          "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+          "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+        }
+      ]
+    },
+    "progress": {
+      "raisedPct": 0,
+      "releasedPct": 0,
+      "pendingPct": 0,
+      "lockedPct": 100
+    },
+    "counts": {
+      "evidence": 0,
+      "attestations": 0,
+      "pendingMilestones": 0,
+      "releasedMilestones": 0,
+      "lockedMilestones": 3,
+      "rejectedMilestones": 0
+    },
+    "milestones": [
+      {
+        "campaignId": 2,
+        "idx": 0,
+        "amount": "2000000000",
+        "requirementHash": "a01cb26705025332eb199d1f251b12f067125cb534e3a5f6b1b198bff7be24f8",
+        "status": "Locked",
+        "attempts": 0,
+        "evidenceHash": null,
+        "noteHash": null,
+        "approvals": [],
+        "rejections": [],
+        "submittedAt": 0,
+        "releasedAt": 0,
+        "meta": {
+          "title": "Pilot: 120 lamps in Village A",
+          "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+          "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+        },
+        "evidence": []
+      },
+      {
+        "campaignId": 2,
+        "idx": 1,
+        "amount": "3000000000",
+        "requirementHash": "093bd850318b837d1e1c29baccc10bc7688cb0aa4ed86f26461fefcc6743143e",
+        "status": "Locked",
+        "attempts": 0,
+        "evidenceHash": null,
+        "noteHash": null,
+        "approvals": [],
+        "rejections": [],
+        "submittedAt": 0,
+        "releasedAt": 0,
+        "meta": {
+          "title": "Village B and C rollout",
+          "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+          "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+        },
+        "evidence": []
+      },
+      {
+        "campaignId": 2,
+        "idx": 2,
+        "amount": "7000000000",
+        "requirementHash": "893d258988f0bdbaf943e341959765c13089a1eeb4f9468d3ac0be07d64f850c",
+        "status": "Locked",
+        "attempts": 0,
+        "evidenceHash": null,
+        "noteHash": null,
+        "approvals": [],
+        "rejections": [],
+        "submittedAt": 0,
+        "releasedAt": 0,
+        "meta": {
+          "title": "12-month maintenance & monitoring",
+          "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+          "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+        },
+        "evidence": []
+      }
+    ],
+    "evidence": [],
+    "attestations": [],
+    "donations": [],
+    "streams": [],
+    "refunds": [],
+    "activity": [
+      {
+        "id": "0027897942891335680-0000000000",
+        "ledger": 6495496,
+        "txHash": "e6a7e066ae083a6c782a89d3198ce6fa4aace5236217db543dddad5463dd6357",
+        "topic": "created",
+        "campaignId": 2,
+        "summary": "Campaign #2 opened · goal 12000000000 · 3 milestones",
+        "createdAt": 1798501141
+      }
+    ]
+  },
+  "/api/campaigns/2/meta": {
+    "title": "Solar lamps for 3 villages",
+    "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+    "location": "Volta Region, Ghana",
+    "category": "Clean energy",
+    "imageUrl": "",
+    "ngoName": "Solar Future Collective",
+    "milestones": [
+      {
+        "title": "Pilot: 120 lamps in Village A",
+        "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+        "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+      },
+      {
+        "title": "Village B and C rollout",
+        "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+        "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+      },
+      {
+        "title": "12-month maintenance & monitoring",
+        "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+        "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+      }
+    ]
+  },
+  "/api/campaigns/2/streams": [],
+  "/api/campaigns/3": {
+    "campaign": {
+      "id": 3,
+      "ngo": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+      "token": "CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH",
+      "goal": "12000000000",
+      "deadline": 1800315708,
+      "metadataHash": "25c7f6241b5d73d2daf3c1276f50ecdfa185d9aac66e99ab5772be20033a9c05",
+      "status": "Active",
+      "deposited": "0",
+      "released": "0",
+      "refunded": "0",
+      "verifiedTotal": "0",
+      "oneTimeTotal": "0",
+      "auditors": [
+        "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS",
+        "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X",
+        "GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG"
+      ],
+      "quorum": 2,
+      "maxAttempts": 2,
+      "milestoneCount": 3,
+      "releasedCount": 0,
+      "donorCount": 0,
+      "createdAt": 1798501311,
+      "refundOpenAt": 0,
+      "refundPool": "0",
+      "refundWeight": "0",
+      "vested": "0",
+      "available": "0",
+      "balance": "0"
+    },
+    "meta": {
+      "title": "Solar lamps for 3 villages",
+      "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+      "location": "Volta Region, Ghana",
+      "category": "Clean energy",
+      "imageUrl": "",
+      "ngoName": "Solar Future Collective",
+      "milestones": [
+        {
+          "title": "Pilot: 120 lamps in Village A",
+          "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+          "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+        },
+        {
+          "title": "Village B and C rollout",
+          "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+          "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+        },
+        {
+          "title": "12-month maintenance & monitoring",
+          "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+          "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+        }
+      ]
+    },
+    "progress": {
+      "raisedPct": 0,
+      "releasedPct": 0,
+      "pendingPct": 0,
+      "lockedPct": 100
+    },
+    "counts": {
+      "evidence": 0,
+      "attestations": 0,
+      "pendingMilestones": 0,
+      "releasedMilestones": 0,
+      "lockedMilestones": 3,
+      "rejectedMilestones": 0
+    },
+    "milestones": [
+      {
+        "campaignId": 3,
+        "idx": 0,
+        "amount": "2000000000",
+        "requirementHash": "a01cb26705025332eb199d1f251b12f067125cb534e3a5f6b1b198bff7be24f8",
+        "status": "Locked",
+        "attempts": 0,
+        "evidenceHash": null,
+        "noteHash": null,
+        "approvals": [],
+        "rejections": [],
+        "submittedAt": 0,
+        "releasedAt": 0,
+        "meta": {
+          "title": "Pilot: 120 lamps in Village A",
+          "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+          "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+        },
+        "evidence": []
+      },
+      {
+        "campaignId": 3,
+        "idx": 1,
+        "amount": "3000000000",
+        "requirementHash": "093bd850318b837d1e1c29baccc10bc7688cb0aa4ed86f26461fefcc6743143e",
+        "status": "Locked",
+        "attempts": 0,
+        "evidenceHash": null,
+        "noteHash": null,
+        "approvals": [],
+        "rejections": [],
+        "submittedAt": 0,
+        "releasedAt": 0,
+        "meta": {
+          "title": "Village B and C rollout",
+          "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+          "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+        },
+        "evidence": []
+      },
+      {
+        "campaignId": 3,
+        "idx": 2,
+        "amount": "7000000000",
+        "requirementHash": "893d258988f0bdbaf943e341959765c13089a1eeb4f9468d3ac0be07d64f850c",
+        "status": "Locked",
+        "attempts": 0,
+        "evidenceHash": null,
+        "noteHash": null,
+        "approvals": [],
+        "rejections": [],
+        "submittedAt": 0,
+        "releasedAt": 0,
+        "meta": {
+          "title": "12-month maintenance & monitoring",
+          "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+          "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+        },
+        "evidence": []
+      }
+    ],
+    "evidence": [],
+    "attestations": [],
+    "donations": [],
+    "streams": [],
+    "refunds": [],
+    "activity": [
+      {
+        "id": "0027898088920256512-0000000000",
+        "ledger": 6495530,
+        "txHash": "7d7e41a859e54a5eddfa7c830b4e5e3fc4efa94e057c9470ebcaa85ddd1d5812",
+        "topic": "created",
+        "campaignId": 3,
+        "summary": "Campaign #3 opened · goal 12000000000 · 3 milestones",
+        "createdAt": 1798501311
+      }
+    ]
+  },
+  "/api/campaigns/3/meta": {
+    "title": "Solar lamps for 3 villages",
+    "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+    "location": "Volta Region, Ghana",
+    "category": "Clean energy",
+    "imageUrl": "",
+    "ngoName": "Solar Future Collective",
+    "milestones": [
+      {
+        "title": "Pilot: 120 lamps in Village A",
+        "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+        "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+      },
+      {
+        "title": "Village B and C rollout",
+        "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+        "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+      },
+      {
+        "title": "12-month maintenance & monitoring",
+        "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+        "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+      }
+    ]
+  },
+  "/api/campaigns/3/streams": [],
+  "/api/campaigns/4": {
+    "campaign": {
+      "id": 4,
+      "ngo": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+      "token": "CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH",
+      "goal": "12000000000",
+      "deadline": 1800315830,
+      "metadataHash": "25c7f6241b5d73d2daf3c1276f50ecdfa185d9aac66e99ab5772be20033a9c05",
+      "status": "Active",
+      "deposited": "7500000000",
+      "released": "0",
+      "refunded": "0",
+      "verifiedTotal": "0",
+      "oneTimeTotal": "5000000000",
+      "auditors": [
+        "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS",
+        "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X",
+        "GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG"
+      ],
+      "quorum": 2,
+      "maxAttempts": 2,
+      "milestoneCount": 3,
+      "releasedCount": 0,
+      "donorCount": 2,
+      "createdAt": 1798501436,
+      "refundOpenAt": 0,
+      "refundPool": "0",
+      "refundWeight": "0",
+      "vested": "2500000000",
+      "available": "7500000000",
+      "balance": "7500000000"
+    },
+    "meta": {
+      "title": "Solar lamps for 3 villages",
+      "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+      "location": "Volta Region, Ghana",
+      "category": "Clean energy",
+      "imageUrl": "",
+      "ngoName": "Solar Future Collective",
+      "milestones": [
+        {
+          "title": "Pilot: 120 lamps in Village A",
+          "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+          "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+        },
+        {
+          "title": "Village B and C rollout",
+          "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+          "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+        },
+        {
+          "title": "12-month maintenance & monitoring",
+          "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+          "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+        }
+      ]
+    },
+    "progress": {
+      "raisedPct": 62.5,
+      "releasedPct": 0,
+      "pendingPct": 0,
+      "lockedPct": 100
+    },
+    "counts": {
+      "evidence": 0,
+      "attestations": 0,
+      "pendingMilestones": 0,
+      "releasedMilestones": 0,
+      "lockedMilestones": 3,
+      "rejectedMilestones": 0
+    },
+    "milestones": [
+      {
+        "campaignId": 4,
+        "idx": 0,
+        "amount": "2000000000",
+        "requirementHash": "a01cb26705025332eb199d1f251b12f067125cb534e3a5f6b1b198bff7be24f8",
+        "status": "Locked",
+        "attempts": 0,
+        "evidenceHash": null,
+        "noteHash": null,
+        "approvals": [],
+        "rejections": [],
+        "submittedAt": 0,
+        "releasedAt": 0,
+        "meta": {
+          "title": "Pilot: 120 lamps in Village A",
+          "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+          "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+        },
+        "evidence": []
+      },
+      {
+        "campaignId": 4,
+        "idx": 1,
+        "amount": "3000000000",
+        "requirementHash": "093bd850318b837d1e1c29baccc10bc7688cb0aa4ed86f26461fefcc6743143e",
+        "status": "Locked",
+        "attempts": 0,
+        "evidenceHash": null,
+        "noteHash": null,
+        "approvals": [],
+        "rejections": [],
+        "submittedAt": 0,
+        "releasedAt": 0,
+        "meta": {
+          "title": "Village B and C rollout",
+          "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+          "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+        },
+        "evidence": []
+      },
+      {
+        "campaignId": 4,
+        "idx": 2,
+        "amount": "7000000000",
+        "requirementHash": "893d258988f0bdbaf943e341959765c13089a1eeb4f9468d3ac0be07d64f850c",
+        "status": "Locked",
+        "attempts": 0,
+        "evidenceHash": null,
+        "noteHash": null,
+        "approvals": [],
+        "rejections": [],
+        "submittedAt": 0,
+        "releasedAt": 0,
+        "meta": {
+          "title": "12-month maintenance & monitoring",
+          "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+          "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+        },
+        "evidence": []
+      }
+    ],
+    "evidence": [],
+    "attestations": [],
+    "donations": [
+      {
+        "id": 2,
+        "campaignId": 4,
+        "donor": "GDJQEVPRDO2OALGSYBOPGP7ERGOM4UAYAIWEFILMOYPXDNAPHU6IYJFP",
+        "donorLabel": "Donor · Kofi Mensah",
+        "amount": "2500000000",
+        "kind": "stream",
+        "streamId": 0,
+        "duration": 900,
+        "txHash": "31426c46218afbac674bcaf57e0d81cfd69bd27e7648a16eae4da56f38f7c359",
+        "ledger": 6495565,
+        "createdAt": 1798501486
+      },
+      {
+        "id": 1,
+        "campaignId": 4,
+        "donor": "GCRWXULD4FDQW5TFBM2QLUDEIVC6GWZRICRKLLCKMEPK7PWBFJV3XIGR",
+        "donorLabel": "Donor · Amina Diallo",
+        "amount": "5000000000",
+        "kind": "once",
+        "streamId": null,
+        "duration": null,
+        "txHash": "51e616c49fa6bb9649ab284fb1ea1c28fbc3c9c722de86be877df28381df1b68",
+        "ledger": 6495561,
+        "createdAt": 1798501466
+      }
+    ],
+    "streams": [
+      {
+        "id": 0,
+        "campaignId": 4,
+        "donor": "GDJQEVPRDO2OALGSYBOPGP7ERGOM4UAYAIWEFILMOYPXDNAPHU6IYJFP",
+        "total": "2500000000",
+        "start": 1798501486,
+        "duration": 900,
+        "vested": "2500000000",
+        "remaining": "0",
+        "pct": 100
+      }
+    ],
+    "refunds": [],
+    "activity": [
+      {
+        "id": "0027898239244120064-0000000001",
+        "ledger": 6495565,
+        "txHash": "31426c46218afbac674bcaf57e0d81cfd69bd27e7648a16eae4da56f38f7c359",
+        "topic": "stream",
+        "campaignId": 4,
+        "summary": "Stream #0: 2500000000 stroops vesting over 900s from GDJQEV…",
+        "createdAt": 1798501486
+      },
+      {
+        "id": "0027898222064246784-0000000001",
+        "ledger": 6495561,
+        "txHash": "51e616c49fa6bb9649ab284fb1ea1c28fbc3c9c722de86be877df28381df1b68",
+        "topic": "donated",
+        "campaignId": 4,
+        "summary": "Donation of 5000000000 stroops from GCRWXU…",
+        "createdAt": 1798501466
+      },
+      {
+        "id": "0027898196294414336-0000000000",
+        "ledger": 6495555,
+        "txHash": "fbb1ec684b09136be06c9a5cb0a391752458c5deae7823182ad00c1cdd0e8749",
+        "topic": "created",
+        "campaignId": 4,
+        "summary": "Campaign #4 opened · goal 12000000000 · 3 milestones",
+        "createdAt": 1798501436
+      }
+    ]
+  },
+  "/api/campaigns/4/meta": {
+    "title": "Solar lamps for 3 villages",
+    "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+    "location": "Volta Region, Ghana",
+    "category": "Clean energy",
+    "imageUrl": "",
+    "ngoName": "Solar Future Collective",
+    "milestones": [
+      {
+        "title": "Pilot: 120 lamps in Village A",
+        "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+        "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+      },
+      {
+        "title": "Village B and C rollout",
+        "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+        "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+      },
+      {
+        "title": "12-month maintenance & monitoring",
+        "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+        "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+      }
+    ]
+  },
+  "/api/campaigns/4/streams": [
+    {
+      "id": 0,
+      "campaignId": 4,
+      "donor": "GDJQEVPRDO2OALGSYBOPGP7ERGOM4UAYAIWEFILMOYPXDNAPHU6IYJFP",
+      "total": "2500000000",
+      "start": 1798501486,
+      "duration": 900,
+      "vested": "2500000000",
+      "remaining": "0",
+      "pct": 100
+    }
+  ],
+  "/api/campaigns/5": {
+    "campaign": {
+      "id": 5,
+      "ngo": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+      "token": "CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH",
+      "goal": "12000000000",
+      "deadline": 1800315973,
+      "metadataHash": "25c7f6241b5d73d2daf3c1276f50ecdfa185d9aac66e99ab5772be20033a9c05",
+      "status": "Active",
+      "deposited": "7500000000",
+      "released": "2000000000",
+      "refunded": "0",
+      "verifiedTotal": "2000000000",
+      "oneTimeTotal": "5000000000",
+      "auditors": [
+        "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS",
+        "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X",
+        "GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG"
+      ],
+      "quorum": 2,
+      "maxAttempts": 2,
+      "milestoneCount": 3,
+      "releasedCount": 1,
+      "donorCount": 2,
+      "createdAt": 1798501576,
+      "refundOpenAt": 0,
+      "refundPool": "0",
+      "refundWeight": "0",
+      "vested": "2500000000",
+      "available": "5500000000",
+      "balance": "5500000000"
+    },
+    "meta": {
+      "title": "Solar lamps for 3 villages",
+      "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+      "location": "Volta Region, Ghana",
+      "category": "Clean energy",
+      "imageUrl": "",
+      "ngoName": "Solar Future Collective",
+      "milestones": [
+        {
+          "title": "Pilot: 120 lamps in Village A",
+          "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+          "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+        },
+        {
+          "title": "Village B and C rollout",
+          "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+          "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+        },
+        {
+          "title": "12-month maintenance & monitoring",
+          "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+          "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+        }
+      ]
+    },
+    "progress": {
+      "raisedPct": 62.5,
+      "releasedPct": 16.66,
+      "pendingPct": 0,
+      "lockedPct": 83.33
+    },
+    "counts": {
+      "evidence": 6,
+      "attestations": 3,
+      "pendingMilestones": 1,
+      "releasedMilestones": 1,
+      "lockedMilestones": 1,
+      "rejectedMilestones": 0
+    },
+    "milestones": [
+      {
+        "campaignId": 5,
+        "idx": 0,
+        "amount": "2000000000",
+        "requirementHash": "a01cb26705025332eb199d1f251b12f067125cb534e3a5f6b1b198bff7be24f8",
+        "status": "Released",
+        "attempts": 1,
+        "evidenceHash": "50cc752e7ba0f5fd25c61e63079dacdb65c67a7e5b8dcd398719590930d9a4ec",
+        "noteHash": "d25a76c18a5231da6bce4f32d8a7b6a1dc10cc1f5c4ee0c0886bfae69acc0444",
+        "approvals": [
+          "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS",
+          "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X"
+        ],
+        "rejections": [],
+        "submittedAt": 1798501596,
+        "releasedAt": 1798501626,
+        "meta": {
+          "title": "Pilot: 120 lamps in Village A",
+          "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+          "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+        },
+        "evidence": [
+          {
+            "id": 3,
+            "campaignId": 5,
+            "milestoneIdx": 0,
+            "hash": "50cc752e7ba0f5fd25c61e63079dacdb65c67a7e5b8dcd398719590930d9a4ec",
+            "filename": "invoice-SF-2291-suncell.svg, field-photo-village-a-evening.svg",
+            "mime": "application/x-poi-bundle",
+            "size": 16718,
+            "note": "120 lamp serials logged; 32 homes photographed at dusk. Installation log signed by the school head.",
+            "uploader": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+            "txHash": "f0a0eab1a8c4733243686acaa9c968a04e5fd89a5e249592c5fcdd054a0a4497",
+            "createdAt": 1798501597,
+            "url": "/api/evidence/50cc752e7ba0f5fd25c61e63079dacdb65c67a7e5b8dcd398719590930d9a4ec/file"
+          },
+          {
+            "id": 2,
+            "campaignId": 5,
+            "milestoneIdx": 0,
+            "hash": "8bb628711ab83667d81e0624c542f30f0bc303c744894a2294043e97cbfb49ec",
+            "filename": "field-photo-village-a-evening.svg",
+            "mime": "image/svg+xml",
+            "size": 14205,
+            "note": "120 lamp serials logged; 32 homes photographed at dusk. Installation log signed by the school head.",
+            "uploader": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+            "txHash": "f0a0eab1a8c4733243686acaa9c968a04e5fd89a5e249592c5fcdd054a0a4497",
+            "createdAt": 1798501597,
+            "url": "/api/evidence/8bb628711ab83667d81e0624c542f30f0bc303c744894a2294043e97cbfb49ec/file"
+          },
+          {
+            "id": 1,
+            "campaignId": 5,
+            "milestoneIdx": 0,
+            "hash": "f9dfc23f37a01a84ca8f3f8040fcc1f7cf864f2c5997d8324abc569edeb8b728",
+            "filename": "invoice-SF-2291-suncell.svg",
+            "mime": "image/svg+xml",
+            "size": 2513,
+            "note": "120 lamp serials logged; 32 homes photographed at dusk. Installation log signed by the school head.",
+            "uploader": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+            "txHash": "f0a0eab1a8c4733243686acaa9c968a04e5fd89a5e249592c5fcdd054a0a4497",
+            "createdAt": 1798501597,
+            "url": "/api/evidence/f9dfc23f37a01a84ca8f3f8040fcc1f7cf864f2c5997d8324abc569edeb8b728/file"
+          }
+        ]
+      },
+      {
+        "campaignId": 5,
+        "idx": 1,
+        "amount": "3000000000",
+        "requirementHash": "093bd850318b837d1e1c29baccc10bc7688cb0aa4ed86f26461fefcc6743143e",
+        "status": "Pending",
+        "attempts": 1,
+        "evidenceHash": "c60ffaf6a9d46d3528f9d518e735af3ccd5f157212c5589d83a3748459a131fe",
+        "noteHash": "e4f43dd726f0b0a7750a3e3dce6dd276888409f6b3c704f69710854d7e6a5e53",
+        "approvals": [
+          "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS"
+        ],
+        "rejections": [],
+        "submittedAt": 1798501636,
+        "releasedAt": 0,
+        "meta": {
+          "title": "Village B and C rollout",
+          "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+          "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+        },
+        "evidence": [
+          {
+            "id": 6,
+            "campaignId": 5,
+            "milestoneIdx": 1,
+            "hash": "c60ffaf6a9d46d3528f9d518e735af3ccd5f157212c5589d83a3748459a131fe",
+            "filename": "delivery-note-villages-bc.svg, invoice-SF-2314-suncell.svg",
+            "mime": "application/x-poi-bundle",
+            "size": 4191,
+            "note": "Villages B and C installed; delivery notes and training attendance attached.",
+            "uploader": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+            "txHash": "25f790623f533b596b664bd8f92a7cdac911ea836ab1768bdbafc80ae1e73239",
+            "createdAt": 1798501638,
+            "url": "/api/evidence/c60ffaf6a9d46d3528f9d518e735af3ccd5f157212c5589d83a3748459a131fe/file"
+          },
+          {
+            "id": 5,
+            "campaignId": 5,
+            "milestoneIdx": 1,
+            "hash": "ab2e24e084cd1d7af8b2fdee63796cad7144e0b5d2ac99dbe91da18106d108ac",
+            "filename": "invoice-SF-2314-suncell.svg",
+            "mime": "image/svg+xml",
+            "size": 2487,
+            "note": "Villages B and C installed; delivery notes and training attendance attached.",
+            "uploader": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+            "txHash": "25f790623f533b596b664bd8f92a7cdac911ea836ab1768bdbafc80ae1e73239",
+            "createdAt": 1798501638,
+            "url": "/api/evidence/ab2e24e084cd1d7af8b2fdee63796cad7144e0b5d2ac99dbe91da18106d108ac/file"
+          },
+          {
+            "id": 4,
+            "campaignId": 5,
+            "milestoneIdx": 1,
+            "hash": "4210c9bd0c2bec8ccef6a4853c398d9253b4b14afa475e0dce9505d8f28e929d",
+            "filename": "delivery-note-villages-bc.svg",
+            "mime": "image/svg+xml",
+            "size": 1704,
+            "note": "Villages B and C installed; delivery notes and training attendance attached.",
+            "uploader": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+            "txHash": "25f790623f533b596b664bd8f92a7cdac911ea836ab1768bdbafc80ae1e73239",
+            "createdAt": 1798501638,
+            "url": "/api/evidence/4210c9bd0c2bec8ccef6a4853c398d9253b4b14afa475e0dce9505d8f28e929d/file"
+          }
+        ]
+      },
+      {
+        "campaignId": 5,
+        "idx": 2,
+        "amount": "7000000000",
+        "requirementHash": "893d258988f0bdbaf943e341959765c13089a1eeb4f9468d3ac0be07d64f850c",
+        "status": "Locked",
+        "attempts": 0,
+        "evidenceHash": null,
+        "noteHash": null,
+        "approvals": [],
+        "rejections": [],
+        "submittedAt": 0,
+        "releasedAt": 0,
+        "meta": {
+          "title": "12-month maintenance & monitoring",
+          "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+          "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+        },
+        "evidence": []
+      }
+    ],
+    "evidence": [
+      {
+        "id": 6,
+        "campaignId": 5,
+        "milestoneIdx": 1,
+        "hash": "c60ffaf6a9d46d3528f9d518e735af3ccd5f157212c5589d83a3748459a131fe",
+        "filename": "delivery-note-villages-bc.svg, invoice-SF-2314-suncell.svg",
+        "mime": "application/x-poi-bundle",
+        "size": 4191,
+        "note": "Villages B and C installed; delivery notes and training attendance attached.",
+        "uploader": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+        "txHash": "25f790623f533b596b664bd8f92a7cdac911ea836ab1768bdbafc80ae1e73239",
+        "createdAt": 1798501638,
+        "url": "/api/evidence/c60ffaf6a9d46d3528f9d518e735af3ccd5f157212c5589d83a3748459a131fe/file"
+      },
+      {
+        "id": 5,
+        "campaignId": 5,
+        "milestoneIdx": 1,
+        "hash": "ab2e24e084cd1d7af8b2fdee63796cad7144e0b5d2ac99dbe91da18106d108ac",
+        "filename": "invoice-SF-2314-suncell.svg",
+        "mime": "image/svg+xml",
+        "size": 2487,
+        "note": "Villages B and C installed; delivery notes and training attendance attached.",
+        "uploader": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+        "txHash": "25f790623f533b596b664bd8f92a7cdac911ea836ab1768bdbafc80ae1e73239",
+        "createdAt": 1798501638,
+        "url": "/api/evidence/ab2e24e084cd1d7af8b2fdee63796cad7144e0b5d2ac99dbe91da18106d108ac/file"
+      },
+      {
+        "id": 4,
+        "campaignId": 5,
+        "milestoneIdx": 1,
+        "hash": "4210c9bd0c2bec8ccef6a4853c398d9253b4b14afa475e0dce9505d8f28e929d",
+        "filename": "delivery-note-villages-bc.svg",
+        "mime": "image/svg+xml",
+        "size": 1704,
+        "note": "Villages B and C installed; delivery notes and training attendance attached.",
+        "uploader": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+        "txHash": "25f790623f533b596b664bd8f92a7cdac911ea836ab1768bdbafc80ae1e73239",
+        "createdAt": 1798501638,
+        "url": "/api/evidence/4210c9bd0c2bec8ccef6a4853c398d9253b4b14afa475e0dce9505d8f28e929d/file"
+      },
+      {
+        "id": 3,
+        "campaignId": 5,
+        "milestoneIdx": 0,
+        "hash": "50cc752e7ba0f5fd25c61e63079dacdb65c67a7e5b8dcd398719590930d9a4ec",
+        "filename": "invoice-SF-2291-suncell.svg, field-photo-village-a-evening.svg",
+        "mime": "application/x-poi-bundle",
+        "size": 16718,
+        "note": "120 lamp serials logged; 32 homes photographed at dusk. Installation log signed by the school head.",
+        "uploader": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+        "txHash": "f0a0eab1a8c4733243686acaa9c968a04e5fd89a5e249592c5fcdd054a0a4497",
+        "createdAt": 1798501597,
+        "url": "/api/evidence/50cc752e7ba0f5fd25c61e63079dacdb65c67a7e5b8dcd398719590930d9a4ec/file"
+      },
+      {
+        "id": 2,
+        "campaignId": 5,
+        "milestoneIdx": 0,
+        "hash": "8bb628711ab83667d81e0624c542f30f0bc303c744894a2294043e97cbfb49ec",
+        "filename": "field-photo-village-a-evening.svg",
+        "mime": "image/svg+xml",
+        "size": 14205,
+        "note": "120 lamp serials logged; 32 homes photographed at dusk. Installation log signed by the school head.",
+        "uploader": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+        "txHash": "f0a0eab1a8c4733243686acaa9c968a04e5fd89a5e249592c5fcdd054a0a4497",
+        "createdAt": 1798501597,
+        "url": "/api/evidence/8bb628711ab83667d81e0624c542f30f0bc303c744894a2294043e97cbfb49ec/file"
+      },
+      {
+        "id": 1,
+        "campaignId": 5,
+        "milestoneIdx": 0,
+        "hash": "f9dfc23f37a01a84ca8f3f8040fcc1f7cf864f2c5997d8324abc569edeb8b728",
+        "filename": "invoice-SF-2291-suncell.svg",
+        "mime": "image/svg+xml",
+        "size": 2513,
+        "note": "120 lamp serials logged; 32 homes photographed at dusk. Installation log signed by the school head.",
+        "uploader": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+        "txHash": "f0a0eab1a8c4733243686acaa9c968a04e5fd89a5e249592c5fcdd054a0a4497",
+        "createdAt": 1798501597,
+        "url": "/api/evidence/f9dfc23f37a01a84ca8f3f8040fcc1f7cf864f2c5997d8324abc569edeb8b728/file"
+      }
+    ],
+    "attestations": [
+      {
+        "id": 3,
+        "campaignId": 5,
+        "milestoneIdx": 1,
+        "auditor": "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS",
+        "auditorLabel": "Auditor · Amara Okafor (chartered accountant)",
+        "approve": true,
+        "reason": "Delivery notes for 240 lamps and the technician attendance sheet reconcile with the supplier ledger. Approval 1 of 2 — waiting for a second auditor.",
+        "reasonHash": "c971d543ff132cab2fb559abe7b9dafa8632c44b02de999bf704f6c48f8508c5",
+        "txHash": "124ea4a4c354898703157501b88e64bfba418c64c1e3ab48b9a51903c529f1fd",
+        "ledger": 6495597,
+        "createdAt": 1798501646
+      },
+      {
+        "id": 2,
+        "campaignId": 5,
+        "milestoneIdx": 0,
+        "auditor": "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X",
+        "auditorLabel": "Auditor · Luis Ferreira (independent engineer)",
+        "approve": true,
+        "reason": "Cross-checked supplier invoice against the bank transfer and photo count. Consistent. Approved — release.",
+        "reasonHash": "9d38849fc5e3de9a2049aa973311e5d716dd8ef0a5082e0fdbdf936c30c5d8c9",
+        "txHash": "9c995e29445e1667836e03f6ed550e263438b4f529965cb11e96274dbf691a86",
+        "ledger": 6495593,
+        "createdAt": 1798501626
+      },
+      {
+        "id": 1,
+        "campaignId": 5,
+        "milestoneIdx": 0,
+        "auditor": "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS",
+        "auditorLabel": "Auditor · Amara Okafor (chartered accountant)",
+        "approve": true,
+        "reason": "Invoice SF-2291 is itemised, serials match the installation log, and evening photos show the lamps lit. Approved.",
+        "reasonHash": "1be14eb5144e694025dcd28d1c7180130ba8e9d3a085db3b8b3bf1bc507d17fc",
+        "txHash": "e946cd2ae397efb29c7b81da8a923773944c2658c532e16604754624c64be4d0",
+        "ledger": 6495589,
+        "createdAt": 1798501606
+      }
+    ],
+    "donations": [
+      {
+        "id": 4,
+        "campaignId": 5,
+        "donor": "GDJQEVPRDO2OALGSYBOPGP7ERGOM4UAYAIWEFILMOYPXDNAPHU6IYJFP",
+        "donorLabel": "Donor · Kofi Mensah",
+        "amount": "2500000000",
+        "kind": "stream",
+        "streamId": 0,
+        "duration": 900,
+        "txHash": "29aa23510a6b0839dacff5b8f1258e856fe74e8ce7ad4193230ecfec7e97c0b8",
+        "ledger": 6495585,
+        "createdAt": 1798501586
+      },
+      {
+        "id": 3,
+        "campaignId": 5,
+        "donor": "GCRWXULD4FDQW5TFBM2QLUDEIVC6GWZRICRKLLCKMEPK7PWBFJV3XIGR",
+        "donorLabel": "Donor · Amina Diallo",
+        "amount": "5000000000",
+        "kind": "once",
+        "streamId": null,
+        "duration": null,
+        "txHash": "2a69b1577ab62a875d27f5b34fe1f8c56f94a2ce5241041a6c996b87b3c79afd",
+        "ledger": 6495584,
+        "createdAt": 1798501581
+      }
+    ],
+    "streams": [
+      {
+        "id": 0,
+        "campaignId": 5,
+        "donor": "GDJQEVPRDO2OALGSYBOPGP7ERGOM4UAYAIWEFILMOYPXDNAPHU6IYJFP",
+        "total": "2500000000",
+        "start": 1798501586,
+        "duration": 900,
+        "vested": "2500000000",
+        "remaining": "0",
+        "pct": 100
+      }
+    ],
+    "refunds": [],
+    "activity": [
+      {
+        "id": "0027898376683057152-0000000000",
+        "ledger": 6495597,
+        "txHash": "124ea4a4c354898703157501b88e64bfba418c64c1e3ab48b9a51903c529f1fd",
+        "topic": "attest",
+        "campaignId": 5,
+        "summary": "Auditor GCDMNO… approved milestone 2",
+        "createdAt": 1798501646
+      },
+      {
+        "id": "0027898368093122560-0000000000",
+        "ledger": 6495595,
+        "txHash": "25f790623f533b596b664bd8f92a7cdac911ea836ab1768bdbafc80ae1e73239",
+        "topic": "evidence",
+        "campaignId": 5,
+        "summary": "Evidence submitted for milestone 2 (attempt 1) · hash c60ffaf6a9d4…",
+        "createdAt": 1798501636
+      },
+      {
+        "id": "0027898359503253504-0000000003",
+        "ledger": 6495593,
+        "txHash": "9c995e29445e1667836e03f6ed550e263438b4f529965cb11e96274dbf691a86",
+        "topic": "attest",
+        "campaignId": 5,
+        "summary": "Auditor GDVJGW… approved milestone 1",
+        "createdAt": 1798501626
+      },
+      {
+        "id": "0027898359503253504-0000000002",
+        "ledger": 6495593,
+        "txHash": "9c995e29445e1667836e03f6ed550e263438b4f529965cb11e96274dbf691a86",
+        "topic": "release",
+        "campaignId": 5,
+        "summary": "Milestone 1 released · 2000000000 stroops paid to NGO",
+        "createdAt": 1798501626
+      },
+      {
+        "id": "0027898359503253504-0000000000",
+        "ledger": 6495593,
+        "txHash": "9c995e29445e1667836e03f6ed550e263438b4f529965cb11e96274dbf691a86",
+        "topic": "approved",
+        "campaignId": 5,
+        "summary": "Milestone 1 approved by quorum (2 auditors) · 2000000000 stroops cleared to release",
+        "createdAt": 1798501626
+      },
+      {
+        "id": "0027898342323343360-0000000000",
+        "ledger": 6495589,
+        "txHash": "e946cd2ae397efb29c7b81da8a923773944c2658c532e16604754624c64be4d0",
+        "topic": "attest",
+        "campaignId": 5,
+        "summary": "Auditor GCDMNO… approved milestone 1",
+        "createdAt": 1798501606
+      },
+      {
+        "id": "0027898333733445632-0000000000",
+        "ledger": 6495587,
+        "txHash": "f0a0eab1a8c4733243686acaa9c968a04e5fd89a5e249592c5fcdd054a0a4497",
+        "topic": "evidence",
+        "campaignId": 5,
+        "summary": "Evidence submitted for milestone 1 (attempt 1) · hash 50cc752e7ba0…",
+        "createdAt": 1798501596
+      },
+      {
+        "id": "0027898325143433216-0000000001",
+        "ledger": 6495585,
+        "txHash": "29aa23510a6b0839dacff5b8f1258e856fe74e8ce7ad4193230ecfec7e97c0b8",
+        "topic": "stream",
+        "campaignId": 5,
+        "summary": "Stream #0: 2500000000 stroops vesting over 900s from GDJQEV…",
+        "createdAt": 1798501586
+      },
+      {
+        "id": "0027898320848547840-0000000001",
+        "ledger": 6495584,
+        "txHash": "2a69b1577ab62a875d27f5b34fe1f8c56f94a2ce5241041a6c996b87b3c79afd",
+        "topic": "donated",
+        "campaignId": 5,
+        "summary": "Donation of 5000000000 stroops from GCRWXU…",
+        "createdAt": 1798501581
+      },
+      {
+        "id": "0027898316553584640-0000000000",
+        "ledger": 6495583,
+        "txHash": "91766e75357a14dac7394621e6e3660dce537394275b85bacf0c39ca3da913af",
+        "topic": "created",
+        "campaignId": 5,
+        "summary": "Campaign #5 opened · goal 12000000000 · 3 milestones",
+        "createdAt": 1798501576
+      }
+    ]
+  },
+  "/api/campaigns/5/meta": {
+    "title": "Solar lamps for 3 villages",
+    "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+    "location": "Volta Region, Ghana",
+    "category": "Clean energy",
+    "imageUrl": "",
+    "ngoName": "Solar Future Collective",
+    "milestones": [
+      {
+        "title": "Pilot: 120 lamps in Village A",
+        "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+        "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+      },
+      {
+        "title": "Village B and C rollout",
+        "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+        "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+      },
+      {
+        "title": "12-month maintenance & monitoring",
+        "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+        "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+      }
+    ]
+  },
+  "/api/campaigns/5/streams": [
+    {
+      "id": 0,
+      "campaignId": 5,
+      "donor": "GDJQEVPRDO2OALGSYBOPGP7ERGOM4UAYAIWEFILMOYPXDNAPHU6IYJFP",
+      "total": "2500000000",
+      "start": 1798501586,
+      "duration": 900,
+      "vested": "2500000000",
+      "remaining": "0",
+      "pct": 100
+    }
+  ],
+  "/api/campaigns/6": {
+    "campaign": {
+      "id": 6,
+      "ngo": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+      "token": "CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH",
+      "goal": "4000000000",
+      "deadline": 1799711173,
+      "metadataHash": "607f3ad49348d0b1ae3b92ad659119b145000177ad0ffd6ed06e00a9e6ceb931",
+      "status": "Failed",
+      "deposited": "2500000000",
+      "released": "0",
+      "refunded": "2500000000",
+      "verifiedTotal": "0",
+      "oneTimeTotal": "2500000000",
+      "auditors": [
+        "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS",
+        "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X",
+        "GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG"
+      ],
+      "quorum": 2,
+      "maxAttempts": 2,
+      "milestoneCount": 2,
+      "releasedCount": 0,
+      "donorCount": 2,
+      "createdAt": 1798501651,
+      "refundOpenAt": 1798501776,
+      "refundPool": "2500000000",
+      "refundWeight": "2500000000",
+      "vested": "0",
+      "available": "0",
+      "balance": "0"
+    },
+    "meta": {
+      "title": "Clean water for Kibera school",
+      "summary": "A borehole, storage tank and filtration for a 640-pupil primary school in Kibera, Nairobi. Two milestones, both independently audited before a single token moves. This campaign demonstrates the accountability path: weak evidence is rejected twice and donors are refunded.",
+      "location": "Kibera, Nairobi, Kenya",
+      "category": "Water & sanitation",
+      "imageUrl": "",
+      "ngoName": "Solar Future Collective",
+      "milestones": [
+        {
+          "title": "Borehole survey, permits & test drilling",
+          "description": "Licensed hydrogeologist survey, county abstraction permit and test drilling of the school borehole.",
+          "requirement": "Licensed hydrogeologist survey report, county permit, itemised drilling contractor invoice."
+        },
+        {
+          "title": "Storage tank, filtration & handover",
+          "description": "5,000 L storage tank, three-stage filtration, plumbing and handover to the school board.",
+          "requirement": "Delivery note + serial numbers for tank and filters, installation photos, water quality lab certificate."
+        }
+      ]
+    },
+    "progress": {
+      "raisedPct": 62.5,
+      "releasedPct": 0,
+      "pendingPct": 0,
+      "lockedPct": 100
+    },
+    "counts": {
+      "evidence": 4,
+      "attestations": 4,
+      "pendingMilestones": 0,
+      "releasedMilestones": 0,
+      "lockedMilestones": 1,
+      "rejectedMilestones": 1
+    },
+    "milestones": [
+      {
+        "campaignId": 6,
+        "idx": 0,
+        "amount": "1500000000",
+        "requirementHash": "0e78fba85d93b2b81722d9ad52c8869688e0b3827472e32894d175ad1189b55f",
+        "status": "Failed",
+        "attempts": 2,
+        "evidenceHash": "250001517e4e6e31b360a10577608a532319e9ac9ea7b6920ee77dc44ac84eae",
+        "noteHash": "6a0c793e227b3fba07be08898cd8379e42c0119a50540c882858090e4f2e7a32",
+        "approvals": [],
+        "rejections": [
+          "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X",
+          "GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG"
+        ],
+        "submittedAt": 1798501766,
+        "releasedAt": 0,
+        "meta": {
+          "title": "Borehole survey, permits & test drilling",
+          "description": "Licensed hydrogeologist survey, county abstraction permit and test drilling of the school borehole.",
+          "requirement": "Licensed hydrogeologist survey report, county permit, itemised drilling contractor invoice."
+        },
+        "evidence": [
+          {
+            "id": 10,
+            "campaignId": 6,
+            "milestoneIdx": 0,
+            "hash": "250001517e4e6e31b360a10577608a532319e9ac9ea7b6920ee77dc44ac84eae",
+            "filename": "site-photo-borehole-claim.svg",
+            "mime": "application/x-poi-bundle",
+            "size": 1529,
+            "note": "Photo of the borehole (attempt 2).",
+            "uploader": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+            "txHash": "d582da5425e52358d8e4f14900c10f9febe760ebfbb4758cc003f40827bb5ef3",
+            "createdAt": 1798501767,
+            "url": "/api/evidence/250001517e4e6e31b360a10577608a532319e9ac9ea7b6920ee77dc44ac84eae/file"
+          },
+          {
+            "id": 9,
+            "campaignId": 6,
+            "milestoneIdx": 0,
+            "hash": "39a3b3230f8a79bdc7146a9bd798d7189425c7bbbb7c242906bbaf7ed071b588",
+            "filename": "site-photo-borehole-claim.svg",
+            "mime": "image/svg+xml",
+            "size": 1529,
+            "note": "Photo of the borehole (attempt 2).",
+            "uploader": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+            "txHash": "d582da5425e52358d8e4f14900c10f9febe760ebfbb4758cc003f40827bb5ef3",
+            "createdAt": 1798501767,
+            "url": "/api/evidence/39a3b3230f8a79bdc7146a9bd798d7189425c7bbbb7c242906bbaf7ed071b588/file"
+          },
+          {
+            "id": 8,
+            "campaignId": 6,
+            "milestoneIdx": 0,
+            "hash": "24ec1b1bdcba63ce0dc6f5ff297f40613b9a2754ba36d26cb53eac9a09f77327",
+            "filename": "handwritten-receipt-water-costs.svg",
+            "mime": "application/x-poi-bundle",
+            "size": 1704,
+            "note": "Receipt for water project costs (attempt 1).",
+            "uploader": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+            "txHash": "b160782f6a48f286ab9a5c6f8b0d1d8df88ec84824dbff1b82e18e3b99150a81",
+            "createdAt": 1798501673,
+            "url": "/api/evidence/24ec1b1bdcba63ce0dc6f5ff297f40613b9a2754ba36d26cb53eac9a09f77327/file"
+          },
+          {
+            "id": 7,
+            "campaignId": 6,
+            "milestoneIdx": 0,
+            "hash": "09af393eb815c79317217e78efde044b803320d1ce6cb76a300b92a7a21e188c",
+            "filename": "handwritten-receipt-water-costs.svg",
+            "mime": "image/svg+xml",
+            "size": 1704,
+            "note": "Receipt for water project costs (attempt 1).",
+            "uploader": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+            "txHash": "b160782f6a48f286ab9a5c6f8b0d1d8df88ec84824dbff1b82e18e3b99150a81",
+            "createdAt": 1798501673,
+            "url": "/api/evidence/09af393eb815c79317217e78efde044b803320d1ce6cb76a300b92a7a21e188c/file"
+          }
+        ]
+      },
+      {
+        "campaignId": 6,
+        "idx": 1,
+        "amount": "2500000000",
+        "requirementHash": "7b31d80164ed935f5236032a8961f177c2fe736c94af9fb29ed649f0f3b9e644",
+        "status": "Locked",
+        "attempts": 0,
+        "evidenceHash": null,
+        "noteHash": null,
+        "approvals": [],
+        "rejections": [],
+        "submittedAt": 0,
+        "releasedAt": 0,
+        "meta": {
+          "title": "Storage tank, filtration & handover",
+          "description": "5,000 L storage tank, three-stage filtration, plumbing and handover to the school board.",
+          "requirement": "Delivery note + serial numbers for tank and filters, installation photos, water quality lab certificate."
+        },
+        "evidence": []
+      }
+    ],
+    "evidence": [
+      {
+        "id": 10,
+        "campaignId": 6,
+        "milestoneIdx": 0,
+        "hash": "250001517e4e6e31b360a10577608a532319e9ac9ea7b6920ee77dc44ac84eae",
+        "filename": "site-photo-borehole-claim.svg",
+        "mime": "application/x-poi-bundle",
+        "size": 1529,
+        "note": "Photo of the borehole (attempt 2).",
+        "uploader": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+        "txHash": "d582da5425e52358d8e4f14900c10f9febe760ebfbb4758cc003f40827bb5ef3",
+        "createdAt": 1798501767,
+        "url": "/api/evidence/250001517e4e6e31b360a10577608a532319e9ac9ea7b6920ee77dc44ac84eae/file"
+      },
+      {
+        "id": 9,
+        "campaignId": 6,
+        "milestoneIdx": 0,
+        "hash": "39a3b3230f8a79bdc7146a9bd798d7189425c7bbbb7c242906bbaf7ed071b588",
+        "filename": "site-photo-borehole-claim.svg",
+        "mime": "image/svg+xml",
+        "size": 1529,
+        "note": "Photo of the borehole (attempt 2).",
+        "uploader": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+        "txHash": "d582da5425e52358d8e4f14900c10f9febe760ebfbb4758cc003f40827bb5ef3",
+        "createdAt": 1798501767,
+        "url": "/api/evidence/39a3b3230f8a79bdc7146a9bd798d7189425c7bbbb7c242906bbaf7ed071b588/file"
+      },
+      {
+        "id": 8,
+        "campaignId": 6,
+        "milestoneIdx": 0,
+        "hash": "24ec1b1bdcba63ce0dc6f5ff297f40613b9a2754ba36d26cb53eac9a09f77327",
+        "filename": "handwritten-receipt-water-costs.svg",
+        "mime": "application/x-poi-bundle",
+        "size": 1704,
+        "note": "Receipt for water project costs (attempt 1).",
+        "uploader": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+        "txHash": "b160782f6a48f286ab9a5c6f8b0d1d8df88ec84824dbff1b82e18e3b99150a81",
+        "createdAt": 1798501673,
+        "url": "/api/evidence/24ec1b1bdcba63ce0dc6f5ff297f40613b9a2754ba36d26cb53eac9a09f77327/file"
+      },
+      {
+        "id": 7,
+        "campaignId": 6,
+        "milestoneIdx": 0,
+        "hash": "09af393eb815c79317217e78efde044b803320d1ce6cb76a300b92a7a21e188c",
+        "filename": "handwritten-receipt-water-costs.svg",
+        "mime": "image/svg+xml",
+        "size": 1704,
+        "note": "Receipt for water project costs (attempt 1).",
+        "uploader": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+        "txHash": "b160782f6a48f286ab9a5c6f8b0d1d8df88ec84824dbff1b82e18e3b99150a81",
+        "createdAt": 1798501673,
+        "url": "/api/evidence/09af393eb815c79317217e78efde044b803320d1ce6cb76a300b92a7a21e188c/file"
+      }
+    ],
+    "attestations": [
+      {
+        "id": 7,
+        "campaignId": 6,
+        "milestoneIdx": 0,
+        "auditor": "GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG",
+        "auditorLabel": "Auditor · Chen Wei (community representative)",
+        "approve": false,
+        "reason": "As community representative I visited the site: no rig, no survey stakes, no permit posted. Rejected.",
+        "reasonHash": "7f9bf8f567400b85adba2191f40bcedb1d5ae6e9b496947482100c6a2f6d43d3",
+        "txHash": "4c74bdd886e22f7f3dd42b8eb8f7f8ad27559d926f7bd35a5387459a09542e7e",
+        "ledger": 6495623,
+        "createdAt": 1798501776
+      },
+      {
+        "id": 6,
+        "campaignId": 6,
+        "milestoneIdx": 0,
+        "auditor": "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X",
+        "auditorLabel": "Auditor · Luis Ferreira (independent engineer)",
+        "approve": false,
+        "reason": "Photo is underexposed, carries no geo-tag and does not match the school coordinates. Rejected.",
+        "reasonHash": "9db04cb47bde76d72ea085712a585bc04365bba0e51d25465bb56e37fa77a685",
+        "txHash": "5d784304cec6dc88dbc09ef157636dc6342a508c66358e777955e697ece03844",
+        "ledger": 6495622,
+        "createdAt": 1798501771
+      },
+      {
+        "id": 5,
+        "campaignId": 6,
+        "milestoneIdx": 0,
+        "auditor": "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X",
+        "auditorLabel": "Auditor · Luis Ferreira (independent engineer)",
+        "approve": false,
+        "reason": "Agree with auditor 1. Rejected — resubmit with a proper invoice, permit and survey report.",
+        "reasonHash": "51fc888cdc7c24a329f231cba0daefb53eeed94355d2ea1a91d205b5ab4d04e7",
+        "txHash": "d824f2c9ea1f5f3e306934516e978f1ad9c6a331f3ace85a21133552aa9fe37c",
+        "ledger": 6495615,
+        "createdAt": 1798501736
+      },
+      {
+        "id": 4,
+        "campaignId": 6,
+        "milestoneIdx": 0,
+        "auditor": "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS",
+        "auditorLabel": "Auditor · Amara Okafor (chartered accountant)",
+        "approve": false,
+        "reason": "The receipt is an un-itemised handwritten note: no vendor, no registration number, no date. Procurement cannot be verified.",
+        "reasonHash": "9f2b4d694f075fec5ce5383583e0f70c89be49e2f494728473f8248a599d3940",
+        "txHash": "ef88ef6bcadd62a93b634c3301a72910c3f255e767b8c25c586e35e1215f129f",
+        "ledger": 6495613,
+        "createdAt": 1798501726
+      }
+    ],
+    "donations": [
+      {
+        "id": 6,
+        "campaignId": 6,
+        "donor": "GDJQEVPRDO2OALGSYBOPGP7ERGOM4UAYAIWEFILMOYPXDNAPHU6IYJFP",
+        "donorLabel": "Donor · Kofi Mensah",
+        "amount": "1000000000",
+        "kind": "once",
+        "streamId": null,
+        "duration": null,
+        "txHash": "58a18b4b690a852d992960d9f73f588b436d1dabb45da85bcade227c76784592",
+        "ledger": 6495600,
+        "createdAt": 1798501661
+      },
+      {
+        "id": 5,
+        "campaignId": 6,
+        "donor": "GCRWXULD4FDQW5TFBM2QLUDEIVC6GWZRICRKLLCKMEPK7PWBFJV3XIGR",
+        "donorLabel": "Donor · Amina Diallo",
+        "amount": "1500000000",
+        "kind": "once",
+        "streamId": null,
+        "duration": null,
+        "txHash": "70da53526f85a68dc578fb40e09dc4da6aa9f766e3f68ea5ea93db4b8ca9fe57",
+        "ledger": 6495599,
+        "createdAt": 1798501656
+      }
+    ],
+    "streams": [],
+    "refunds": [
+      {
+        "id": 2,
+        "campaignId": 6,
+        "donor": "GDJQEVPRDO2OALGSYBOPGP7ERGOM4UAYAIWEFILMOYPXDNAPHU6IYJFP",
+        "amount": "1000000000",
+        "txHash": "2b48165167a3fde4122232fb266ed8ff9f837d25fb063a3c1229045b810e37d0",
+        "ledger": 6495632,
+        "createdAt": 1798501821
+      },
+      {
+        "id": 1,
+        "campaignId": 6,
+        "donor": "GCRWXULD4FDQW5TFBM2QLUDEIVC6GWZRICRKLLCKMEPK7PWBFJV3XIGR",
+        "amount": "1500000000",
+        "txHash": "fe0ce4295429824d989c260e631194a661b2f75da6e54d5a524e54a15002b0af",
+        "ledger": 6495625,
+        "createdAt": 1798501786
+      }
+    ],
+    "activity": [
+      {
+        "id": "0027898527006896128-0000000001",
+        "ledger": 6495632,
+        "txHash": "2b48165167a3fde4122232fb266ed8ff9f837d25fb063a3c1229045b810e37d0",
+        "topic": "refund",
+        "campaignId": 6,
+        "summary": "Refund of 1000000000 stroops paid to GDJQEV…",
+        "createdAt": 1798501821
+      },
+      {
+        "id": "0027898496942133248-0000000001",
+        "ledger": 6495625,
+        "txHash": "fe0ce4295429824d989c260e631194a661b2f75da6e54d5a524e54a15002b0af",
+        "topic": "refund",
+        "campaignId": 6,
+        "summary": "Refund of 1500000000 stroops paid to GCRWXU…",
+        "createdAt": 1798501786
+      },
+      {
+        "id": "0027898488352206848-0000000001",
+        "ledger": 6495623,
+        "txHash": "4c74bdd886e22f7f3dd42b8eb8f7f8ad27559d926f7bd35a5387459a09542e7e",
+        "topic": "attest",
+        "campaignId": 6,
+        "summary": "Auditor GDZIYU… rejected milestone 1",
+        "createdAt": 1798501776
+      },
+      {
+        "id": "0027898488352206848-0000000000",
+        "ledger": 6495623,
+        "txHash": "4c74bdd886e22f7f3dd42b8eb8f7f8ad27559d926f7bd35a5387459a09542e7e",
+        "topic": "failed",
+        "campaignId": 6,
+        "summary": "Milestone 1 failed after 2 attempts · campaign failed, refunds open",
+        "createdAt": 1798501776
+      },
+      {
+        "id": "0027898484057243648-0000000000",
+        "ledger": 6495622,
+        "txHash": "5d784304cec6dc88dbc09ef157636dc6342a508c66358e777955e697ece03844",
+        "topic": "attest",
+        "campaignId": 6,
+        "summary": "Auditor GDVJGW… rejected milestone 1",
+        "createdAt": 1798501771
+      },
+      {
+        "id": "0027898479762305024-0000000000",
+        "ledger": 6495621,
+        "txHash": "d582da5425e52358d8e4f14900c10f9febe760ebfbb4758cc003f40827bb5ef3",
+        "topic": "evidence",
+        "campaignId": 6,
+        "summary": "Evidence submitted for milestone 1 (attempt 2) · hash 250001517e4e…",
+        "createdAt": 1798501766
+      },
+      {
+        "id": "0027898453992534016-0000000001",
+        "ledger": 6495615,
+        "txHash": "d824f2c9ea1f5f3e306934516e978f1ad9c6a331f3ace85a21133552aa9fe37c",
+        "topic": "attest",
+        "campaignId": 6,
+        "summary": "Auditor GDVJGW… rejected milestone 1",
+        "createdAt": 1798501736
+      },
+      {
+        "id": "0027898453992534016-0000000000",
+        "ledger": 6495615,
+        "txHash": "d824f2c9ea1f5f3e306934516e978f1ad9c6a331f3ace85a21133552aa9fe37c",
+        "topic": "rejected",
+        "campaignId": 6,
+        "summary": "Milestone 1 rejected at quorum (attempt 1) · returned to NGO",
+        "createdAt": 1798501736
+      },
+      {
+        "id": "0027898445402570752-0000000000",
+        "ledger": 6495613,
+        "txHash": "ef88ef6bcadd62a93b634c3301a72910c3f255e767b8c25c586e35e1215f129f",
+        "topic": "attest",
+        "campaignId": 6,
+        "summary": "Auditor GCDMNO… rejected milestone 1",
+        "createdAt": 1798501726
+      },
+      {
+        "id": "0027898398157918208-0000000000",
+        "ledger": 6495602,
+        "txHash": "b160782f6a48f286ab9a5c6f8b0d1d8df88ec84824dbff1b82e18e3b99150a81",
+        "topic": "evidence",
+        "campaignId": 6,
+        "summary": "Evidence submitted for milestone 1 (attempt 1) · hash 24ec1b1bdcba…",
+        "createdAt": 1798501671
+      },
+      {
+        "id": "0027898389567934464-0000000001",
+        "ledger": 6495600,
+        "txHash": "58a18b4b690a852d992960d9f73f588b436d1dabb45da85bcade227c76784592",
+        "topic": "donated",
+        "campaignId": 6,
+        "summary": "Donation of 1000000000 stroops from GDJQEV…",
+        "createdAt": 1798501661
+      },
+      {
+        "id": "0027898385273016320-0000000001",
+        "ledger": 6495599,
+        "txHash": "70da53526f85a68dc578fb40e09dc4da6aa9f766e3f68ea5ea93db4b8ca9fe57",
+        "topic": "donated",
+        "campaignId": 6,
+        "summary": "Donation of 1500000000 stroops from GCRWXU…",
+        "createdAt": 1798501656
+      },
+      {
+        "id": "0027898380978036736-0000000000",
+        "ledger": 6495598,
+        "txHash": "474554ade036ad81f1891cd4dbc361cfab42be2fb8c2ea3609732f8afdd9ac07",
+        "topic": "created",
+        "campaignId": 6,
+        "summary": "Campaign #6 opened · goal 4000000000 · 2 milestones",
+        "createdAt": 1798501651
+      }
+    ]
+  },
+  "/api/campaigns/6/meta": {
+    "title": "Clean water for Kibera school",
+    "summary": "A borehole, storage tank and filtration for a 640-pupil primary school in Kibera, Nairobi. Two milestones, both independently audited before a single token moves. This campaign demonstrates the accountability path: weak evidence is rejected twice and donors are refunded.",
+    "location": "Kibera, Nairobi, Kenya",
+    "category": "Water & sanitation",
+    "imageUrl": "",
+    "ngoName": "Solar Future Collective",
+    "milestones": [
+      {
+        "title": "Borehole survey, permits & test drilling",
+        "description": "Licensed hydrogeologist survey, county abstraction permit and test drilling of the school borehole.",
+        "requirement": "Licensed hydrogeologist survey report, county permit, itemised drilling contractor invoice."
+      },
+      {
+        "title": "Storage tank, filtration & handover",
+        "description": "5,000 L storage tank, three-stage filtration, plumbing and handover to the school board.",
+        "requirement": "Delivery note + serial numbers for tank and filters, installation photos, water quality lab certificate."
+      }
+    ]
+  },
+  "/api/campaigns/6/streams": [],
+  "/api/donors/GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G": {
+    "address": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+    "label": "NGO · Solar Future Collective",
+    "donations": [],
+    "refunds": [],
+    "totals": {
+      "donated": "0",
+      "refunded": "0",
+      "activeLocked": "0"
+    }
+  },
+  "/api/donors/GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS": {
+    "address": "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS",
+    "label": "Auditor · Amara Okafor (chartered accountant)",
+    "donations": [],
+    "refunds": [],
+    "totals": {
+      "donated": "0",
+      "refunded": "0",
+      "activeLocked": "0"
+    }
+  },
+  "/api/donors/GCRWXULD4FDQW5TFBM2QLUDEIVC6GWZRICRKLLCKMEPK7PWBFJV3XIGR": {
+    "address": "GCRWXULD4FDQW5TFBM2QLUDEIVC6GWZRICRKLLCKMEPK7PWBFJV3XIGR",
+    "label": "Donor · Amina Diallo",
+    "donations": [
+      {
+        "id": 5,
+        "campaignId": 6,
+        "donor": "GCRWXULD4FDQW5TFBM2QLUDEIVC6GWZRICRKLLCKMEPK7PWBFJV3XIGR",
+        "donorLabel": "Donor · Amina Diallo",
+        "amount": "1500000000",
+        "kind": "once",
+        "streamId": null,
+        "duration": null,
+        "txHash": "70da53526f85a68dc578fb40e09dc4da6aa9f766e3f68ea5ea93db4b8ca9fe57",
+        "ledger": 6495599,
+        "createdAt": 1798501656
+      },
+      {
+        "id": 3,
+        "campaignId": 5,
+        "donor": "GCRWXULD4FDQW5TFBM2QLUDEIVC6GWZRICRKLLCKMEPK7PWBFJV3XIGR",
+        "donorLabel": "Donor · Amina Diallo",
+        "amount": "5000000000",
+        "kind": "once",
+        "streamId": null,
+        "duration": null,
+        "txHash": "2a69b1577ab62a875d27f5b34fe1f8c56f94a2ce5241041a6c996b87b3c79afd",
+        "ledger": 6495584,
+        "createdAt": 1798501581
+      },
+      {
+        "id": 1,
+        "campaignId": 4,
+        "donor": "GCRWXULD4FDQW5TFBM2QLUDEIVC6GWZRICRKLLCKMEPK7PWBFJV3XIGR",
+        "donorLabel": "Donor · Amina Diallo",
+        "amount": "5000000000",
+        "kind": "once",
+        "streamId": null,
+        "duration": null,
+        "txHash": "51e616c49fa6bb9649ab284fb1ea1c28fbc3c9c722de86be877df28381df1b68",
+        "ledger": 6495561,
+        "createdAt": 1798501466
+      }
+    ],
+    "refunds": [
+      {
+        "id": 1,
+        "campaignId": 6,
+        "donor": "GCRWXULD4FDQW5TFBM2QLUDEIVC6GWZRICRKLLCKMEPK7PWBFJV3XIGR",
+        "amount": "1500000000",
+        "txHash": "fe0ce4295429824d989c260e631194a661b2f75da6e54d5a524e54a15002b0af",
+        "ledger": 6495625,
+        "createdAt": 1798501786
+      }
+    ],
+    "totals": {
+      "donated": "11500000000",
+      "refunded": "1500000000",
+      "activeLocked": "13000000000"
+    }
+  },
+  "/api/donors/GDJQEVPRDO2OALGSYBOPGP7ERGOM4UAYAIWEFILMOYPXDNAPHU6IYJFP": {
+    "address": "GDJQEVPRDO2OALGSYBOPGP7ERGOM4UAYAIWEFILMOYPXDNAPHU6IYJFP",
+    "label": "Donor · Kofi Mensah",
+    "donations": [
+      {
+        "id": 6,
+        "campaignId": 6,
+        "donor": "GDJQEVPRDO2OALGSYBOPGP7ERGOM4UAYAIWEFILMOYPXDNAPHU6IYJFP",
+        "donorLabel": "Donor · Kofi Mensah",
+        "amount": "1000000000",
+        "kind": "once",
+        "streamId": null,
+        "duration": null,
+        "txHash": "58a18b4b690a852d992960d9f73f588b436d1dabb45da85bcade227c76784592",
+        "ledger": 6495600,
+        "createdAt": 1798501661
+      },
+      {
+        "id": 4,
+        "campaignId": 5,
+        "donor": "GDJQEVPRDO2OALGSYBOPGP7ERGOM4UAYAIWEFILMOYPXDNAPHU6IYJFP",
+        "donorLabel": "Donor · Kofi Mensah",
+        "amount": "2500000000",
+        "kind": "stream",
+        "streamId": 0,
+        "duration": 900,
+        "txHash": "29aa23510a6b0839dacff5b8f1258e856fe74e8ce7ad4193230ecfec7e97c0b8",
+        "ledger": 6495585,
+        "createdAt": 1798501586
+      },
+      {
+        "id": 2,
+        "campaignId": 4,
+        "donor": "GDJQEVPRDO2OALGSYBOPGP7ERGOM4UAYAIWEFILMOYPXDNAPHU6IYJFP",
+        "donorLabel": "Donor · Kofi Mensah",
+        "amount": "2500000000",
+        "kind": "stream",
+        "streamId": 0,
+        "duration": 900,
+        "txHash": "31426c46218afbac674bcaf57e0d81cfd69bd27e7648a16eae4da56f38f7c359",
+        "ledger": 6495565,
+        "createdAt": 1798501486
+      }
+    ],
+    "refunds": [
+      {
+        "id": 2,
+        "campaignId": 6,
+        "donor": "GDJQEVPRDO2OALGSYBOPGP7ERGOM4UAYAIWEFILMOYPXDNAPHU6IYJFP",
+        "amount": "1000000000",
+        "txHash": "2b48165167a3fde4122232fb266ed8ff9f837d25fb063a3c1229045b810e37d0",
+        "ledger": 6495632,
+        "createdAt": 1798501821
+      }
+    ],
+    "totals": {
+      "donated": "6000000000",
+      "refunded": "1000000000",
+      "activeLocked": "13000000000"
+    }
+  },
+  "/api/donors/GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X": {
+    "address": "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X",
+    "label": "Auditor · Luis Ferreira (independent engineer)",
+    "donations": [],
+    "refunds": [],
+    "totals": {
+      "donated": "0",
+      "refunded": "0",
+      "activeLocked": "0"
+    }
+  },
+  "/api/donors/GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG": {
+    "address": "GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG",
+    "label": "Auditor · Chen Wei (community representative)",
+    "donations": [],
+    "refunds": [],
+    "totals": {
+      "donated": "0",
+      "refunded": "0",
+      "activeLocked": "0"
+    }
+  },
+  "/api/health": {
+    "ok": true,
+    "network": "testnet",
+    "contractId": "CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL",
+    "latestLedger": 6506271,
+    "indexedLedger": 6506270,
+    "assetMode": "demo",
+    "tokenSymbol": "TUSD"
+  },
+  "/api/metadata?hash=25c7f624": {
+    "hash": "25c7f624",
+    "matches": [
+      {
+        "campaignId": 2,
+        "meta": {
+          "title": "Solar lamps for 3 villages",
+          "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+          "location": "Volta Region, Ghana",
+          "category": "Clean energy",
+          "imageUrl": "",
+          "ngoName": "Solar Future Collective",
+          "milestones": [
+            {
+              "title": "Pilot: 120 lamps in Village A",
+              "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+              "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+            },
+            {
+              "title": "Village B and C rollout",
+              "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+              "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+            },
+            {
+              "title": "12-month maintenance & monitoring",
+              "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+              "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+            }
+          ]
+        },
+        "explorerUrl": "https://stellar.expert/explorer/testnet/contract/CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL"
+      },
+      {
+        "campaignId": 3,
+        "meta": {
+          "title": "Solar lamps for 3 villages",
+          "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+          "location": "Volta Region, Ghana",
+          "category": "Clean energy",
+          "imageUrl": "",
+          "ngoName": "Solar Future Collective",
+          "milestones": [
+            {
+              "title": "Pilot: 120 lamps in Village A",
+              "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+              "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+            },
+            {
+              "title": "Village B and C rollout",
+              "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+              "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+            },
+            {
+              "title": "12-month maintenance & monitoring",
+              "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+              "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+            }
+          ]
+        },
+        "explorerUrl": "https://stellar.expert/explorer/testnet/contract/CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL"
+      },
+      {
+        "campaignId": 4,
+        "meta": {
+          "title": "Solar lamps for 3 villages",
+          "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+          "location": "Volta Region, Ghana",
+          "category": "Clean energy",
+          "imageUrl": "",
+          "ngoName": "Solar Future Collective",
+          "milestones": [
+            {
+              "title": "Pilot: 120 lamps in Village A",
+              "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+              "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+            },
+            {
+              "title": "Village B and C rollout",
+              "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+              "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+            },
+            {
+              "title": "12-month maintenance & monitoring",
+              "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+              "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+            }
+          ]
+        },
+        "explorerUrl": "https://stellar.expert/explorer/testnet/contract/CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL"
+      },
+      {
+        "campaignId": 5,
+        "meta": {
+          "title": "Solar lamps for 3 villages",
+          "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+          "location": "Volta Region, Ghana",
+          "category": "Clean energy",
+          "imageUrl": "",
+          "ngoName": "Solar Future Collective",
+          "milestones": [
+            {
+              "title": "Pilot: 120 lamps in Village A",
+              "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+              "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+            },
+            {
+              "title": "Village B and C rollout",
+              "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+              "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+            },
+            {
+              "title": "12-month maintenance & monitoring",
+              "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+              "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+            }
+          ]
+        },
+        "explorerUrl": "https://stellar.expert/explorer/testnet/contract/CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL"
+      }
+    ]
+  },
+  "/api/metadata?hash=25c7f6241b5d73d2daf3c1276f50ecdfa185d9aac66e99ab5772be20033a9c05": {
+    "hash": "25c7f6241b5d73d2daf3c1276f50ecdfa185d9aac66e99ab5772be20033a9c05",
+    "matches": [
+      {
+        "campaignId": 2,
+        "meta": {
+          "title": "Solar lamps for 3 villages",
+          "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+          "location": "Volta Region, Ghana",
+          "category": "Clean energy",
+          "imageUrl": "",
+          "ngoName": "Solar Future Collective",
+          "milestones": [
+            {
+              "title": "Pilot: 120 lamps in Village A",
+              "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+              "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+            },
+            {
+              "title": "Village B and C rollout",
+              "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+              "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+            },
+            {
+              "title": "12-month maintenance & monitoring",
+              "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+              "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+            }
+          ]
+        },
+        "explorerUrl": "https://stellar.expert/explorer/testnet/contract/CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL"
+      },
+      {
+        "campaignId": 3,
+        "meta": {
+          "title": "Solar lamps for 3 villages",
+          "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+          "location": "Volta Region, Ghana",
+          "category": "Clean energy",
+          "imageUrl": "",
+          "ngoName": "Solar Future Collective",
+          "milestones": [
+            {
+              "title": "Pilot: 120 lamps in Village A",
+              "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+              "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+            },
+            {
+              "title": "Village B and C rollout",
+              "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+              "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+            },
+            {
+              "title": "12-month maintenance & monitoring",
+              "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+              "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+            }
+          ]
+        },
+        "explorerUrl": "https://stellar.expert/explorer/testnet/contract/CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL"
+      },
+      {
+        "campaignId": 4,
+        "meta": {
+          "title": "Solar lamps for 3 villages",
+          "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+          "location": "Volta Region, Ghana",
+          "category": "Clean energy",
+          "imageUrl": "",
+          "ngoName": "Solar Future Collective",
+          "milestones": [
+            {
+              "title": "Pilot: 120 lamps in Village A",
+              "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+              "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+            },
+            {
+              "title": "Village B and C rollout",
+              "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+              "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+            },
+            {
+              "title": "12-month maintenance & monitoring",
+              "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+              "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+            }
+          ]
+        },
+        "explorerUrl": "https://stellar.expert/explorer/testnet/contract/CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL"
+      },
+      {
+        "campaignId": 5,
+        "meta": {
+          "title": "Solar lamps for 3 villages",
+          "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+          "location": "Volta Region, Ghana",
+          "category": "Clean energy",
+          "imageUrl": "",
+          "ngoName": "Solar Future Collective",
+          "milestones": [
+            {
+              "title": "Pilot: 120 lamps in Village A",
+              "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+              "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+            },
+            {
+              "title": "Village B and C rollout",
+              "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+              "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+            },
+            {
+              "title": "12-month maintenance & monitoring",
+              "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+              "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+            }
+          ]
+        },
+        "explorerUrl": "https://stellar.expert/explorer/testnet/contract/CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL"
+      }
+    ]
+  },
+  "/api/metadata?hash=607f3ad4": {
+    "hash": "607f3ad4",
+    "matches": [
+      {
+        "campaignId": 6,
+        "meta": {
+          "title": "Clean water for Kibera school",
+          "summary": "A borehole, storage tank and filtration for a 640-pupil primary school in Kibera, Nairobi. Two milestones, both independently audited before a single token moves. This campaign demonstrates the accountability path: weak evidence is rejected twice and donors are refunded.",
+          "location": "Kibera, Nairobi, Kenya",
+          "category": "Water & sanitation",
+          "imageUrl": "",
+          "ngoName": "Solar Future Collective",
+          "milestones": [
+            {
+              "title": "Borehole survey, permits & test drilling",
+              "description": "Licensed hydrogeologist survey, county abstraction permit and test drilling of the school borehole.",
+              "requirement": "Licensed hydrogeologist survey report, county permit, itemised drilling contractor invoice."
+            },
+            {
+              "title": "Storage tank, filtration & handover",
+              "description": "5,000 L storage tank, three-stage filtration, plumbing and handover to the school board.",
+              "requirement": "Delivery note + serial numbers for tank and filters, installation photos, water quality lab certificate."
+            }
+          ]
+        },
+        "explorerUrl": "https://stellar.expert/explorer/testnet/contract/CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL"
+      }
+    ]
+  },
+  "/api/metadata?hash=607f3ad49348d0b1ae3b92ad659119b145000177ad0ffd6ed06e00a9e6ceb931": {
+    "hash": "607f3ad49348d0b1ae3b92ad659119b145000177ad0ffd6ed06e00a9e6ceb931",
+    "matches": [
+      {
+        "campaignId": 6,
+        "meta": {
+          "title": "Clean water for Kibera school",
+          "summary": "A borehole, storage tank and filtration for a 640-pupil primary school in Kibera, Nairobi. Two milestones, both independently audited before a single token moves. This campaign demonstrates the accountability path: weak evidence is rejected twice and donors are refunded.",
+          "location": "Kibera, Nairobi, Kenya",
+          "category": "Water & sanitation",
+          "imageUrl": "",
+          "ngoName": "Solar Future Collective",
+          "milestones": [
+            {
+              "title": "Borehole survey, permits & test drilling",
+              "description": "Licensed hydrogeologist survey, county abstraction permit and test drilling of the school borehole.",
+              "requirement": "Licensed hydrogeologist survey report, county permit, itemised drilling contractor invoice."
+            },
+            {
+              "title": "Storage tank, filtration & handover",
+              "description": "5,000 L storage tank, three-stage filtration, plumbing and handover to the school board.",
+              "requirement": "Delivery note + serial numbers for tank and filters, installation photos, water quality lab certificate."
+            }
+          ]
+        },
+        "explorerUrl": "https://stellar.expert/explorer/testnet/contract/CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL"
+      }
+    ]
+  },
+  "/api/metadata?hash=8365ec26": {
+    "hash": "8365ec26",
+    "matches": [
+      {
+        "campaignId": 1,
+        "meta": {
+          "title": "Untitled campaign",
+          "summary": "",
+          "location": "",
+          "category": "",
+          "imageUrl": "",
+          "ngoName": "",
+          "milestones": []
+        },
+        "explorerUrl": "https://stellar.expert/explorer/testnet/contract/CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL"
+      }
+    ]
+  },
+  "/api/metadata?hash=8365ec26e4c90576d9a8dfbc4107ac472781b0a357d184cda901e9f19c65bf51": {
+    "hash": "8365ec26e4c90576d9a8dfbc4107ac472781b0a357d184cda901e9f19c65bf51",
+    "matches": [
+      {
+        "campaignId": 1,
+        "meta": {
+          "title": "Untitled campaign",
+          "summary": "",
+          "location": "",
+          "category": "",
+          "imageUrl": "",
+          "ngoName": "",
+          "milestones": []
+        },
+        "explorerUrl": "https://stellar.expert/explorer/testnet/contract/CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL"
+      }
+    ]
+  },
+  "/api/ngo/campaigns": [
+    {
+      "campaign": {
+        "id": 1,
+        "ngo": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+        "token": "CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH",
+        "goal": "10000000000",
+        "deadline": 1801092941,
+        "metadataHash": "8365ec26e4c90576d9a8dfbc4107ac472781b0a357d184cda901e9f19c65bf51",
+        "status": "Active",
+        "deposited": "0",
+        "released": "0",
+        "refunded": "0",
+        "verifiedTotal": "0",
+        "oneTimeTotal": "0",
+        "auditors": [
+          "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS",
+          "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X",
+          "GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG"
+        ],
+        "quorum": 2,
+        "maxAttempts": 3,
+        "milestoneCount": 2,
+        "releasedCount": 0,
+        "donorCount": 0,
+        "createdAt": 1798500946,
+        "refundOpenAt": 0,
+        "refundPool": "0",
+        "refundWeight": "0",
+        "vested": "0",
+        "available": "0",
+        "balance": "0"
+      },
+      "meta": {
+        "title": "Untitled campaign",
+        "summary": "",
+        "location": "",
+        "category": "",
+        "imageUrl": "",
+        "ngoName": "",
+        "milestones": []
+      },
+      "progress": {
+        "raisedPct": 0,
+        "releasedPct": 0,
+        "pendingPct": 0,
+        "lockedPct": 100
+      },
+      "counts": {
+        "evidence": 0,
+        "attestations": 0,
+        "pendingMilestones": 0,
+        "releasedMilestones": 0,
+        "lockedMilestones": 2,
+        "rejectedMilestones": 0
+      }
+    },
+    {
+      "campaign": {
+        "id": 2,
+        "ngo": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+        "token": "CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH",
+        "goal": "12000000000",
+        "deadline": 1800315537,
+        "metadataHash": "25c7f6241b5d73d2daf3c1276f50ecdfa185d9aac66e99ab5772be20033a9c05",
+        "status": "Active",
+        "deposited": "0",
+        "released": "0",
+        "refunded": "0",
+        "verifiedTotal": "0",
+        "oneTimeTotal": "0",
+        "auditors": [
+          "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS",
+          "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X",
+          "GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG"
+        ],
+        "quorum": 2,
+        "maxAttempts": 2,
+        "milestoneCount": 3,
+        "releasedCount": 0,
+        "donorCount": 0,
+        "createdAt": 1798501141,
+        "refundOpenAt": 0,
+        "refundPool": "0",
+        "refundWeight": "0",
+        "vested": "0",
+        "available": "0",
+        "balance": "0"
+      },
+      "meta": {
+        "title": "Solar lamps for 3 villages",
+        "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+        "location": "Volta Region, Ghana",
+        "category": "Clean energy",
+        "imageUrl": "",
+        "ngoName": "Solar Future Collective",
+        "milestones": [
+          {
+            "title": "Pilot: 120 lamps in Village A",
+            "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+            "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+          },
+          {
+            "title": "Village B and C rollout",
+            "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+            "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+          },
+          {
+            "title": "12-month maintenance & monitoring",
+            "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+            "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+          }
+        ]
+      },
+      "progress": {
+        "raisedPct": 0,
+        "releasedPct": 0,
+        "pendingPct": 0,
+        "lockedPct": 100
+      },
+      "counts": {
+        "evidence": 0,
+        "attestations": 0,
+        "pendingMilestones": 0,
+        "releasedMilestones": 0,
+        "lockedMilestones": 3,
+        "rejectedMilestones": 0
+      }
+    },
+    {
+      "campaign": {
+        "id": 3,
+        "ngo": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+        "token": "CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH",
+        "goal": "12000000000",
+        "deadline": 1800315708,
+        "metadataHash": "25c7f6241b5d73d2daf3c1276f50ecdfa185d9aac66e99ab5772be20033a9c05",
+        "status": "Active",
+        "deposited": "0",
+        "released": "0",
+        "refunded": "0",
+        "verifiedTotal": "0",
+        "oneTimeTotal": "0",
+        "auditors": [
+          "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS",
+          "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X",
+          "GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG"
+        ],
+        "quorum": 2,
+        "maxAttempts": 2,
+        "milestoneCount": 3,
+        "releasedCount": 0,
+        "donorCount": 0,
+        "createdAt": 1798501311,
+        "refundOpenAt": 0,
+        "refundPool": "0",
+        "refundWeight": "0",
+        "vested": "0",
+        "available": "0",
+        "balance": "0"
+      },
+      "meta": {
+        "title": "Solar lamps for 3 villages",
+        "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+        "location": "Volta Region, Ghana",
+        "category": "Clean energy",
+        "imageUrl": "",
+        "ngoName": "Solar Future Collective",
+        "milestones": [
+          {
+            "title": "Pilot: 120 lamps in Village A",
+            "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+            "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+          },
+          {
+            "title": "Village B and C rollout",
+            "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+            "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+          },
+          {
+            "title": "12-month maintenance & monitoring",
+            "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+            "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+          }
+        ]
+      },
+      "progress": {
+        "raisedPct": 0,
+        "releasedPct": 0,
+        "pendingPct": 0,
+        "lockedPct": 100
+      },
+      "counts": {
+        "evidence": 0,
+        "attestations": 0,
+        "pendingMilestones": 0,
+        "releasedMilestones": 0,
+        "lockedMilestones": 3,
+        "rejectedMilestones": 0
+      }
+    },
+    {
+      "campaign": {
+        "id": 4,
+        "ngo": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+        "token": "CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH",
+        "goal": "12000000000",
+        "deadline": 1800315830,
+        "metadataHash": "25c7f6241b5d73d2daf3c1276f50ecdfa185d9aac66e99ab5772be20033a9c05",
+        "status": "Active",
+        "deposited": "7500000000",
+        "released": "0",
+        "refunded": "0",
+        "verifiedTotal": "0",
+        "oneTimeTotal": "5000000000",
+        "auditors": [
+          "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS",
+          "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X",
+          "GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG"
+        ],
+        "quorum": 2,
+        "maxAttempts": 2,
+        "milestoneCount": 3,
+        "releasedCount": 0,
+        "donorCount": 2,
+        "createdAt": 1798501436,
+        "refundOpenAt": 0,
+        "refundPool": "0",
+        "refundWeight": "0",
+        "vested": "2500000000",
+        "available": "7500000000",
+        "balance": "7500000000"
+      },
+      "meta": {
+        "title": "Solar lamps for 3 villages",
+        "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+        "location": "Volta Region, Ghana",
+        "category": "Clean energy",
+        "imageUrl": "",
+        "ngoName": "Solar Future Collective",
+        "milestones": [
+          {
+            "title": "Pilot: 120 lamps in Village A",
+            "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+            "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+          },
+          {
+            "title": "Village B and C rollout",
+            "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+            "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+          },
+          {
+            "title": "12-month maintenance & monitoring",
+            "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+            "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+          }
+        ]
+      },
+      "progress": {
+        "raisedPct": 62.5,
+        "releasedPct": 0,
+        "pendingPct": 0,
+        "lockedPct": 100
+      },
+      "counts": {
+        "evidence": 0,
+        "attestations": 0,
+        "pendingMilestones": 0,
+        "releasedMilestones": 0,
+        "lockedMilestones": 3,
+        "rejectedMilestones": 0
+      }
+    },
+    {
+      "campaign": {
+        "id": 5,
+        "ngo": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+        "token": "CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH",
+        "goal": "12000000000",
+        "deadline": 1800315973,
+        "metadataHash": "25c7f6241b5d73d2daf3c1276f50ecdfa185d9aac66e99ab5772be20033a9c05",
+        "status": "Active",
+        "deposited": "7500000000",
+        "released": "2000000000",
+        "refunded": "0",
+        "verifiedTotal": "2000000000",
+        "oneTimeTotal": "5000000000",
+        "auditors": [
+          "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS",
+          "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X",
+          "GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG"
+        ],
+        "quorum": 2,
+        "maxAttempts": 2,
+        "milestoneCount": 3,
+        "releasedCount": 1,
+        "donorCount": 2,
+        "createdAt": 1798501576,
+        "refundOpenAt": 0,
+        "refundPool": "0",
+        "refundWeight": "0",
+        "vested": "2500000000",
+        "available": "5500000000",
+        "balance": "5500000000"
+      },
+      "meta": {
+        "title": "Solar lamps for 3 villages",
+        "summary": "Clean light for 480 students and 1,100 residents across three off-grid villages in the Volta Region. Solar Future Collective gets paid tranche by tranche — only after an independent panel verifies delivery photos and supplier invoices against the on-chain evidence hashes.",
+        "location": "Volta Region, Ghana",
+        "category": "Clean energy",
+        "imageUrl": "",
+        "ngoName": "Solar Future Collective",
+        "milestones": [
+          {
+            "title": "Pilot: 120 lamps in Village A",
+            "description": "Procure, deliver and install 120 solar lamps at the Village A school and clinic, and register the first 40 households.",
+            "requirement": "Supplier invoice + evening installation photos showing lamp serials; installation log signed by the school head."
+          },
+          {
+            "title": "Village B and C rollout",
+            "description": "Install 240 lamps across Villages B and C, train 6 local technicians and hand over maintenance kits.",
+            "requirement": "Village-level delivery notes, geo-tagged photos of installed lamps, technician training attendance sheet."
+          },
+          {
+            "title": "12-month maintenance & monitoring",
+            "description": "Fund spare batteries, two maintenance visits and a 12-month uptime report with a household survey.",
+            "requirement": "Quarterly uptime logs signed by technicians, replacement-part receipts, endline household survey."
+          }
+        ]
+      },
+      "progress": {
+        "raisedPct": 62.5,
+        "releasedPct": 16.66,
+        "pendingPct": 0,
+        "lockedPct": 83.33
+      },
+      "counts": {
+        "evidence": 6,
+        "attestations": 3,
+        "pendingMilestones": 1,
+        "releasedMilestones": 1,
+        "lockedMilestones": 1,
+        "rejectedMilestones": 0
+      }
+    },
+    {
+      "campaign": {
+        "id": 6,
+        "ngo": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+        "token": "CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH",
+        "goal": "4000000000",
+        "deadline": 1799711173,
+        "metadataHash": "607f3ad49348d0b1ae3b92ad659119b145000177ad0ffd6ed06e00a9e6ceb931",
+        "status": "Failed",
+        "deposited": "2500000000",
+        "released": "0",
+        "refunded": "2500000000",
+        "verifiedTotal": "0",
+        "oneTimeTotal": "2500000000",
+        "auditors": [
+          "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS",
+          "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X",
+          "GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG"
+        ],
+        "quorum": 2,
+        "maxAttempts": 2,
+        "milestoneCount": 2,
+        "releasedCount": 0,
+        "donorCount": 2,
+        "createdAt": 1798501651,
+        "refundOpenAt": 1798501776,
+        "refundPool": "2500000000",
+        "refundWeight": "2500000000",
+        "vested": "0",
+        "available": "0",
+        "balance": "0"
+      },
+      "meta": {
+        "title": "Clean water for Kibera school",
+        "summary": "A borehole, storage tank and filtration for a 640-pupil primary school in Kibera, Nairobi. Two milestones, both independently audited before a single token moves. This campaign demonstrates the accountability path: weak evidence is rejected twice and donors are refunded.",
+        "location": "Kibera, Nairobi, Kenya",
+        "category": "Water & sanitation",
+        "imageUrl": "",
+        "ngoName": "Solar Future Collective",
+        "milestones": [
+          {
+            "title": "Borehole survey, permits & test drilling",
+            "description": "Licensed hydrogeologist survey, county abstraction permit and test drilling of the school borehole.",
+            "requirement": "Licensed hydrogeologist survey report, county permit, itemised drilling contractor invoice."
+          },
+          {
+            "title": "Storage tank, filtration & handover",
+            "description": "5,000 L storage tank, three-stage filtration, plumbing and handover to the school board.",
+            "requirement": "Delivery note + serial numbers for tank and filters, installation photos, water quality lab certificate."
+          }
+        ]
+      },
+      "progress": {
+        "raisedPct": 62.5,
+        "releasedPct": 0,
+        "pendingPct": 0,
+        "lockedPct": 100
+      },
+      "counts": {
+        "evidence": 4,
+        "attestations": 4,
+        "pendingMilestones": 0,
+        "releasedMilestones": 0,
+        "lockedMilestones": 1,
+        "rejectedMilestones": 1
+      }
+    }
+  ],
+  "/api/roles": [
+    {
+      "role": "ngo",
+      "label": "NGO · Solar Future Collective",
+      "publicKey": "GBCDM23PPUGYHJUCAPGNT5NPFHNRKTEJQHRL7YYOXFWXH4PDUTMREX3G",
+      "description": "Opens campaigns and submits milestone evidence"
+    },
+    {
+      "role": "donor",
+      "label": "Donor · Amina Diallo",
+      "publicKey": "GCRWXULD4FDQW5TFBM2QLUDEIVC6GWZRICRKLLCKMEPK7PWBFJV3XIGR",
+      "description": "Gives once or streams; can claim refunds"
+    },
+    {
+      "role": "donor2",
+      "label": "Donor · Kofi Mensah",
+      "publicKey": "GDJQEVPRDO2OALGSYBOPGP7ERGOM4UAYAIWEFILMOYPXDNAPHU6IYJFP",
+      "description": "Gives once or streams; can claim refunds"
+    },
+    {
+      "role": "auditor1",
+      "label": "Auditor · Amara Okafor (chartered accountant)",
+      "publicKey": "GCDMNOUNOBFIACCC5OPK76CG2QGKBXWKOIAOJENVZCMB36STI7UOMQCS",
+      "description": "Reviews evidence and attests approve/reject"
+    },
+    {
+      "role": "auditor2",
+      "label": "Auditor · Luis Ferreira (independent engineer)",
+      "publicKey": "GDVJGWJB7PULL5ZJW4DRGXZMDN4R476JFTIESFJPPVBUTQAXZ7MUAV5X",
+      "description": "Reviews evidence and attests approve/reject"
+    },
+    {
+      "role": "auditor3",
+      "label": "Auditor · Chen Wei (community representative)",
+      "publicKey": "GDZIYUMAQVGHRIPWADZAMPC75LORW5M2M3VL3ZOD57RJXWIDEL6VK7EG",
+      "description": "Reviews evidence and attests approve/reject"
+    }
+  ],
+  "/api/stats": {
+    "campaigns": 6,
+    "activeCampaigns": 5,
+    "donated": "17500000000",
+    "released": "2000000000",
+    "locked": "13000000000",
+    "refunded": "2500000000",
+    "evidence": 10,
+    "attestations": 7,
+    "releases": 1,
+    "donors": 2,
+    "tokenSymbol": "TUSD",
+    "tokenDecimals": 7,
+    "assetMode": "demo",
+    "network": "testnet",
+    "contractId": "CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL",
+    "latestLedger": 6506271,
+    "indexedLedger": 6506271,
+    "indexedAt": 1798555019867
+  }
+}

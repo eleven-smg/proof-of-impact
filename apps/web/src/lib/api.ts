@@ -1,3 +1,4 @@
+import snapshotJson from '../demo-snapshot.json';
 import type {
   AttestationDTO,
   AuditorQueueItemDTO,
@@ -16,6 +17,22 @@ import type {
 
 const ACTOR_KEY = 'poi.actor';
 const ACTOR_EVENT = 'poi-actor-change';
+
+/** True only for the read-only GitHub Pages build (`vite build --mode static`). */
+export const STATIC_SNAPSHOT = import.meta.env.VITE_STATIC_SNAPSHOT === '1';
+export const STATIC_SNAPSHOT_MESSAGE =
+  'Read-only static demo snapshot — run locally with node scripts/judge.mjs for live transactions.';
+const SNAPSHOT: Record<string, unknown> = snapshotJson as Record<string, unknown>;
+
+/** Same canonical key scheme as scripts/snapshot-api.mjs. */
+function snapshotKey(rawPath: string): string {
+  const url = new URL(rawPath, 'http://snapshot.local');
+  let pathname = url.pathname.replace(/\/+$/, '');
+  if (!pathname) pathname = '/';
+  const params = [...url.searchParams.entries()].sort(([a], [b]) => a.localeCompare(b));
+  const qs = params.length ? `?${new URLSearchParams(params).toString()}` : '';
+  return `${pathname}${qs}`;
+}
 
 export function currentActor(): string {
   try {
@@ -56,6 +73,15 @@ interface PoiRequestOpts {
 }
 
 async function request<T>(path: string, opts: PoiRequestOpts = {}): Promise<T> {
+  if (STATIC_SNAPSHOT) {
+    const method = (opts.method ?? 'GET').toUpperCase();
+    if (method !== 'GET') throw new ApiError(STATIC_SNAPSHOT_MESSAGE, 409);
+    const key = snapshotKey(path);
+    if (!Object.prototype.hasOwnProperty.call(SNAPSHOT, key)) {
+      throw new ApiError(STATIC_SNAPSHOT_MESSAGE, 409);
+    }
+    return structuredClone(SNAPSHOT[key]) as T;
+  }
   const headers = new Headers(opts.headers);
   headers.set('x-poi-actor', opts.actor ?? currentActor());
   const raw: unknown = opts.body;
