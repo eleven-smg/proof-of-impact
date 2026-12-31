@@ -224,7 +224,7 @@ All pages are React + React Router + Tailwind. Navigation is filtered by the act
   - `backend`: `pnpm install --frozen-lockfile`, `pnpm -r typecheck`, `pnpm --filter @poi/backend test`
   - `contract`: `cargo test -p campaign --lib` and `cargo test -p factory --lib` on Linux (requires Rust + `wasm32v1-none`)
   - `docker`: build backend image, smoke-test `/api/health`
-- **`.github/workflows/deploy.yml`**: manual (`workflow_dispatch`) only: builds wasm with Stellar CLI 30.1.0, materializes demo keyring from `STELLAR_DEPLOYER_SECRET` repo secret, runs `node scripts/deploy.ts`, uploads `DEPLOYMENTS.md` and `data/deploy.json` as artifacts. Needs repo pushed and secret added by repo owner.
+- **`.github/workflows/deploy.yml`**: manual (`workflow_dispatch`) only: builds wasm with Stellar CLI 30.1.0, materializes demo keyring from `STELLAR_DEPLOYER_SECRET` repo secret, runs `node scripts/deploy.ts`, uploads `DEPLOYMENTS.md` and `data/deploy.json` as artifacts. Repo is pushed; only the `STELLAR_DEPLOYER_SECRET` secret needs adding by the repo owner.
 
 ---
 
