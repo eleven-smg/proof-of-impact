@@ -42,7 +42,7 @@ Full hash-by-hash tables: `DEPLOYMENTS.md` and `JUDGE_GUIDE.md`. Raw seed record
 - Live app (full transactions): run locally — `node scripts/judge.mjs`; backend `127.0.0.1:8787`, web `localhost:5173`
 
 ## Build status (evidence-based)
-- **Contracts:** Rust/Soroban `campaign` crate (18 public functions) + `factory` crate (shared token/quorum/max_attempts, cross-contract `create_campaign`).
+- **Contracts:** Rust/Soroban `campaign` crate (19 public functions) + `factory` crate (shared token/quorum/max_attempts, cross-contract `create_campaign`).
   - `campaign`: **43/43** unit tests green via `node scripts/contract-test.mjs` (`cargo test -p campaign --lib`).
   - `factory`: **8/8** unit tests green, running against the pinned real deployed `campaign.optimized.wasm` fixture (`contractimport!` sha256 `f629d9f5…6489`) so the cross-contract ABI is verified end-to-end.
   - Both wasm artifacts built with Stellar CLI 30.1.0: `campaign.wasm` / `factory.wasm`.

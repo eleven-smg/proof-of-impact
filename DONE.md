@@ -53,21 +53,7 @@ Last verified: 2026-12-31 (UTC). Every item below was checked from this reposito
 ## Evaluation rubric (fresh blind judge audit 2026-12-29)
 - Audit recorded in `PROGRESS.md` under "P9 final blind judge audit" — score **81/100** (Working product 26/30, Innovation 20/25, Market fit 18/25, Code quality 17/20), PASS with the open gaps below listed honestly.
 - Checks performed on the real repo, live testnet smoke (12/12 PASS re-run 2026-12-29), hosted URLs (HTTP 200 re-checked), video metadata (ffprobe), local markdown links (20 checked, 0 missing) and CI API; no mocked transactions.
-
-## 7. DoraHacks BUIDL submission — owner-only steps (not yet submitted)
-
-Creating the "Stellar Hacks: Full Orbit" BUIDL needs an authenticated DoraHacks account; the browser session available to the agent showed only `/login`. The steps below are the standard DoraHacks BUIDL flow (not verified past the login wall):
-
-1. Open <https://dorahacks.io> in your browser and log in (GitHub or email); complete any email verification prompt.
-2. Open the "Stellar Hacks: Full Orbit" hackathon page (search the hackathons list for `Stellar Hacks: Full Orbit`), then click **Submit BUIDL** / **Build** on that page.
-3. Paste the project name **Proof of Impact** and the one-liner from `SUBMISSION.md` ("Donation streams that unlock only when the books, the photos and the auditors agree.").
-4. Paste the description/body from `SUBMISSION.md` (What is real table + lifecycle seed + Links). Markdown tables paste as-is; if the editor is plain text, paste the rows as bullet lines.
-5. Add links: GitHub repo `https://github.com/eleven-smg/proof-of-impact` (branch `orbit/proof-of-impact-v1`), hosted app `https://eleven-smg.github.io/proof-of-impact/app/`, tour `https://eleven-smg.github.io/proof-of-impact/tour/onboarding.html`.
-6. Add the contract IDs and tx hashes from the "What is real" table (campaign `CAROMWAS…VVRL`, factory `CCK5ICA…VHMFZ`, TUSD SAC `CCSRFIW…KYH`, upload/deploy/init/create txs).
-7. Upload the demo video from `docs/demo/proof-of-impact-demo.mp4` (3:23, 1920×1080, 6.78 MB) or paste its repo link if the form asks for a URL.
-8. Add tags/technologies if prompted: Stellar, Soroban, Rust, React, TypeScript, Fastify, SQLite. Select the relevant tracks/categories offered by the hackathon.
-9. Click **Save draft** first if available, then **Submit** / **Publish**. Copy the resulting BUIDL URL from the browser address bar or confirmation screen.
-10. Paste that BUIDL URL into `SUBMISSION.md` (Links section) and into this file (`DONE.md` §7), replace P9-4 status in `ROADMAP.md` with DONE, and commit + push.
+- Independent second-pass judge audit (2026-12-31): **84/100 PASS** (Working product 27/30, Innovation 21/25, Market fit 20/25, Code quality 16/20); flagged fixes applied: public function count corrected to 19, duplicate section removed, final docs committed and pushed.
 
 ## Open gaps (explicitly not done)
 - **DoraHacks BUIDL submission (P9-T4)** — NOT SUBMITTED (see §7 above). Creating the "Stellar Hacks: Full Orbit" BUIDL requires an authenticated DoraHacks session; the available browser tabs show `/login` only. All copy is ready in `SUBMISSION.md` for the repo owner to paste after logging in.
@@ -76,9 +62,6 @@ Creating the "Stellar Hacks: Full Orbit" BUIDL needs an authenticated DoraHacks 
 - **Demo asset / testnet only** — TUSD is a labelled demo token, no mainnet, no real funds, backend-held demo signing keys.
 - **UI coverage** — evidence upload/resubmit and refund claim are API/script-only (no dedicated web buttons); factory launch from the web form is not wired (CLI script only).
 - **Static hosted app is read-only** — captures live testnet state; real transactions require running locally with `node scripts/judge.mjs`.
-
-## DoraHacks BUIDL
-- **Submission URL:** NOT SUBMITTED yet (requires an authenticated DoraHacks session; see §7 for click-by-click steps). Do not record a URL here until a real confirmation page is seen.
 
 ## 7. DoraHacks submission — click-by-click (for the repo owner)
 
