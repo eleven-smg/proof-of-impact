@@ -77,6 +77,9 @@ Creating the "Stellar Hacks: Full Orbit" BUIDL needs an authenticated DoraHacks 
 - **UI coverage** — evidence upload/resubmit and refund claim are API/script-only (no dedicated web buttons); factory launch from the web form is not wired (CLI script only).
 - **Static hosted app is read-only** — captures live testnet state; real transactions require running locally with `node scripts/judge.mjs`.
 
+## DoraHacks BUIDL
+- **Submission URL:** NOT SUBMITTED yet (requires an authenticated DoraHacks session; see §7 for click-by-click steps). Do not record a URL here until a real confirmation page is seen.
+
 ## 7. DoraHacks submission — click-by-click (for the repo owner)
 
 The BUIDL is **not submitted** because creating it needs a signed-in DoraHacks account. Copy is ready in `SUBMISSION.md`.
