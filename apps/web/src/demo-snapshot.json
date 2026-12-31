@@ -2506,8 +2506,9 @@
     "ok": true,
     "network": "testnet",
     "contractId": "CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL",
-    "latestLedger": 6507749,
-    "indexedLedger": 6507748,
+    "factoryId": "CCK5ICAYUH4W5PJSBPDIYPS47VC4Y3NUVYNG3NUCGT66PVYCVLQHMVFZ",
+    "latestLedger": 6542731,
+    "indexedLedger": 6542730,
     "assetMode": "demo",
     "tokenSymbol": "TUSD"
   },
@@ -3314,8 +3315,18 @@
     "assetMode": "demo",
     "network": "testnet",
     "contractId": "CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL",
-    "latestLedger": 6507749,
-    "indexedLedger": 6507748,
-    "indexedAt": 1798562405012
+    "latestLedger": 6542732,
+    "indexedLedger": 6542731,
+    "indexedAt": 1798737325310
+  },
+  "/api/factory": {
+    "configured": true,
+    "factoryId": "CCK5ICAYUH4W5PJSBPDIYPS47VC4Y3NUVYNG3NUCGT66PVYCVLQHMVFZ",
+    "initialized": true,
+    "admin": "GBADTUTCW3LQ5NFD72HN6AUCOYWHFIM3OVXX5B5UBRVDWDB6N3EY75U7",
+    "token": "CCSRFIWVM7OFPGHLZGH6ADW6H7LJ3NAYF4WJWRYEHSPHOZ632FZCJKYH",
+    "campaignContract": "CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL",
+    "quorum": 2,
+    "maxAttempts": 3
   }
 }
