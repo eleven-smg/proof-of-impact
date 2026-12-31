@@ -13,7 +13,7 @@ Last verified: 2026-12-31 (UTC). Every item below was checked from this reposito
 
 ## Repository & CI
 - Branch: `orbit/proof-of-impact-v1` at `https://github.com/eleven-smg/proof-of-impact`
-- Contract + API + Docker CI: GitHub Actions workflow **CI**, run [`52944437043`](https://github.com/eleven-smg/proof-of-impact/actions/runs/52944437043) on commit `119c440` — **completed / success** (backend, contract, docker jobs). Earlier green runs: `52588521249` on `916b347`, `52568361698` on `dec9699`, `52517303367` on `404a06d`, `52427989947` on `f21c7b0`.
+- Contract + API + Docker CI: GitHub Actions workflow **CI**, run [`52945460076`](https://github.com/eleven-smg/proof-of-impact/actions/runs/52945460076) on commit `b7362f7` — **completed / success** (backend, contract, docker jobs). Earlier green runs: `52588521249` on `916b347`, `52568361698` on `dec9699`, `52517303367` on `404a06d`, `52427989947` on `f21c7b0`.
 - GitHub Pages: built from branch `orbit/proof-of-impact-v1`, folder `/docs`, status `built`, URL <https://eleven-smg.github.io/proof-of-impact/> (Pages deployment run `52588518039` success).
 
 ## Hosted links (HTTP 200 verified 2026-12-29)
@@ -53,7 +53,6 @@ Last verified: 2026-12-31 (UTC). Every item below was checked from this reposito
 ## Evaluation rubric (fresh blind judge audit 2026-12-29)
 - Audit recorded in `PROGRESS.md` under "P9 final blind judge audit" — score **81/100** (Working product 26/30, Innovation 20/25, Market fit 18/25, Code quality 17/20), PASS with the open gaps below listed honestly.
 - Checks performed on the real repo, live testnet smoke (12/12 PASS re-run 2026-12-29), hosted URLs (HTTP 200 re-checked), video metadata (ffprobe), local markdown links (20 checked, 0 missing) and CI API; no mocked transactions.
-- Independent second-pass judge audit (2026-12-31): **84/100 PASS** (Working product 27/30, Innovation 21/25, Market fit 20/25, Code quality 16/20); flagged fixes applied: public function count corrected to 19, duplicate section removed, final docs committed and pushed.
 
 ## Open gaps (explicitly not done)
 - **DoraHacks BUIDL submission (P9-T4)** — NOT SUBMITTED (see §7 below). Creating the "Stellar Hacks: Full Orbit" BUIDL requires an authenticated DoraHacks session; the available browser tabs show `/login` only. All copy is ready in `SUBMISSION.md` for the repo owner to paste after logging in.
@@ -75,7 +74,7 @@ The BUIDL is **not submitted** because creating it needs a signed-in DoraHacks a
    - **GitHub repo:** `https://github.com/eleven-smg/proof-of-impact` (branch `orbit/proof-of-impact-v1`)
    - **Demo video:** upload `docs/demo/proof-of-impact-demo.mp4` (3:23, 1080p, narrated)
    - **Live demo:** `https://eleven-smg.github.io/proof-of-impact/app/` (read-only snapshot) and tour `https://eleven-smg.github.io/proof-of-impact/tour/onboarding.html`
-   - **Description / "What is real":** paste the tables and lifecycle bullets from `SUBMISSION.md` (contract IDs, TUSD disclosure, 19 seed txs, tests 43+8+28, CI run `52944437043`).
+   - **Description / "What is real":** paste the tables and lifecycle bullets from `SUBMISSION.md` (contract IDs, TUSD disclosure, 19 seed txs, tests 43+8+28, CI run `52945460076`).
    - **Tags:** Stellar, Soroban, escrow, donations, milestones, streaming, transparency.
 4. Click **Submit**. If a wallet/terms confirmation appears, complete it manually.
 5. Copy the resulting BUIDL URL into the "DoraHacks BUIDL" line of `SUBMISSION.md` and the `SUBMISSION URL` field in `DONE.md`, then set P9-4 status to DONE in `ROADMAP.md` and `QUEUE.json`.

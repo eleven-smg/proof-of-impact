@@ -213,13 +213,14 @@ Next: P4-T1 NGO console completion + P4-T2 auditor console implementation.
 
 ## 2026-12-31 - continuation re-verification
 
-- Re-checked from the working tree after provider history reset: backend tests **28/28**, `pnpm -r typecheck` clean, `node scripts/demo-smoke.ts` **12/12 PASS** against live testnet, 20 local markdown links 0 missing, GitHub Pages landing / `/app/` / tour / video all HTTP **200** (video 6,782,165 bytes), latest CI run `52944437043` on `119c440` completed/success (GitHub API re-checked 2026-12-31).
+- Re-checked from the working tree after provider history reset: contract tests **43/43 + 8/8**, backend tests **28/28**, `pnpm -r typecheck` clean, `node scripts/demo-smoke.ts` **12/12 PASS** against live testnet, 20 local markdown links 0 missing, GitHub Pages landing / `/app/` / tour all HTTP **200** (video 6,782,165 bytes, ffprobe 1920x1080 H.264+AAC 203.33 s), latest verified CI run `52945460076` on `b7362f7` completed/success (GitHub API re-checked 2026-12-31).
 - Remaining: commit + push the P9 final docs (DONE.md, README, JUDGE_GUIDE, SUBMISSION, VIDEO_SCRIPT, FEATURE-GUIDE, DECISIONS, ROADMAP, STATE, PROGRESS), confirm green CI on the new HEAD, mark P9-7 DONE. DoraHacks BUIDL submission stays owner-only (login required).
 
 ## 2026-12-31 ~10:05 UTC - P9-7 final push verified (continuation)
 - Re-ran from working tree: `node scripts/contract-test.mjs` -> campaign 43/43 + factory 8/8 exit 0; `pnpm --filter @poi/backend test` -> 28/28; `pnpm -r typecheck` clean; `node scripts/demo-smoke.ts` -> 12/12 PASS live testnet; Pages landing / `app/` / tour all HTTP 200; video ffprobe 1920x1080 H.264+AAC 203.33 s / 6,782,165 bytes.
-- GitHub Actions: run `52944437043` on `119c440` completed **success** (backend, contract, docker); Pages deployment run `52944434822` success. Prior commits `b4cd92c` and `a26a8fa` were pushed earlier the same day.
-- Final docs commit: refreshed CI run citations to `52944437043`/`119c440`, updated `docs/FEATURE-GUIDE.md` deploy-workflow wording, marked ROADMAP P9-7 DONE and QUEUE P9-T7 done, set `STATE.json.next_up = COMPLETE`. DoraHacks BUIDL submission (P9-4) remains PARTIAL / owner-only because it requires an authenticated DoraHacks login; no URL is recorded until a real confirmation page is seen.
+- Independent second-pass judge audit (2026-12-31): **84/100 PASS** (Working product 27/30, Innovation 21/25, Market fit 20/25, Code quality 16/20); flagged fixes applied: public function count corrected to 19 (`SUBMISSION.md`), duplicate §7 removed from `DONE.md`, `JUDGE_GUIDE.md` refund2 hash corrected to match README, final docs committed and pushed.
+- GitHub Actions green on pushed docs commits: `52945460076` on `b7362f7` completed **success** (backend, contract, docker); earlier `52944437043` on `119c440`, `52944931829` on `7a43f79`, `52943933392` on `a26a8fa` also success. Pages deployment run `52944434822` success.
+- Final docs/tracker commit: refreshed CI run citations to `52945460076`/`b7362f7`, updated `docs/FEATURE-GUIDE.md` deploy-workflow wording, marked ROADMAP P9-7 DONE and QUEUE P9-T7 done, set `STATE.json.next_up = COMPLETE`; verified clean tree + `origin` == local HEAD + CI green after push. DoraHacks BUIDL submission (P9-4) remains PARTIAL / owner-only because it requires an authenticated DoraHacks login; no URL is recorded until a real confirmation page is seen.
 
 ## 2026-12-31 - independent second-pass audit (84/100 PASS) + final tracker close
 
