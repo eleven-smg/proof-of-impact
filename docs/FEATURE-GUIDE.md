@@ -197,7 +197,7 @@ All pages are React + React Router + Tailwind. Navigation is filtered by the act
 | Script | What it does |
 |--------|-------------|
 | `scripts/setup.mjs` | Build wasm if missing, deploy token + campaign if IDs missing, seed demo campaigns if needed. `--redeploy` forces fresh contract + seed; `--no-seed` skips seeding. |
-| `scripts/dev.mjs` | Starts backend (`pnpm --filter @poi/backend dev`) + web (`pnpm --filter @poi/web dev`) together. Prints `Proof of Impact → http://localhost:5173   (API http://127.0.0.1:8787)`. |
+| `scripts/dev.mjs` | Starts backend (`node apps/backend/src/index.ts`, no `--watch`) + web (`node apps/web/node_modules/vite/bin/vite.js`) directly via Node, without pnpm. Prints `Proof of Impact → http://localhost:5173   (API http://127.0.0.1:8787)`. |
 | `scripts/judge.mjs` | Judge Mode launcher: checks `.env` + `data/seed.json`; if missing, runs `setup.mjs`, then starts dev servers. One-command on-ramp. |
 | `scripts/seed.ts` | Seed the two demo campaigns on-chain (idempotent). Writes `data/seed.json` and `DEPLOYMENTS.md` seed section. Without `--force` skips when already seeded on current contract. |
 | `scripts/fund-demo.ts` | Fund demo wallets with demo TUSD: trustline creation + mint for `ngo` (500), `donor` (5000), `donor2` (2000). Idempotent top-up. |
