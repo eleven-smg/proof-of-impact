@@ -25,6 +25,7 @@ export const config = {
   networkPassphrase: process.env.NETWORK_PASSPHRASE ?? 'Test SDF Network ; September 2015',
   network: process.env.NETWORK ?? 'testnet',
   contractId: process.env.CONTRACT_ID ?? '',
+  factoryId: process.env.FACTORY_ID ?? '',
   tokenId: process.env.TOKEN_ID ?? '',
   tokenSymbol: process.env.TOKEN_SYMBOL ?? 'TUSD',
   tokenDecimals: Number(process.env.TOKEN_DECIMALS ?? 7),

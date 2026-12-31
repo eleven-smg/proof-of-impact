@@ -29,7 +29,7 @@ import {
 } from './actions.ts';
 import { config } from './config.ts';
 import { db, getMeta, resetDb } from './db.ts';
-import { latestLedger } from './chain.ts';
+import { latestLedger, readViewOn } from './chain.ts';
 import { indexerStatus, syncOnce } from './indexer.ts';
 import { PUBLIC_ROLES, ROLE_LABELS, labelFor, loadKeys, keysExist, resolveActor, publicKey, type RoleName } from './signer.ts';
 import {
@@ -97,11 +97,43 @@ export async function buildApp() {
       ok: Boolean(config.contractId),
       network: config.network,
       contractId: config.contractId,
+      ...(config.factoryId ? { factoryId: config.factoryId } : {}),
       latestLedger: ledger,
       indexedLedger: Number(getMeta('cursor_ledger') ?? 0),
       assetMode: config.assetMode,
       tokenSymbol: config.tokenSymbol,
     };
+  });
+
+  // Factory configuration + live views (the web app offers a "launch via factory" mode).
+  app.get('/api/factory', async () => {
+    if (!config.factoryId) return { configured: false } as const;
+    try {
+      const [admin, token, campaignContract, quorum, maxAttempts, initialized] = await Promise.all([
+        readViewOn<string>(config.factoryId, 'admin'),
+        readViewOn<string>(config.factoryId, 'token'),
+        readViewOn<string>(config.factoryId, 'campaign_contract'),
+        readViewOn<number>(config.factoryId, 'quorum'),
+        readViewOn<number>(config.factoryId, 'max_attempts'),
+        readViewOn<boolean>(config.factoryId, 'initialized'),
+      ]);
+      return {
+        configured: true,
+        factoryId: config.factoryId,
+        initialized: Boolean(initialized),
+        admin: String(admin),
+        token: String(token),
+        campaignContract: String(campaignContract),
+        quorum: Number(quorum),
+        maxAttempts: Number(maxAttempts),
+      };
+    } catch (err) {
+      return {
+        configured: true,
+        factoryId: config.factoryId,
+        error: friendlyError(err).message,
+      };
+    }
   });
 
   app.get('/api/roles', async (): Promise<RoleDTO[]> => {

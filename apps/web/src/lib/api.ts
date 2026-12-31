@@ -7,6 +7,7 @@ import type {
   CampaignSummaryDTO,
   DonorPortfolioDTO,
   EvidenceDTO,
+  FactoryInfoDTO,
   HealthDTO,
   RoleDTO,
   RoleName,
@@ -157,6 +158,7 @@ export interface MetadataSearchDTO {
 
 export const api = {
   health: () => request<HealthDTO>('/api/health'),
+  factory: () => request<FactoryInfoDTO>('/api/factory'),
   roles: () => request<RoleDTO[]>('/api/roles'),
   stats: () => request<StatsDTO>('/api/stats'),
   campaigns: (filters: { ngo?: string; status?: string } = {}) => {

@@ -9,6 +9,7 @@ import {
   bytesVal,
   i128Val,
   invoke,
+  invokeOn,
   mapVal,
   readView,
   u32Val,
@@ -136,6 +137,8 @@ export interface CreateCampaignInput {
   quorum?: number;
   maxAttempts?: number;
   actor?: string;
+  /** Launch through the factory contract instead of calling the campaign contract directly. */
+  viaFactory?: boolean;
 }
 
 export async function createCampaign(input: CreateCampaignInput): Promise<TxResponse> {
@@ -195,21 +198,44 @@ export async function createCampaign(input: CreateCampaignInput): Promise<TxResp
     ]),
   );
 
-  const res = await invoke(
-    'create_campaign',
-    [
-      addrVal(ngo),
-      addrVal(config.tokenId),
-      i128Val(goal),
-      u64Val(input.deadline),
-      bytesVal(metadataHash),
-      vecVal(specs),
-      vecVal(auditorAddrs.map((a) => addrVal(a))),
-      u32Val(quorum),
-      u32Val(maxAttempts),
-    ],
-    keypair(role),
-  );
+  const viaFactory = Boolean(input.viaFactory);
+  const signer = keypair(role);
+  let res: Awaited<ReturnType<typeof invoke>>;
+  if (viaFactory) {
+    if (!config.factoryId) {
+      throw new ActionError('Factory is not configured. Set FACTORY_ID in .env (see scripts/factory.ts).', 400);
+    }
+    // The factory enforces its own inherited token / quorum / max_attempts and forwards to the campaign contract.
+    res = await invokeOn(
+      config.factoryId,
+      'create_campaign',
+      [
+        addrVal(ngo),
+        i128Val(goal),
+        u64Val(input.deadline),
+        bytesVal(metadataHash),
+        vecVal(specs),
+        vecVal(auditorAddrs.map((a) => addrVal(a))),
+      ],
+      signer,
+    );
+  } else {
+    res = await invoke(
+      'create_campaign',
+      [
+        addrVal(ngo),
+        addrVal(config.tokenId),
+        i128Val(goal),
+        u64Val(input.deadline),
+        bytesVal(metadataHash),
+        vecVal(specs),
+        vecVal(auditorAddrs.map((a) => addrVal(a))),
+        u32Val(quorum),
+        u32Val(maxAttempts),
+      ],
+      signer,
+    );
+  }
   const id = Number(res.result as bigint);
 
   // persist off-chain metadata + canonical copy next to the evidence store
@@ -217,8 +243,11 @@ export async function createCampaign(input: CreateCampaignInput): Promise<TxResp
   fs.mkdirSync(config.metadataDir, { recursive: true });
   fs.writeFileSync(path.join(config.metadataDir, `${id}.json`), JSON.stringify({ meta, metadataHash }, null, 2));
 
-  await settle(id, 'create_campaign', rolex(role), res.hash, res.ledger, { id });
-  return { txHash: res.hash, ledger: res.ledger, campaignId: id };
+  await settle(id, viaFactory ? 'factory_create_campaign' : 'create_campaign', rolex(role), res.hash, res.ledger, {
+    id,
+    viaFactory,
+  });
+  return { txHash: res.hash, ledger: res.ledger, campaignId: id, ...(viaFactory ? { viaFactory: true } : {}) };
 }
 
 function rolex(role: RoleName): string {

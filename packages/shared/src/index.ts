@@ -217,6 +217,7 @@ export interface TxResponse {
   amount?: string;
   evidenceHash?: string;
   status?: string;
+  viaFactory?: boolean;
 }
 
 export interface ApiError {
@@ -253,10 +254,23 @@ export interface HealthDTO {
   ok: boolean;
   network: string;
   contractId: string;
+  factoryId?: string;
   latestLedger: number;
   indexedLedger: number;
   assetMode: string;
   tokenSymbol: string;
+}
+
+export interface FactoryInfoDTO {
+  configured: boolean;
+  factoryId?: string;
+  initialized?: boolean;
+  admin?: string;
+  token?: string;
+  campaignContract?: string;
+  quorum?: number;
+  maxAttempts?: number;
+  error?: string;
 }
 
 // ---------------------------------------------------------------- helpers

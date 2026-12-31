@@ -19,6 +19,7 @@ process.env.DB_PATH = path.join(tmp, 'poi.sqlite');
 process.env.KEYS_PATH = path.join(tmp, 'keys.json');
 process.env.CONTRACT_ID = '';
 process.env.TOKEN_ID = '';
+process.env.FACTORY_ID = '';
 process.env.LOG_LEVEL = 'silent';
 
 const OTHER_NGO = `G${'B'.repeat(55)}`; // distinct, well-formed but foreign NGO
@@ -387,4 +388,32 @@ test('PUT /api/campaigns/:id/meta requires a title', async () => {
     payload: { title: '   ' },
   });
   assert.equal(res.statusCode, 400);
+});
+
+// ------------------------------------------------------------ factory launch
+
+test('GET /api/factory reports not configured when FACTORY_ID is empty', async () => {
+  const res = await app.inject({ method: 'GET', url: '/api/factory' });
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(res.json(), { configured: false });
+});
+
+test('POST /api/campaigns?viaFactory rejects when no factory is configured', async () => {
+  const res = await app.inject({
+    method: 'POST',
+    url: '/api/campaigns',
+    headers: { 'x-poi-actor': 'ngo', 'content-type': 'application/json' },
+    payload: {
+      title: 'Factory-launched campaign',
+      goal: '100',
+      deadline: Math.floor(Date.now() / 1000) + 3600,
+      milestones: [{ title: 'M1', description: '', requirement: '', amount: '100' }],
+      auditors: ['auditor1'],
+      quorum: 1,
+      maxAttempts: 2,
+      viaFactory: true,
+    },
+  });
+  assert.equal(res.statusCode, 400);
+  assert.match(res.json().error, /Factory is not configured/);
 });
