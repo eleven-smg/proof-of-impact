@@ -200,7 +200,7 @@ Next: P4-T1 NGO console completion + P4-T2 auditor console implementation.
 - `node scripts/demo-smoke.ts` -> **12/12 PASS** against live Stellar testnet (`all live testnet checks passed`: factory initialized, points at campaign contract, quorum=2 max_attempts=3, Campaign A #5 Active with 200 TUSD released + stream, Campaign B #6 Failed with 250/250 TUSD refunded).
 - Video `docs/demo/proof-of-impact-demo.mp4`: 6,782,165 bytes, ffprobe h264 1920x1080 + aac, duration 203.33 s (3:23); root copy `demo-video.mp4` identical size.
 - GitHub Pages live: landing 200, `/app/` 200, `/tour/onboarding.html` 200 (Invoke-WebRequest 2026-12-29); Pages API `status=built`, source branch `orbit/proof-of-impact-v1`, path `/docs`.
-- GitHub Actions API: latest verified CI run `52944437043` on `119c440` completed/success; earlier green runs `52588521249` (916b347), `52568361698` (dec9699) and `52517303367` (404a06d).
+- GitHub Actions API: latest verified CI run `52945460076` on `b7362f7` completed/success; earlier green runs `52944437043` (119c440), `52588521249` (916b347), `52568361698` (dec9699) and `52517303367` (404a06d).
 - Local markdown link check: 20 relative links across 13 `.md` files, 0 missing.
 - Docs updated: `DONE.md` (new file), `README.md`, `JUDGE_GUIDE.md`, `SUBMISSION.md`, `VIDEO_SCRIPT.md`, `docs/FEATURE-GUIDE.md`, `DECISIONS.md` (D18 superseded by D21), `ROADMAP.md`; all video claims now say narrated 1080p 3:23, all CI claims cite the real latest run.
 

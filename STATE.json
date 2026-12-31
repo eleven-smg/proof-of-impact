@@ -60,7 +60,7 @@
     "Optional: fund a real NGO pilot on testnet using the factory + campaign contracts"
   ],
   "progress_p9": {
-    "updated_at": "2026-12-31T10:13:51.171Z",
+    "updated_at": "2026-12-31T10:21:22.615Z",
     "dev_mjs_direct_spawn": "scripts/dev.mjs spawns node/vite directly and backend without --watch (fixes judge start + mid-recording restarts)",
     "static_snapshot": "scripts/snapshot-api.mjs + scripts/build-static.mjs + apps/web static mode (HashRouter, read-only snapshot, banner) built to docs/app",
     "pages_url": "verified HTTP 200: https://eleven-smg.github.io/proof-of-impact/ , /app/ , /tour/onboarding.html (Pages built from branch orbit/proof-of-impact-v1 path /docs)",
