@@ -152,13 +152,13 @@ The contract suite covers create validation, donate/stream, milestone ordering, 
 
 ## 7. Known limitations and honest gaps
 
-- **Demo video:** recorded from the running app (silent headless-Chrome screencast, 2:17, 1280×720) at [`docs/demo/proof-of-impact-demo.mp4`](docs/demo/proof-of-impact-demo.mp4); the scene-by-scene narration script remains in `VIDEO_SCRIPT.md`.
+- **Demo video:** recorded from the running app (narrated 1080p screencast, 3:23, 1920×1080 H.264 + AAC) at [`docs/demo/proof-of-impact-demo.mp4`](docs/demo/proof-of-impact-demo.mp4); the scene-by-scene narration script remains in `VIDEO_SCRIPT.md`.
 - **Demo token, not USDC.** Donations are `TUSD` ("Test USDC (TUSD)"), a 7-decimal asset issued by our own testnet deployer (`ASSET_MODE=demo`). No real funds, no mainnet.
 - **Testnet only, demo signer.** Role keys live in gitignored `data/keys.json` and the backend signs on the user's behalf (no wallet extension, no user-held keys, no KYC).
 - **No external NGO pilot or user adoption yet.** Campaigns #1, #5 and #6 are seeded demo campaigns run by the `Solar Future Collective` demo identity.
 - **UI gaps versus the protocol:** evidence upload/resubmit and refund-claim buttons exist in the backend API only (no web controls); the "faucet in Judge Mode" error text refers to `scripts/fund-demo.ts` (also CLI-only); there is no in-app Judge Mode button — `node scripts/judge.mjs` is Judge Mode.
 - **Evidence and metadata are off-chain** (local `data/evidence`, SQLite/JSON store); only their SHA-256 hashes are anchored on-chain. There is no IPFS pinning or hosting yet.
-- **Repo publication / CI:** the repo is public at `eleven-smg/proof-of-impact` and pushed (`orbit/proof-of-impact-v1`); GitHub Actions CI is green (run `52517303367`, commit `404a06d`: backend, contract and Docker jobs all success). The manual `deploy.yml` workflow still needs the repo owner to add the `STELLAR_DEPLOYER_SECRET` secret before it can be dispatched; the deployment itself was performed locally with real testnet transactions.
+- **Repo publication / CI:** the repo is public at `eleven-smg/proof-of-impact` and pushed (`orbit/proof-of-impact-v1`); GitHub Actions CI is green (latest run `52588521249`, commit `916b347`: backend, contract and Docker jobs all success; earlier run `52517303367` on `404a06d` also succeeded). The manual `deploy.yml` workflow still needs the repo owner to add the `STELLAR_DEPLOYER_SECRET` secret before it can be dispatched; the deployment itself was performed locally with real testnet transactions.
 - **Fresh clone ≠ recorded deployment:** `.env` and `data/` are gitignored, so a fresh clone runs `setup.mjs` and produces a new contract/campaign IDs and hashes; the hashes in §2 belong to the recorded deployment.
 
 ## 8. Troubleshooting

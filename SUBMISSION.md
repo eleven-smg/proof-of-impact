@@ -38,7 +38,7 @@ Full hash-by-hash tables: `DEPLOYMENTS.md` and `JUDGE_GUIDE.md`. Raw seed record
 - Build + run instructions: [`README.md`](README.md)
 - Judge walkthrough: [`JUDGE_GUIDE.md`](JUDGE_GUIDE.md)
 - Feature guide: [`docs/FEATURE-GUIDE.md`](docs/FEATURE-GUIDE.md) · Roadmap: [`ROADMAP.md`](ROADMAP.md) · Final evidence: [`DONE.md`](DONE.md)
-- Demo video: [`docs/demo/proof-of-impact-demo.mp4`](docs/demo/proof-of-impact-demo.mp4) (silent screencast of the real running app; narration script in [`VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md))
+- Demo video: [`docs/demo/proof-of-impact-demo.mp4`](docs/demo/proof-of-impact-demo.mp4) (3:23 narrated 1080p screencast, 1920×1080 H.264 + AAC, of the real running app; narration script in [`VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md))
 - Live app (full transactions): run locally — `node scripts/judge.mjs`; backend `127.0.0.1:8787`, web `localhost:5173`
 
 ## Build status (evidence-based)
@@ -50,7 +50,8 @@ Full hash-by-hash tables: `DEPLOYMENTS.md` and `JUDGE_GUIDE.md`. Raw seed record
 - **Backend:** Fastify + `node:sqlite` indexer + Soroban RPC client. `tsc --noEmit` clean. **28/28** API tests green (`node --test "test/*.test.ts"`). RPC reads/writes retry transient network errors; demo-token funding via trustline + SAC mint works (`scripts/fund-demo.ts`, resolves DECISIONS D14).
 - **Web:** React + Vite, 7 routes (`/`, `/campaigns/:id`, `/create`, `/ngo`, `/auditor`, `/portfolio`, `/metadata`). `tsc --noEmit` clean.
 - **Scripts:** `scripts/deploy.ts`, `scripts/factory.ts`, `scripts/fund-demo.ts`, `scripts/seed.ts` (19 real lifecycle txs), `scripts/judge.mjs`, `scripts/setup.mjs`, `scripts/contract-build.mjs`, `scripts/contract-test.mjs`.
-- **CI/CD:** `.github/workflows/ci.yml` (backend typecheck+28 tests, contract 43+8 tests, Docker build+health smoke) and manual `deploy.yml`. **Verified green on GitHub:** run `52517303367` on `404a06d` completed **success** (all three jobs); earlier run `52427989947` on `f21c7b0` also succeeded. The manual `deploy.yml` still needs `STELLAR_DEPLOYER_SECRET`.
+- **CI/CD:** `.github/workflows/ci.yml` (backend typecheck+28 tests, contract 43+8 tests, Docker build+health smoke) and manual `deploy.yml`. **Verified green on GitHub:** latest run `52588521249` on `916b347` completed **success** (all three jobs); earlier runs `52517303367` on `404a06d` and `52427989947` on `f21c7b0` also succeeded. The manual `deploy.yml` still needs `STELLAR_DEPLOYER_SECRET`.
+- **DoraHacks submission:** NOT SUBMITTED yet — requires an authenticated DoraHacks session; the ready-to-paste copy is in this file.
 - **Static hosting:** `scripts/snapshot-api.mjs` + `scripts/build-static.mjs` emit a read-only static snapshot to `docs/app/` (36 captured GET endpoints, HashRouter, relative base, read-only banner); served from GitHub Pages.
 
 ## Known gaps (honest list)

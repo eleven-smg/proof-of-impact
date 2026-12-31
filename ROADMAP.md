@@ -45,7 +45,7 @@ Last audited: 2026-12-29 (UTC) — see `PROGRESS.md` for the chronological log a
 ## P5 — CI/CD, Docker, packaging
 | Step | Owner artifact | Verification | Status |
 |---|---|---|---|
-| P5-1 GitHub Actions CI (backend typecheck+tests, contract tests, Docker build+health) | `.github/workflows/ci.yml` | GitHub Actions run `52517303367` on `404a06d`: completed **success** (also `52427989947` on `f21c7b0`: success) | DONE |
+| P5-1 GitHub Actions CI (backend typecheck+tests, contract tests, Docker build+health) | `.github/workflows/ci.yml` | GitHub Actions run `52588521249` on `916b347`: completed **success** (also `52568361698` on `dec9699`, `52517303367` on `404a06d`, `52427989947` on `f21c7b0`: success) | DONE |
 | P5-2 Manual deploy workflow (artifact upload, `STELLAR_DEPLOYER_SECRET` needed only to run it) | `.github/workflows/deploy.yml` | file review; not triggered (needs repo secret) | PARTIAL |
 | P5-3 Dockerfile for backend | `Dockerfile` | built and health-checked in CI `docker` job on every push | DONE |
 
@@ -74,11 +74,11 @@ Last audited: 2026-12-29 (UTC) — see `PROGRESS.md` for the chronological log a
 | Step | Owner artifact | Verification | Status |
 |---|---|---|---|
 | P9-1 Fix `scripts/dev.mjs` / `node scripts/judge.mjs` so the app starts without pnpm/TTY issues and without `--watch` restarts | `scripts/dev.mjs` | `node scripts/judge.mjs` → web 200 on :5173, API 200 `/api/health` | DONE |
-| P9-2 Host static read-only snapshot + guided tour on GitHub Pages | `docs/app/`, `docs/tour/onboarding.html`, GitHub Pages settings | HTTP 200 on Pages URLs (see `DONE.md`) | IN PROGRESS |
-| P9-3 Record real demo video from the running app (headless Chrome frames + ffmpeg), commit to `docs/demo/` | `docs/demo/proof-of-impact-demo.mp4`, recording script note in `VIDEO_SCRIPT.md` | ffprobe duration/size; sampled frames inspected; video plays | DONE |
-| P9-4 Submit/edit the "Stellar Hacks: Full Orbit" BUIDL on DoraHacks (GitHub repo, description, contract IDs/txs, video, live URL) | DoraHacks submission (URL recorded in `SUBMISSION.md` / `DONE.md`) | confirmation screen / submission URL seen in browser | IN PROGRESS |
-| P9-5 Final docs pass: stale claims fixed (repo pushed, CI green, video recorded), links to feature guide/tour/roadmap/DONE | `README.md`, `JUDGE_GUIDE.md`, `SUBMISSION.md`, `docs/FEATURE-GUIDE.md`, `STATE.json`, `PROGRESS.md` | grep for stale phrases; clean `git status` | IN PROGRESS |
-| P9-6 Fresh blind judge audit (rubric 30/25/25/20), fix gaps, record score | `PROGRESS.md` audit section | judge report with evidence lines | IN PROGRESS |
+| P9-2 Host static read-only snapshot + guided tour on GitHub Pages | `docs/app/`, `docs/tour/onboarding.html`, GitHub Pages settings | HTTP 200 on landing, `app/`, JS asset and `tour/onboarding.html` (2026-12-29, see `DONE.md`) | DONE |
+| P9-3 Record real demo video from the running app (headless Chrome frames + ffmpeg), commit to `docs/demo/` | `docs/demo/proof-of-impact-demo.mp4`, recording script note in `VIDEO_SCRIPT.md` | ffprobe 3:23.33, 1920×1080 H.264 + AAC; volumedetect non-silent; committed and served from Pages | DONE |
+| P9-4 Submit/edit the "Stellar Hacks: Full Orbit" BUIDL on DoraHacks (GitHub repo, description, contract IDs/txs, video, live URL) | DoraHacks submission (URL recorded in `SUBMISSION.md` / `DONE.md`) | NOT SUBMITTED: DoraHacks requires account login (browser session showed `/login`); ready-to-paste copy in `SUBMISSION.md`; click-by-click steps in `DONE.md` §7 | PARTIAL |
+| P9-5 Final docs pass: stale claims fixed (repo pushed, CI green, video recorded), links to feature guide/tour/roadmap/DONE | `README.md`, `JUDGE_GUIDE.md`, `SUBMISSION.md`, `docs/FEATURE-GUIDE.md`, `DONE.md`, `STATE.json`, `PROGRESS.md` | grep for stale phrases clean; local markdown links 0 missing; `DONE.md` exists with real hashes/IDs/URLs | DONE |
+| P9-6 Fresh blind judge audit (rubric 30/25/25/20), fix gaps, record score | `PROGRESS.md` audit section | audit recorded 2026-12-29: **81/100 PASS** (Working product 26/30, Innovation 20/25, Market fit 18/25, Code quality 17/20); tests/Pages/video/links re-verified | DONE |
 | P9-7 `DONE.md` + `STATE.json.next_up = COMPLETE` + final push with green CI | `DONE.md`, `STATE.json`, git | clean tree, `origin` == local HEAD, CI run on HEAD success | NOT DONE |
 
 ---

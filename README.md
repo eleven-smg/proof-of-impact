@@ -9,9 +9,9 @@ Proof of Impact is a Soroban campaign vault on Stellar. An NGO opens a campaign 
 - [`docs/FEATURE-GUIDE.md`](docs/FEATURE-GUIDE.md) — complete feature inventory of the shipped build (contract, backend, web, scripts, tests, CI) plus honest gaps and API-only controls.
 - [`docs/tour/onboarding.html`](docs/tour/onboarding.html) — self-contained 10-slide visual tour (opens by double-click, arrow keys / Back / Next, read-only mockups built from the shipped UI source).
 - [`ROADMAP.md`](ROADMAP.md) — numbered phases/steps with real verification evidence and honest statuses.
-- [`DONE.md`](DONE.md) — final evidence snapshot (contract IDs, tx hashes, tests, CI run, recorded video, hosted links, submission URL).
+- [`DONE.md`](DONE.md) — final evidence snapshot (contract IDs, tx hashes, tests, CI run, recorded video, hosted links, DoraHacks owner steps).
 - [`JUDGE_GUIDE.md`](JUDGE_GUIDE.md) / [`SUBMISSION.md`](SUBMISSION.md) / [`DEPLOYMENTS.md`](DEPLOYMENTS.md) / [`DECISIONS.md`](DECISIONS.md).
-- [`docs/demo/proof-of-impact-demo.mp4`](docs/demo/proof-of-impact-demo.mp4) — 2:17 silent screencast recorded from the real running app against the testnet seed (narration script: [`VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md)).
+- [`docs/demo/proof-of-impact-demo.mp4`](docs/demo/proof-of-impact-demo.mp4) — 3:23 narrated 1080p screencast (1920×1080, H.264 + AAC) recorded from the real running app against the testnet seed; narration script: [`VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md).
 
 ## What works now
 
@@ -136,7 +136,7 @@ Prerequisites:
 
 - **Node.js >= 22.6** (developed and tested on Node 24; the backend runs TypeScript directly and uses built-in `node:sqlite`).
 - **pnpm 11.16.0** (`packageManager` is pinned in `package.json`).
-- **Rust toolchain** with the `wasm32v1-none` target and **Stellar CLI 30.1.0** for building/deploying contracts. On Windows native contract tests use the `x86_64-pc-windows-gnu` target plus gcc (WinLibs); `scripts/contract-test.mjs` selects it automatically. See `BUILD-RECIPE.md` for the Windows setup.
+- **Rust toolchain** with the `wasm32v1-none` target and **Stellar CLI 30.1.0** for building/deploying contracts. On Windows native contract tests use the `x86_64-pc-windows-gnu` target plus gcc (WinLibs); `scripts/contract-test.mjs` selects it automatically. See [`docs/BUILD.md`](docs/BUILD.md) for the Windows setup.
 - Network access to Stellar testnet RPC, Horizon and Friendbot for deploy/seed/judge flows.
 
 Install and environment:
@@ -186,14 +186,14 @@ Locally verified test totals (run on this repository):
 - Factory contract: **8/8** unit tests (`contracts/factory/src/test.rs`, against a campaign wasm fixture).
 - Backend: **28/28** API tests (`apps/backend/test/`), plus workspace typechecks.
 
-CI workflows are configured in `.github/workflows` and verified green on GitHub — **run `52517303367` on commit `404a06d`: completed / success** (all three jobs):
+CI workflows are configured in `.github/workflows` and verified green on GitHub — **latest run `52588521249` on commit `916b347`: completed / success** (all three jobs); earlier runs `52517303367` on `404a06d` and `52427989947` on `f21c7b0` also succeeded:
 
 - `ci.yml` (on push and pull request) has three jobs: `backend` (`pnpm install --frozen-lockfile`, `pnpm -r typecheck`, `pnpm --filter @poi/backend test`), `contract` (`cargo test -p campaign --lib` and `cargo test -p factory --lib` on Linux), and `docker` (build the backend image and smoke-test `/api/health`).
 - `deploy.yml` is manual (`workflow_dispatch`) only: builds the wasm with Stellar CLI 30.1.0, materializes the demo keyring from the `STELLAR_DEPLOYER_SECRET` repository secret, runs `node scripts/deploy.ts`, and uploads `DEPLOYMENTS.md` and `data/deploy.json` as artifacts. It needs the repo owner to add the `STELLAR_DEPLOYER_SECRET` secret before dispatch; the recorded deployment was performed locally with real testnet transactions.
 
 ## Honest gaps
 
-- **Demo video** — recorded (`docs/demo/proof-of-impact-demo.mp4`, silent 2:17 screencast of the real app; narration script in `VIDEO_SCRIPT.md`).
+- **Demo video** — recorded (`docs/demo/proof-of-impact-demo.mp4`, 3:23 narrated 1080p screencast, 1920×1080 H.264 + AAC, of the real app against the testnet seed; narration script in `VIDEO_SCRIPT.md`).
 - **TUSD is a demo asset**, issued by our testnet deployer and labelled "Test USDC (TUSD)". It is not official USDC and holds no real value. `ASSET_MODE=official` is supported only by pointing `TOKEN_ID` at an externally funded official testnet USDC SAC.
 - **Testnet only** - no mainnet deployment, no real funds, no production custody or KYC.
 - **Local demo signer** - the backend holds testnet secret keys in gitignored `data/keys.json` and signs transactions on behalf of roles. There is no wallet-extension or hardware-signer flow.

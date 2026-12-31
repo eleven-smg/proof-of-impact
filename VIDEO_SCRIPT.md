@@ -1,11 +1,10 @@
 # Demo Video Script — Proof of Impact (2–3 minutes)
 
-> **STATUS: HUMAN-RECORD-TO-DO — NOT RECORDED YET.**
-> This is a script for the repo owner to record with a screen recorder (OBS, Loom, or Windows Game Bar `Win+G`). No video file exists in the repo yet; nothing here is claimed as recorded evidence. Everything shown on screen is real testnet activity.
+> **STATUS: RECORDED — 2026-12-29.** The finished video is [`docs/demo/proof-of-impact-demo.mp4`](docs/demo/proof-of-impact-demo.mp4): 3:23, 1920×1080, H.264 video + AAC audio (narrated), recorded from the real running app against the live testnet seed. The script below is kept as the reference walkthrough / narration text.
 
 **Target length:** 2:40–3:00 · **Resolution:** 1280×720 or 1920×1080, browser at 100% zoom · **Audio:** narration below (or on-screen captions if silent).
 
-## Pre-recording setup (not filmed)
+## Recording setup
 
 ```powershell
 cd C:\Users\Devine\full-orbit\proof-of-impact
@@ -105,4 +104,4 @@ node scripts/judge.mjs               # prints "deployment + demo data already pr
 | Donor giving + streaming + refund history visible | 4 | `/portfolio` as Amina and Kofi |
 | All five surfaces reachable (public portal, NGO console, auditor console, donor portfolio, metadata + create) | 1–4, 6 | Note: evidence upload and refund-claim are API-only in this build — say so, don't fake a button |
 | Fresh-clone setup path works | 0 (pre-recording) | Show `node scripts/judge.mjs`; mention fresh clone takes ~2–3 min |
-| Demo video itself | this file | **NOT RECORDED YET — human-only task** |
+| Demo video itself | this file | **RECORDED — 3:23 narrated 1080p MP4 in `docs/demo/proof-of-impact-demo.mp4`** |

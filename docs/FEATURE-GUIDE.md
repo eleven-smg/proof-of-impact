@@ -219,7 +219,7 @@ All pages are React + React Router + Tailwind. Navigation is filtered by the act
 - **Workspace typecheck:** `pnpm typecheck` — tsc across `packages/shared`, `apps/backend`, `apps/web`
 
 ### CI workflows (verified green on GitHub)
-- **GitHub Actions run `52517303367`** (commit `404a06d`, 2026-12-29): **completed / success** — all three jobs passed. Earlier run `52427989947` on `f21c7b0` also succeeded.
+- **GitHub Actions run `52588521249`** (commit `916b347`, 2026-12-29): **completed / success** - all three jobs passed. Earlier runs `52568361698` on `dec9699`, `52517303367` on `404a06d` and `52427989947` on `f21c7b0` also succeeded.
 - **`.github/workflows/ci.yml`**: three jobs:
   - `backend`: `pnpm install --frozen-lockfile`, `pnpm -r typecheck`, `pnpm --filter @poi/backend test`
   - `contract`: `cargo test -p campaign --lib` and `cargo test -p factory --lib` on Linux (requires Rust + `wasm32v1-none`)
@@ -232,14 +232,14 @@ All pages are React + React Router + Tailwind. Navigation is filtered by the act
 
 | Gap | Status |
 |-----|--------|
-| **Demo video** | recorded from the real running app (silent screencast, 2:17) → `docs/demo/proof-of-impact-demo.mp4`; narration script in `VIDEO_SCRIPT.md` |
+| **Demo video** | recorded from the real running app (narrated 1080p screencast, 3:23, 1920×1080 H.264 + AAC) → `docs/demo/proof-of-impact-demo.mp4`; narration script in `VIDEO_SCRIPT.md` |
 | **TUSD is a demo asset** ("Test USDC (TUSD)") | not official USDC, holds no real value; `ASSET_MODE=official` supported only by pointing `TOKEN_ID` at externally funded official testnet USDC SAC |
 | **Testnet only** | no mainnet deployment, no real funds, no production custody or KYC |
 | **Local demo signer** | backend holds testnet secret keys in gitignored `data/keys.json`; signs txs on user's behalf; no wallet-extension or hardware-signer flow |
 | **No external NGO pilot or user adoption yet** | campaigns #1, #5, #6 are seeded demo identities |
 | **UI gaps vs protocol** | evidence upload/resubmit and refund-claim buttons exist in backend API only; no dedicated web buttons; "faucet in Judge Mode" error refers to `scripts/fund-demo.ts` (CLI-only); no in-app Judge Mode button — `node scripts/judge.mjs` is Judge Mode |
 | **Evidence and metadata are off-chain** | local `data/evidence` + SQLite/JSON store; only SHA-256 hashes anchored on-chain; no IPFS pinning or hosting yet |
-| **Repo publication / CI** | repo is public and pushed; GitHub Actions CI run `52517303367` on `404a06d` is green (backend + contract + Docker jobs). Manual deploy workflow still needs the `STELLAR_DEPLOYER_SECRET` secret |
+| **Repo publication / CI** | repo is public and pushed; GitHub Actions CI latest run `52588521249` on `916b347` is green (backend + contract + Docker jobs). Manual deploy workflow still needs the `STELLAR_DEPLOYER_SECRET` secret |
 | **Fresh clone ≠ recorded deployment** | `.env` and `data/` are gitignored; fresh clone runs `setup.mjs` and produces new contract/campaign IDs and hashes; the hashes in this guide belong to the recorded deployment |
 | **Factory launch not wired in web UI** | "New campaign" form calls campaign contract directly; factory-created campaigns come from `scripts/factory.ts` |
 

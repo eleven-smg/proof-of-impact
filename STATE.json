@@ -2,14 +2,14 @@
   "current_version": "v1.0",
   "current_phase": "P9",
   "current_task": "P9 distribution + final audit: GitHub Pages static snapshot, recorded demo video, DoraHacks submission, DONE.md, blind judge",
-  "last_commit": "b110f71",
-  "updated_at": "2026-12-29T14:43:06.179Z",
+  "last_commit": "916b347",
+  "updated_at": "2026-12-29T19:31:17.000Z",
   "test_status": {
     "contract": "campaign 43/43 + factory 8/8 green via node scripts/contract-test.mjs",
     "backend": "28/28 API tests green (node --test \"test/*.test.ts\"); tsc --noEmit backend+web clean",
     "live": "demo-smoke 12/12 PASS against testnet (factory initialized, #5 Active released 200 TUSD, #6 Failed refunded 250 TUSD)"
   },
-  "next_up": "Push static-snapshot commit, enable GitHub Pages and verify URLs, replace demo video with clean recording, submit DoraHacks BUIDL, write DONE.md, fresh blind judge, final push + CI green",
+  "next_up": "Human-only: log in to DoraHacks and submit the Stellar Hacks: Full Orbit BUIDL using the ready copy in SUBMISSION.md / DONE.md section 7, then record the BUIDL URL in SUBMISSION.md and DONE.md. All local deliverables (tests, CI, Pages, narrated 1080p video, docs, DONE.md, blind audit) are verified.",
   "blockers": [],
   "resolved_blockers": [
     "testnet TxSorobanInvalid on deploy — root cause was CLI passphrase/URL quoting in blind retries; SDK deploy path (scripts/deploy.ts) succeeded (DECISIONS D12)",
@@ -55,15 +55,19 @@
     }
   },
   "human_pending": [
+    "Submit the Proof of Impact BUIDL on DoraHacks (Stellar Hacks: Full Orbit): log in at https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail and paste the ready copy from SUBMISSION.md (see DONE.md section 7 for click-by-click steps); record the BUIDL URL afterwards",
     "Optional: add STELLAR_DEPLOYER_SECRET repo secret if the manual deploy workflow should be dispatched from GitHub",
     "Optional: fund a real NGO pilot on testnet using the factory + campaign contracts"
   ],
   "progress_p9": {
-    "updated_at": "2026-12-29T14:43:06.179Z",
+    "updated_at": "2026-12-29T19:31:17.000Z",
     "dev_mjs_direct_spawn": "scripts/dev.mjs spawns node/vite directly and backend without --watch (fixes judge start + mid-recording restarts)",
     "static_snapshot": "scripts/snapshot-api.mjs + scripts/build-static.mjs + apps/web static mode (HashRouter, read-only snapshot, banner) built to docs/app",
-    "pages_url": "pending verification",
-    "video": "re-recording in progress",
-    "dorahacks": "pending submission"
+    "pages_url": "verified HTTP 200: https://eleven-smg.github.io/proof-of-impact/ , /app/ , /tour/onboarding.html (Pages built from branch orbit/proof-of-impact-v1 path /docs)",
+    "video": "docs/demo/proof-of-impact-demo.mp4 — 3:23.33, 1920x1080 H.264 + AAC narration, 6,782,165 bytes; ffprobe + volumedetect verified; served from Pages",
+    "tests_reverified": "campaign 43/43, factory 8/8, backend 28/28 (2026-12-29)",
+    "ci_latest": "run 52588521249 on 916b347 success (backend, contract, docker)",
+    "horizon_reverified": "7/7 deploy+factory txs and 19/19 seed txs successful:true (2026-12-29)",
+    "dorahacks": "NOT SUBMITTED — requires DoraHacks account login; ready copy in SUBMISSION.md, steps in DONE.md section 7"
   }
 }

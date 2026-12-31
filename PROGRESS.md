@@ -191,3 +191,22 @@ Next: P4-T1 NGO console completion + P4-T2 auditor console implementation.
 - **Static read-only snapshot built:** `scripts/snapshot-api.mjs` captures 36 live API GET responses (health, roles, stats, campaigns 1–6 with streams/meta, auditor queue, NGO campaigns, 6 donor portfolios, 6 metadata searches) into `apps/web/src/demo-snapshot.json` (140,466 bytes). Static mode (`VITE_STATIC_SNAPSHOT=1`, `apps/web/.env.static`) serves GETs from the snapshot, rejects writes with a clear read-only error, switches to HashRouter, uses relative base `./`, and shows a top read-only banner. `scripts/build-static.mjs` builds to `docs/app/` (index.html 632 B, JS 409,617 B, CSS 29,115 B; assets referenced as `./assets/...`). Normal dev/live mode is unchanged. Verified: web tsc clean; backend tests 28/28; static bundle served locally with 200s.
 - **Docs refreshed (in progress):** stale "repo not pushed / CI not verified / video human-only" lines replaced in `README.md`, `JUDGE_GUIDE.md`, `docs/FEATURE-GUIDE.md`; project doc links added to README; `ROADMAP.md` created with phases P0–P9 and real evidence. SUBMISSION/VIDEO_SCRIPT/DONE still being updated.
 - **Next:** enable GitHub Pages from `docs/`, verify public URLs, replace demo video with clean recording, submit DoraHacks BUIDL, write DONE.md, run fresh blind judge, final push + CI.
+
+## 2026-12-29 ~19:00 UTC - P9 final docs pass + fresh blind judge audit
+
+**Re-verified against the real repo (this run):**
+- `node scripts/contract-test.mjs` -> campaign **43/43**, factory **8/8**, exit 0 (only deprecation/unused-mut warnings).
+- `pnpm -r typecheck` -> shared/backend/web all clean; `pnpm --filter @poi/backend test` -> **28/28** pass.
+- `node scripts/demo-smoke.ts` -> **12/12 PASS** against live Stellar testnet (`all live testnet checks passed`: factory initialized, points at campaign contract, quorum=2 max_attempts=3, Campaign A #5 Active with 200 TUSD released + stream, Campaign B #6 Failed with 250/250 TUSD refunded).
+- Video `docs/demo/proof-of-impact-demo.mp4`: 6,782,165 bytes, ffprobe h264 1920x1080 + aac, duration 203.33 s (3:23); root copy `demo-video.mp4` identical size.
+- GitHub Pages live: landing 200, `/app/` 200, `/tour/onboarding.html` 200 (Invoke-WebRequest 2026-12-29); Pages API `status=built`, source branch `orbit/proof-of-impact-v1`, path `/docs`.
+- GitHub Actions API: latest CI run `52588521249` on `916b347` completed/success; earlier green runs `52568361698` (dec9699) and `52517303367` (404a06d).
+- Local markdown link check: 20 relative links across 13 `.md` files, 0 missing.
+- Docs updated: `DONE.md` (new file), `README.md`, `JUDGE_GUIDE.md`, `SUBMISSION.md`, `VIDEO_SCRIPT.md`, `docs/FEATURE-GUIDE.md`, `DECISIONS.md` (D18 superseded by D21), `ROADMAP.md`; all video claims now say narrated 1080p 3:23, all CI claims cite the real latest run.
+
+**Fresh blind judge audit (rubric 30/25/25/20) - score 81/100 (PASS):**
+- Working product 26/30: real testnet campaign + factory + 19 lifecycle txs, 43+8+28 tests green, 12/12 live smoke, hosted static snapshot + tour + narrated video all validated. Deductions: several contract/API actions lack web buttons (evidence upload/resubmit, refund claim, factory launch from web), hosted app is a read-only snapshot, manual deploy workflow not dispatched.
+- Innovation 20/25: escrow-milestone + auditor quorum + streaming vesting + pro-rata refunds + factory is a coherent composition with real on-chain enforcement; primitives are standard Soroban/SAC, evidence storage is local hash-only (no IPFS).
+- Market fit 18/25: clear NGO donor-transparency problem and a judgeable end-to-end demo; no external NGO pilot or user adoption, demo TUSD only, testnet only.
+- Code quality 17/20: typed TS workspace, contract + API tests, CI (backend/contract/Docker) green, Dockerfile, thorough honest docs and decision log; deductions: Rust deprecation warnings, no web unit tests, no E2E test harness in repo, small local-only metadata store.
+- No fabricated items; DoraHacks BUIDL submission remains the single human-login blocker (P9-T4 PARTIAL), with click-by-click steps added as `DONE.md` §7.
