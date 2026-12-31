@@ -210,3 +210,8 @@ Next: P4-T1 NGO console completion + P4-T2 auditor console implementation.
 - Market fit 18/25: clear NGO donor-transparency problem and a judgeable end-to-end demo; no external NGO pilot or user adoption, demo TUSD only, testnet only.
 - Code quality 17/20: typed TS workspace, contract + API tests, CI (backend/contract/Docker) green, Dockerfile, thorough honest docs and decision log; deductions: Rust deprecation warnings, no web unit tests, no E2E test harness in repo, small local-only metadata store.
 - No fabricated items; DoraHacks BUIDL submission remains the single human-login blocker (P9-T4 PARTIAL), with click-by-click steps added as `DONE.md` §7.
+
+## 2026-12-31 - continuation re-verification
+
+- Re-checked from the working tree after provider history reset: backend tests **28/28**, `pnpm -r typecheck` clean, `node scripts/demo-smoke.ts` **12/12 PASS** against live testnet, 20 local markdown links 0 missing, GitHub Pages landing / `/app/` / tour / video all HTTP **200** (video 6,782,165 bytes), latest CI run `52588521249` on `916b347` completed/success (gh run list).
+- Remaining: commit + push the P9 final docs (DONE.md, README, JUDGE_GUIDE, SUBMISSION, VIDEO_SCRIPT, FEATURE-GUIDE, DECISIONS, ROADMAP, STATE, PROGRESS), confirm green CI on the new HEAD, mark P9-7 DONE. DoraHacks BUIDL submission stays owner-only (login required).

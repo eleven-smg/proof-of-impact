@@ -2,7 +2,7 @@
   "project": "proof-of-impact",
   "sprint": "Stellar Hacks: Full Orbit — Proof of Impact",
   "deadline_utc": "2026-12-29T20:00:00Z",
-  "updated_at": "2026-12-31T09:53:11.137Z",
+  "updated_at": "2026-12-31T00:00:00.000Z",
   "tasks": [
     {
       "id": "P0-T1",
@@ -441,7 +441,17 @@
         "apps/web/src/App.tsx",
         "apps/web/vite.config.ts",
         "docs/app/"
-      ]
+      ],
+      "evidence": {
+        "verified_at": "2026-12-31T00:00:00.000Z",
+        "pages_url": "https://eleven-smg.github.io/proof-of-impact/",
+        "urls": {
+          "landing": 200,
+          "app": 200,
+          "tour": 200
+        },
+        "pages_run": "52588518039"
+      }
     },
     {
       "id": "P9-T3",
@@ -461,7 +471,15 @@
       "files": [
         "docs/demo/proof-of-impact-demo.mp4",
         "VIDEO_SCRIPT.md"
-      ]
+      ],
+      "evidence": {
+        "verified_at": "2026-12-31T00:00:00.000Z",
+        "file": "docs/demo/proof-of-impact-demo.mp4",
+        "duration_s": 203.33,
+        "resolution": "1920x1080",
+        "codecs": "h264+aac",
+        "bytes": 6782165
+      }
     },
     {
       "id": "P9-T4",
@@ -477,7 +495,7 @@
         "P9-T2",
         "P9-T3"
       ],
-      "status": "pending",
+      "status": "partial",
       "files": [
         "SUBMISSION.md",
         "DONE.md"
