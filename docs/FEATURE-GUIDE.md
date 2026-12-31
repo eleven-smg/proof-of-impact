@@ -219,7 +219,7 @@ All pages are React + React Router + Tailwind. Navigation is filtered by the act
 - **Workspace typecheck:** `pnpm typecheck` — tsc across `packages/shared`, `apps/backend`, `apps/web`
 
 ### CI workflows (verified green on GitHub)
-- **GitHub Actions run `52944437043`** (commit `119c440`, 2026-12-31): **completed / success** - all three jobs passed. Earlier runs `52588521249` on `916b347`, `52568361698` on `dec9699`, `52517303367` on `404a06d` and `52427989947` on `f21c7b0` also succeeded.
+- **GitHub Actions run `52948682198`** (commit `57790d6`, 2026-12-31): **completed / success** - all three jobs passed. Earlier runs `52945460076` on `b7362f7`, `52944437043` on `119c440`, `52588521249` on `916b347`, `52568361698` on `dec9699`, `52517303367` on `404a06d` and `52427989947` on `f21c7b0` also succeeded.
 - **`.github/workflows/ci.yml`**: three jobs:
   - `backend`: `pnpm install --frozen-lockfile`, `pnpm -r typecheck`, `pnpm --filter @poi/backend test`
   - `contract`: `cargo test -p campaign --lib` and `cargo test -p factory --lib` on Linux (requires Rust + `wasm32v1-none`)
@@ -239,7 +239,7 @@ All pages are React + React Router + Tailwind. Navigation is filtered by the act
 | **No external NGO pilot or user adoption yet** | campaigns #1, #5, #6 are seeded demo identities |
 | **UI gaps vs protocol** | evidence upload/resubmit and refund-claim buttons exist in backend API only; no dedicated web buttons; "faucet in Judge Mode" error refers to `scripts/fund-demo.ts` (CLI-only); no in-app Judge Mode button — `node scripts/judge.mjs` is Judge Mode |
 | **Evidence and metadata are off-chain** | local `data/evidence` + SQLite/JSON store; only SHA-256 hashes anchored on-chain; no IPFS pinning or hosting yet |
-| **Repo publication / CI** | repo is public and pushed; GitHub Actions CI latest verified run `52944437043` on `119c440` is green (backend + contract + Docker jobs). Manual deploy workflow still needs the `STELLAR_DEPLOYER_SECRET` secret |
+| **Repo publication / CI** | repo is public and pushed; GitHub Actions CI latest verified run `52948682198` on `57790d6` is green (backend + contract + Docker jobs). Manual deploy workflow still needs the `STELLAR_DEPLOYER_SECRET` secret |
 | **Fresh clone ≠ recorded deployment** | `.env` and `data/` are gitignored; fresh clone runs `setup.mjs` and produces new contract/campaign IDs and hashes; the hashes in this guide belong to the recorded deployment |
 | **Factory launch not wired in web UI** | "New campaign" form calls campaign contract directly; factory-created campaigns come from `scripts/factory.ts` |
 

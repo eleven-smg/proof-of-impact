@@ -8,12 +8,12 @@ Last verified: 2026-12-31 (UTC). Every item below was checked from this reposito
 - `node scripts/contract-test.mjs` — campaign **43/43**, factory **8/8**, exit 0.
 - `node scripts/demo-smoke.ts` — **12/12 PASS** against live testnet (`all live testnet checks passed`).
 - `ffprobe docs/demo/proof-of-impact-demo.mp4` — H.264 1920×1080 + AAC, duration 203.328 s, 6,782,165 bytes.
-- Hosted URLs re-checked — landing, `app/`, `tour/onboarding.html` all HTTP **200**.
+- Hosted URLs re-checked — landing, `app/`, `tour/onboarding.html` and `demo/proof-of-impact-demo.mp4` all HTTP **200**.
 - Local markdown links across all top-level docs — **0 missing**.
 
 ## Repository & CI
 - Branch: `orbit/proof-of-impact-v1` at `https://github.com/eleven-smg/proof-of-impact`
-- Contract + API + Docker CI: GitHub Actions workflow **CI**, run [`52945460076`](https://github.com/eleven-smg/proof-of-impact/actions/runs/52945460076) on commit `b7362f7` — **completed / success** (backend, contract, docker jobs). Earlier green runs: `52588521249` on `916b347`, `52568361698` on `dec9699`, `52517303367` on `404a06d`, `52427989947` on `f21c7b0`.
+- Contract + API + Docker CI: GitHub Actions workflow **CI**, run [`52948682198`](https://github.com/eleven-smg/proof-of-impact/actions/runs/52948682198) on commit `57790d6` — **completed / success** (backend, contract, docker jobs). Earlier green runs: `52945460076` on `b7362f7`, `52588521249` on `916b347`, `52568361698` on `dec9699`, `52517303367` on `404a06d`, `52427989947` on `f21c7b0`.
 - GitHub Pages: built from branch `orbit/proof-of-impact-v1`, folder `/docs`, status `built`, URL <https://eleven-smg.github.io/proof-of-impact/> (Pages deployment run `52588518039` success).
 
 ## Hosted links (HTTP 200 verified 2026-12-29)
@@ -74,7 +74,7 @@ The BUIDL is **not submitted** because creating it needs a signed-in DoraHacks a
    - **GitHub repo:** `https://github.com/eleven-smg/proof-of-impact` (branch `orbit/proof-of-impact-v1`)
    - **Demo video:** upload `docs/demo/proof-of-impact-demo.mp4` (3:23, 1080p, narrated)
    - **Live demo:** `https://eleven-smg.github.io/proof-of-impact/app/` (read-only snapshot) and tour `https://eleven-smg.github.io/proof-of-impact/tour/onboarding.html`
-   - **Description / "What is real":** paste the tables and lifecycle bullets from `SUBMISSION.md` (contract IDs, TUSD disclosure, 19 seed txs, tests 43+8+28, CI run `52945460076`).
+   - **Description / "What is real":** paste the tables and lifecycle bullets from `SUBMISSION.md` (contract IDs, TUSD disclosure, 19 seed txs, tests 43+8+28, CI run `52948682198`).
    - **Tags:** Stellar, Soroban, escrow, donations, milestones, streaming, transparency.
 4. Click **Submit**. If a wallet/terms confirmation appears, complete it manually.
 5. Copy the resulting BUIDL URL into the "DoraHacks BUIDL" line of `SUBMISSION.md` and the `SUBMISSION URL` field in `DONE.md`, then set P9-4 status to DONE in `ROADMAP.md` and `QUEUE.json`.

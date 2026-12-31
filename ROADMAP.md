@@ -4,7 +4,7 @@
 **Branch under review:** `orbit/proof-of-impact-v1` (repo `https://github.com/eleven-smg/proof-of-impact`).
 **Roadmap rule:** a step is `DONE` only when its verification command/observation has real output. "Written but untested" is `PARTIAL`/`NOT DONE`. Items that need a person or an external account are listed explicitly and never marked done on the owner's behalf.
 
-Last audited: 2026-12-29 (UTC) — see `PROGRESS.md` for the chronological log and `DONE.md` for the final evidence snapshot.
+Last audited: 2026-12-31 (UTC) — see `PROGRESS.md` for the chronological log and `DONE.md` for the final evidence snapshot.
 
 ---
 
@@ -45,7 +45,7 @@ Last audited: 2026-12-29 (UTC) — see `PROGRESS.md` for the chronological log a
 ## P5 — CI/CD, Docker, packaging
 | Step | Owner artifact | Verification | Status |
 |---|---|---|---|
-| P5-1 GitHub Actions CI (backend typecheck+tests, contract tests, Docker build+health) | `.github/workflows/ci.yml` | GitHub Actions run `52945460076` on `b7362f7`: completed **success** (also `52588521249` on `916b347`, `52568361698` on `dec9699`, `52517303367` on `404a06d`, `52427989947` on `f21c7b0`: success) | DONE |
+| P5-1 GitHub Actions CI (backend typecheck+tests, contract tests, Docker build+health) | `.github/workflows/ci.yml` | GitHub Actions run `52948682198` on `57790d6`: completed **success** (also `52945460076` on `b7362f7`, `52588521249` on `916b347`, `52568361698` on `dec9699`, `52517303367` on `404a06d`, `52427989947` on `f21c7b0`: success) | DONE |
 | P5-2 Manual deploy workflow (artifact upload, `STELLAR_DEPLOYER_SECRET` needed only to run it) | `.github/workflows/deploy.yml` | file review; not triggered (needs repo secret) | PARTIAL |
 | P5-3 Dockerfile for backend | `Dockerfile` | built and health-checked in CI `docker` job on every push | DONE |
 
@@ -79,7 +79,7 @@ Last audited: 2026-12-29 (UTC) — see `PROGRESS.md` for the chronological log a
 | P9-4 Submit/edit the "Stellar Hacks: Full Orbit" BUIDL on DoraHacks (GitHub repo, description, contract IDs/txs, video, live URL) | DoraHacks submission (URL recorded in `SUBMISSION.md` / `DONE.md`) | NOT SUBMITTED: DoraHacks requires account login (browser session showed `/login`); ready-to-paste copy in `SUBMISSION.md`; click-by-click steps in `DONE.md` §7 | PARTIAL |
 | P9-5 Final docs pass: stale claims fixed (repo pushed, CI green, video recorded), links to feature guide/tour/roadmap/DONE | `README.md`, `JUDGE_GUIDE.md`, `SUBMISSION.md`, `docs/FEATURE-GUIDE.md`, `DONE.md`, `STATE.json`, `PROGRESS.md` | grep for stale phrases clean; local markdown links 0 missing; `DONE.md` exists with real hashes/IDs/URLs | DONE |
 | P9-6 Fresh blind judge audit (rubric 30/25/25/20), fix gaps, record score | `PROGRESS.md` audit section, `DONE.md` | audit recorded 2026-12-29: **81/100 PASS** (Working product 26/30, Innovation 20/25, Market fit 18/25, Code quality 17/20); independent second-pass audit 2026-12-31: **84/100 PASS** (27/30, 21/25, 20/25, 16/20) with flagged fixes applied; tests/Pages/video/links re-verified | DONE |
-| P9-7 `DONE.md` + `STATE.json.next_up = COMPLETE` + final push with green CI | `DONE.md`, `STATE.json`, git | clean tree, `origin` == local HEAD, CI run `52945460076` on `b7362f7` completed **success**; final docs/tracker commit pushed with CI verified green | DONE |
+| P9-7 `DONE.md` + `STATE.json.next_up = COMPLETE` + final push with green CI | `DONE.md`, `STATE.json`, git | clean tree, `origin` == local HEAD, CI run `52948682198` on `57790d6` completed **success**; final docs cleanup commit pushed with CI verified green | DONE |
 
 ---
 
