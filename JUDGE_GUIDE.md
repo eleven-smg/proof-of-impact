@@ -53,7 +53,7 @@ Stellar testnet. Explorer links use `https://stellar.expert/explorer/testnet/...
 | `m1Reject2a` | `5d784304cec6dc88dbc09ef157636dc6342a508c66358e777955e697ece03844` | Luis rejects again |
 | `m1Reject2b` | `4c74bdd886e22f7f3dd42b8eb8f7f8ad27559d926f7bd35a5387459a09542e7e` | Chen (site visit: no rig, no permit) rejects → `max_attempts` hit → milestone + campaign **Failed**, refunds open |
 | `refund1` | `fe0ce4295429824d989c260e631194a661b2f75da6e54d5a524e54a15002b0af` | Amina claims 150 TUSD pro-rata refund |
-| `refund2` | `2b48165167a3fde4122232fb266ed8ff9f837d25fb063a3c1229045b810e37d0e` | Kofi claims 100 TUSD pro-rata refund |
+| `refund2` | `2b48165167a3fde4122232fb266ed8ff9f837d25fb063a3c1229045b810e37d0` | Kofi claims 100 TUSD pro-rata refund |
 
 All 19 seed txs plus the factory txs above are real testnet transactions (19 = 8 for A + 11 for B, matching `data/seed.json` `totals.txs`).
 
@@ -158,7 +158,7 @@ The contract suite covers create validation, donate/stream, milestone ordering, 
 - **No external NGO pilot or user adoption yet.** Campaigns #1, #5 and #6 are seeded demo campaigns run by the `Solar Future Collective` demo identity.
 - **UI gaps versus the protocol:** evidence upload/resubmit and refund-claim buttons exist in the backend API only (no web controls); the "faucet in Judge Mode" error text refers to `scripts/fund-demo.ts` (also CLI-only); there is no in-app Judge Mode button — `node scripts/judge.mjs` is Judge Mode.
 - **Evidence and metadata are off-chain** (local `data/evidence`, SQLite/JSON store); only their SHA-256 hashes are anchored on-chain. There is no IPFS pinning or hosting yet.
-- **Repo publication / CI:** the repo is public at `eleven-smg/proof-of-impact` and pushed (`orbit/proof-of-impact-v1`); GitHub Actions CI is green (latest run `52588521249`, commit `916b347`: backend, contract and Docker jobs all success; earlier run `52517303367` on `404a06d` also succeeded). The manual `deploy.yml` workflow still needs the repo owner to add the `STELLAR_DEPLOYER_SECRET` secret before it can be dispatched; the deployment itself was performed locally with real testnet transactions.
+- **Repo publication / CI:** the repo is public at `eleven-smg/proof-of-impact` and pushed (`orbit/proof-of-impact-v1`); GitHub Actions CI is green (latest verified run `52944437043`, commit `119c440`: backend, contract and Docker jobs all success; earlier run `52588521249` on `916b347` and `52517303367` on `404a06d` also succeeded). The manual `deploy.yml` workflow still needs the repo owner to add the `STELLAR_DEPLOYER_SECRET` secret before it can be dispatched; the deployment itself was performed locally with real testnet transactions.
 - **Fresh clone ≠ recorded deployment:** `.env` and `data/` are gitignored, so a fresh clone runs `setup.mjs` and produces a new contract/campaign IDs and hashes; the hashes in §2 belong to the recorded deployment.
 
 ## 8. Troubleshooting

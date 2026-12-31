@@ -200,7 +200,7 @@ Next: P4-T1 NGO console completion + P4-T2 auditor console implementation.
 - `node scripts/demo-smoke.ts` -> **12/12 PASS** against live Stellar testnet (`all live testnet checks passed`: factory initialized, points at campaign contract, quorum=2 max_attempts=3, Campaign A #5 Active with 200 TUSD released + stream, Campaign B #6 Failed with 250/250 TUSD refunded).
 - Video `docs/demo/proof-of-impact-demo.mp4`: 6,782,165 bytes, ffprobe h264 1920x1080 + aac, duration 203.33 s (3:23); root copy `demo-video.mp4` identical size.
 - GitHub Pages live: landing 200, `/app/` 200, `/tour/onboarding.html` 200 (Invoke-WebRequest 2026-12-29); Pages API `status=built`, source branch `orbit/proof-of-impact-v1`, path `/docs`.
-- GitHub Actions API: latest CI run `52588521249` on `916b347` completed/success; earlier green runs `52568361698` (dec9699) and `52517303367` (404a06d).
+- GitHub Actions API: latest verified CI run `52944437043` on `119c440` completed/success; earlier green runs `52588521249` (916b347), `52568361698` (dec9699) and `52517303367` (404a06d).
 - Local markdown link check: 20 relative links across 13 `.md` files, 0 missing.
 - Docs updated: `DONE.md` (new file), `README.md`, `JUDGE_GUIDE.md`, `SUBMISSION.md`, `VIDEO_SCRIPT.md`, `docs/FEATURE-GUIDE.md`, `DECISIONS.md` (D18 superseded by D21), `ROADMAP.md`; all video claims now say narrated 1080p 3:23, all CI claims cite the real latest run.
 
@@ -213,5 +213,17 @@ Next: P4-T1 NGO console completion + P4-T2 auditor console implementation.
 
 ## 2026-12-31 - continuation re-verification
 
-- Re-checked from the working tree after provider history reset: backend tests **28/28**, `pnpm -r typecheck` clean, `node scripts/demo-smoke.ts` **12/12 PASS** against live testnet, 20 local markdown links 0 missing, GitHub Pages landing / `/app/` / tour / video all HTTP **200** (video 6,782,165 bytes), latest CI run `52588521249` on `916b347` completed/success (gh run list).
+- Re-checked from the working tree after provider history reset: backend tests **28/28**, `pnpm -r typecheck` clean, `node scripts/demo-smoke.ts` **12/12 PASS** against live testnet, 20 local markdown links 0 missing, GitHub Pages landing / `/app/` / tour / video all HTTP **200** (video 6,782,165 bytes), latest CI run `52944437043` on `119c440` completed/success (GitHub API re-checked 2026-12-31).
 - Remaining: commit + push the P9 final docs (DONE.md, README, JUDGE_GUIDE, SUBMISSION, VIDEO_SCRIPT, FEATURE-GUIDE, DECISIONS, ROADMAP, STATE, PROGRESS), confirm green CI on the new HEAD, mark P9-7 DONE. DoraHacks BUIDL submission stays owner-only (login required).
+
+## 2026-12-31 ~10:05 UTC - P9-7 final push verified (continuation)
+- Re-ran from working tree: `node scripts/contract-test.mjs` -> campaign 43/43 + factory 8/8 exit 0; `pnpm --filter @poi/backend test` -> 28/28; `pnpm -r typecheck` clean; `node scripts/demo-smoke.ts` -> 12/12 PASS live testnet; Pages landing / `app/` / tour all HTTP 200; video ffprobe 1920x1080 H.264+AAC 203.33 s / 6,782,165 bytes.
+- GitHub Actions: run `52944437043` on `119c440` completed **success** (backend, contract, docker); Pages deployment run `52944434822` success. Prior commits `b4cd92c` and `a26a8fa` were pushed earlier the same day.
+- Final docs commit: refreshed CI run citations to `52944437043`/`119c440`, updated `docs/FEATURE-GUIDE.md` deploy-workflow wording, marked ROADMAP P9-7 DONE and QUEUE P9-T7 done, set `STATE.json.next_up = COMPLETE`. DoraHacks BUIDL submission (P9-4) remains PARTIAL / owner-only because it requires an authenticated DoraHacks login; no URL is recorded until a real confirmation page is seen.
+
+## 2026-12-31 - independent second-pass audit (84/100 PASS) + final tracker close
+
+- Independent read-only judge audit: **84/100 PASS** (Working product 27/30, Innovation 21/25, Market fit 20/25, Code quality 16/20). Flagged defects fixed: stale \18 public functions\ -> **19** in \SUBMISSION.md\, duplicate DoraHacks section removed from \DONE.md\, uncommitted final docs committed and pushed; CI green on pushed HEAD.\
+- Final HEAD CI check: GitHub Actions CI run \52945460076\ on \7362f7\ completed **success**; Pages build/deploy run \52945457253\ success. All commits through final push verified green.\
+- Remaining gap is owner-only: DoraHacks BUIDL submission (P9-T4, PARTIAL) needs an authenticated DoraHacks login; copy and click-by-click steps in \SUBMISSION.md\ / \DONE.md\ section 7.\
+

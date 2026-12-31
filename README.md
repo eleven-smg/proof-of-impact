@@ -186,7 +186,7 @@ Locally verified test totals (run on this repository):
 - Factory contract: **8/8** unit tests (`contracts/factory/src/test.rs`, against a campaign wasm fixture).
 - Backend: **28/28** API tests (`apps/backend/test/`), plus workspace typechecks.
 
-CI workflows are configured in `.github/workflows` and verified green on GitHub — **latest run `52588521249` on commit `916b347`: completed / success** (all three jobs); earlier runs `52517303367` on `404a06d` and `52427989947` on `f21c7b0` also succeeded:
+CI workflows are configured in `.github/workflows` and verified green on GitHub — **latest verified run `52944437043` on commit `119c440`: completed / success** (all three jobs); earlier runs `52588521249` on `916b347`, `52517303367` on `404a06d` and `52427989947` on `f21c7b0` also succeeded:
 
 - `ci.yml` (on push and pull request) has three jobs: `backend` (`pnpm install --frozen-lockfile`, `pnpm -r typecheck`, `pnpm --filter @poi/backend test`), `contract` (`cargo test -p campaign --lib` and `cargo test -p factory --lib` on Linux), and `docker` (build the backend image and smoke-test `/api/health`).
 - `deploy.yml` is manual (`workflow_dispatch`) only: builds the wasm with Stellar CLI 30.1.0, materializes the demo keyring from the `STELLAR_DEPLOYER_SECRET` repository secret, runs `node scripts/deploy.ts`, and uploads `DEPLOYMENTS.md` and `data/deploy.json` as artifacts. It needs the repo owner to add the `STELLAR_DEPLOYER_SECRET` secret before dispatch; the recorded deployment was performed locally with real testnet transactions.
