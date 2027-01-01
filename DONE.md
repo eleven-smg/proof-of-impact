@@ -31,8 +31,8 @@ Last verified: 2027-01-01 (UTC). Every item below was checked from this reposito
 
 ## Repository & CI
 - Branch: `orbit/proof-of-impact-v1` at `https://github.com/eleven-smg/proof-of-impact`
-- Contract + API + Docker CI: GitHub Actions workflow **CI**, run [`52948682198`](https://github.com/eleven-smg/proof-of-impact/actions/runs/52948682198) on commit `57790d6` — **completed / success** (backend, contract, docker jobs). Earlier green runs: `52945460076` on `b7362f7`, `52588521249` on `916b347`, `52568361698` on `dec9699`, `52517303367` on `404a06d`, `52427989947` on `f21c7b0`.
-- GitHub Pages: built from branch `orbit/proof-of-impact-v1`, folder `/docs`, status `built`, URL <https://eleven-smg.github.io/proof-of-impact/> (Pages deployment run `52588518039` success).
+- Contract + API + Docker CI: GitHub Actions workflow **CI**, run [`53143837228`](https://github.com/eleven-smg/proof-of-impact/actions/runs/53143837228) on commit `f11603e` (after adding `actions.test.ts` + `store.test.ts`: 45 backend tests green in CI) - **completed / success** (backend, contract, docker jobs); also [`53143811369`](https://github.com/eleven-smg/proof-of-impact/actions/runs/53143811369) on `1960315` success and `53060838792` on `5c4cc98` success. Earlier green runs include `52948682198` on `57790d6`, `52945460076` on `b7362f7`, `52588521249` on `916b347`, `52568361698` on `dec9699`, `52517303367` on `404a06d`, `52427989947` on `f21c7b0`.
+- GitHub Pages: built from branch `orbit/proof-of-impact-v1`, folder `/docs`, status `built`, URL <https://eleven-smg.github.io/proof-of-impact/> (Pages deployment run `53143836639` on `f11603e` success; also `53060836932` on `5c4cc98`).
 
 ## Hosted links (HTTP 200 verified 2026-12-29)
 - Landing page: <https://eleven-smg.github.io/proof-of-impact/> → **200**
