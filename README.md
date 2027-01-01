@@ -9,7 +9,7 @@ Proof of Impact is a Soroban campaign vault on Stellar. An NGO opens a campaign 
 - [`docs/FEATURE-GUIDE.md`](docs/FEATURE-GUIDE.md) — complete feature inventory of the shipped build (contract, backend, web, scripts, tests, CI) plus honest gaps and API-only controls.
 - [`docs/tour/onboarding.html`](docs/tour/onboarding.html) — self-contained 10-slide visual tour (opens by double-click, arrow keys / Back / Next, read-only mockups built from the shipped UI source).
 - [`ROADMAP.md`](ROADMAP.md) — numbered phases/steps with real verification evidence and honest statuses.
-- [`DONE.md`](DONE.md) — final evidence snapshot (contract IDs, tx hashes, tests, CI run, recorded video, hosted links, DoraHacks owner steps).
+- [`DONE.md`](DONE.md) — final evidence snapshot (contract IDs, tx hashes, tests, CI run, recorded video, hosted links, DoraHacks submission evidence).
 - [`JUDGE_GUIDE.md`](JUDGE_GUIDE.md) / [`SUBMISSION.md`](SUBMISSION.md) / [`DEPLOYMENTS.md`](DEPLOYMENTS.md) / [`DECISIONS.md`](DECISIONS.md).
 - [`docs/demo/proof-of-impact-demo.mp4`](docs/demo/proof-of-impact-demo.mp4) — 3:23 narrated 1080p screencast (1920×1080, H.264 + AAC) recorded from the real running app against the testnet seed; narration script: [`VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md).
 
@@ -184,7 +184,8 @@ Locally verified test totals (run on this repository):
 
 - Campaign contract: **43/43** unit tests (`contracts/campaign/src/test.rs`).
 - Factory contract: **8/8** unit tests (`contracts/factory/src/test.rs`, against a campaign wasm fixture).
-- Backend: **28/28** API tests (`apps/backend/test/`), plus workspace typechecks.
+- Backend: **45/45** tests (`apps/backend/test/` — `api.test.ts`, `actions.test.ts`, `store.test.ts`), plus workspace typechecks.
+- DoraHacks BUIDL: **submitted** 2027-01-01 — <https://dorahacks.io/buidl/57889> (hackathon `2507` Stellar Hacks: Full Orbit, application `63647`; proof in `docs/submission/dorahacks-submission.json`).
 
 CI workflows are configured in `.github/workflows` and verified green on GitHub — **latest verified run `52948682198` on commit `57790d6`: completed / success** (all three jobs); earlier runs `52945460076` on `b7362f7`, `52588521249` on `916b347`, `52517303367` on `404a06d` and `52427989947` on `f21c7b0` also succeeded:
 

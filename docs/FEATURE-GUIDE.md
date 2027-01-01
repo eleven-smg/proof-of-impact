@@ -225,7 +225,7 @@ All pages are React + React Router + Tailwind. Navigation is filtered by the act
 ### Unit tests (locally verified)
 - **Campaign contract:** 43/43 unit tests (`contracts/campaign/src/test.rs`)
 - **Factory contract:** 8/8 unit tests (`contracts/factory/src/test.rs`, against a campaign wasm fixture)
-- **Backend API:** 28/28 API tests (`apps/backend/test/*.test.ts`) — covers authorization/filtering/CSV/portfolios, runs in isolated temp dir (no network, no deployed contract)
+- **Backend API:** 45/45 tests (`apps/backend/test/*.test.ts`: `api.test.ts` API surface, `actions.test.ts` hash/error/actor helpers, `store.test.ts` read-model projections) - runs in isolated temp dirs (no network, no deployed contract)
 - **Workspace typecheck:** `pnpm typecheck` — tsc across `packages/shared`, `apps/backend`, `apps/web`
 
 ### CI workflows (verified green on GitHub)

@@ -234,3 +234,25 @@ Next: P4-T1 NGO console completion + P4-T2 auditor console implementation.
 - GitHub Actions CI run 52950711995 on final HEAD 2b21bd2 completed **success** (backend, contract, docker); Pages deployment remains healthy. Working tree clean, origin/orbit/proof-of-impact-v1 == local HEAD.
 - STATE.json last_commit updated to 2b21bd2. Only remaining item is owner-only DoraHacks BUIDL submission (P9-T4, PARTIAL; copy in SUBMISSION.md, steps in DONE.md section 7).
 
+## 2027-01-01 ~13:15 UTC — DoraHacks submission DONE, 2 test files added, queue 23/23
+
+**DoraHacks submission (P9-T4, DONE):**
+- Submitted via the signed-in normal Chrome (`eleven-smg`, owner `362389`) using same-origin fetch on dorahacks.io:
+  - `POST /api/v1/hub/buidls/v2` with name/vision/description/github_url/demo_url/demo_video_url/links/team_description/discord/telegram → **201**, buidl id `57889`.
+  - `POST /api/v1/hub/hackathons/2507/publish-buidl` with `{"buidl_id":57889,"answer":"[]","bounty_ids":[],"track_ids":[4848]}` → **200** `{"success":true,"result":{"id":63647,...,"tracks":[{"id":4848,"name":"Default Track"}]}}`.
+- Validation errors encountered and fixed from the real API: `discord` (or whatsapp/wechat) required → `dhillic` (same contact as earlier builds); `telegram_username` required → `jaero_yt` (same as earlier builds).
+- Verified after moderation: `GET /api/v1/hub/buidls/57889` → `200`, owner `362389`, `review_status: 1`, name `Proof of Impact`; `GET /api/v1/hub/hackathons/2507/buidls` → entry `63647` (buidl `57889`, status `4`, track `4848`) at the top of the listing (hackathon count 2164 → 2167); `GET /api/v1/hub/buidls?owner=362389` lists `57889 Proof of Impact`.
+- Public URL: <https://dorahacks.io/buidl/57889> (build page <https://dorahacks.io/build/57889>). Submit time `1798808614` = `2027-01-01T13:03:34Z`.
+- Proof saved: `docs/submission/dorahacks-submission.json`, `docs/submission/dorahacks-buidl-57889.png`, `docs/submission/dorahacks-buidl-57889-full.png` (real page screenshots).
+- Docs updated: DONE.md §7 rewritten from "NOT SUBMITTED" to completed evidence; SUBMISSION.md, README.md, ROADMAP.md P9-4 DONE, QUEUE.json P9-T4 done, STATE.json, DECISIONS.md D22.
+
+**Two new backend test files (test files 3 → 5, backend 28 → 45):**
+- `apps/backend/test/actions.test.ts` — 7 tests: `sha256Hex` SHA-256 vectors, `friendlyError` ActionError passthrough, known Soroban contract error codes (#9/#10/#19/#29), unknown code fallback, insufficient-balance message, 500 truncation, `actorAddress` for default/role/public-key/unknown.
+- `apps/backend/test/store.test.ts` — 9 tests: campaign meta defaults + roundtrip, campaign row mapping/actor scoping, milestone rows ordering + metadata + evidence, evidence/attestations/donations/refunds filtering, `campaignSummary` progress (60/20/20/60) + counts, `campaignDetail` aggregation, activity ordering/limit, `describeActor` label/short address.
+- Verified: `pnpm --filter @poi/backend test` → **45 pass / 0 fail** (`ℹ tests 45`, `ℹ pass 45`, `ℹ fail 0`, duration 6.5 s); `pnpm -r typecheck` → shared, backend, web all clean.
+- Core test files now 5: `apps/backend/test/{api,actions,store}.test.ts` + `contracts/campaign/src/test.rs` + `contracts/factory/src/test.rs`.
+
+**Queue:** QUEUE.json P9-T4 `partial` → `done` with real evidence (buidl 57889 / application 63647 / review_status 1 / listing status 4 / proof files) → **23/23 tasks done**.
+
+**Remaining (optional only):** `STELLAR_DEPLOYER_SECRET` repo secret for manual deploy workflow; real NGO pilot; testnet demo asset; UI-only gaps documented in DONE.md.
+

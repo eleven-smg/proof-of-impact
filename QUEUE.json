@@ -2,7 +2,7 @@
   "project": "proof-of-impact",
   "sprint": "Stellar Hacks: Full Orbit — Proof of Impact",
   "deadline_utc": "2026-12-29T20:00:00Z",
-  "updated_at": "2026-12-31T10:37:05.269Z",
+  "updated_at": "2027-01-01T13:14:25.302Z",
   "tasks": [
     {
       "id": "P0-T1",
@@ -495,11 +495,30 @@
         "P9-T2",
         "P9-T3"
       ],
-      "status": "partial",
+      "status": "done",
       "files": [
         "SUBMISSION.md",
-        "DONE.md"
-      ]
+        "DONE.md",
+        "STATE.json",
+        "docs/submission/dorahacks-submission.json",
+        "docs/submission/dorahacks-buidl-57889.png",
+        "docs/submission/dorahacks-buidl-57889-full.png"
+      ],
+      "evidence": {
+        "verified_at": "2027-01-01T13:10:07.192Z",
+        "buidl_url": "https://dorahacks.io/buidl/57889",
+        "build_page_url": "https://dorahacks.io/build/57889",
+        "hackathon_id": 2507,
+        "track_id": 4848,
+        "buidl_id": 57889,
+        "application_id": 63647,
+        "owner": 362389,
+        "owner_nick_name": "eleven-smg",
+        "review_status": 1,
+        "listing_status": 4,
+        "submit_time_epoch": 1798808614,
+        "api": "POST /api/v1/hub/buidls/v2 -> 201; POST /api/v1/hub/hackathons/2507/publish-buidl -> 200 success:true; GET /api/v1/hub/buidls/57889 -> 200 review_status 1; GET /api/v1/hub/hackathons/2507/buidls lists entry 63647 status 4; GET /api/v1/hub/buidls?owner=362389 includes 57889"
+      }
     },
     {
       "id": "P9-T5",

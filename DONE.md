@@ -1,10 +1,28 @@
 # DONE — Proof of Impact final evidence snapshot
 
-Last verified: 2026-12-31 (UTC). Every item below was checked from this repository or a live response; anything not verified is marked as an open gap.
+Last verified: 2027-01-01 (UTC). Every item below was checked from this repository or a live response; anything not verified is marked as an open gap.
+
+## DoraHacks submission (2027-01-01, VERIFIED)
+- **Submitted and publicly listed:** <https://dorahacks.io/buidl/57889> (DoraHacks build page <https://dorahacks.io/build/57889>)
+- **BUIDL id:** `57889` · **Application id:** `63647` · **Owner:** `362389` (`eleven-smg`)
+- **Hackathon:** Stellar Hacks: Full Orbit (`2507`), track `4848` Default Track · **Submitted:** `2027-01-01T13:03:34Z` (submit_time `1798808614`)
+- **Status:** `review_status: 1` (approved), hackathon listing entry `63647` has `status: 4` and is publicly listed; `GET /api/v1/hub/hackathons/2507/buidls` returns it at the top.
+- **Linked from the BUIDL:** repo `https://github.com/eleven-smg/proof-of-impact`, live static snapshot `https://eleven-smg.github.io/proof-of-impact/app/`, tour `https://eleven-smg.github.io/proof-of-impact/tour/onboarding.html`, narrated video `https://eleven-smg.github.io/proof-of-impact/demo/proof-of-impact-demo.mp4`.
+- **Proof artifacts:** `docs/submission/dorahacks-submission.json`, `docs/submission/dorahacks-buidl-57889.png`, `docs/submission/dorahacks-buidl-57889-full.png`.
+
+## Re-verification 2027-01-01 (UTC)
+- `pnpm -r typecheck` — shared, backend, web all clean.
+- `pnpm --filter @poi/backend test` — **45/45** passed, 0 failed (5 test files core: `api.test.ts`, `actions.test.ts`, `store.test.ts`, `campaign/test.rs`, `factory/test.rs`). Added `actions.test.ts` (7 tests) + `store.test.ts` (9 tests) on 2027-01-01.
+- `node scripts/contract-test.mjs` — campaign **43/43**, factory **8/8**, exit 0.
+- `node scripts/demo-smoke.ts` — **12/12 PASS** against live testnet (`all live testnet checks passed`).
+- `ffprobe docs/demo/proof-of-impact-demo.mp4` — H.264 1920×1080 + AAC, duration 203.328 s, 6,782,165 bytes.
+- Hosted URLs re-checked — landing, `app/`, `tour/onboarding.html` and `demo/proof-of-impact-demo.mp4` all HTTP **200**.
+- DoraHacks API re-checked 2027-01-01 — BUIDL `57889` approved/listed, application `63647` status 4 on hackathon `2507`.
+- Local markdown links across all top-level docs — **0 missing**.
 
 ## Re-verification 2026-12-31 (UTC)
 - `pnpm -r typecheck` — shared, backend, web all clean.
-- `pnpm --filter @poi/backend test` — **28/28** passed, 0 failed.
+- `pnpm --filter @poi/backend test` — **28/28** passed, 0 failed (before the 2027-01-01 test additions; now 45/45).
 - `node scripts/contract-test.mjs` — campaign **43/43**, factory **8/8**, exit 0.
 - `node scripts/demo-smoke.ts` — **12/12 PASS** against live testnet (`all live testnet checks passed`).
 - `ffprobe docs/demo/proof-of-impact-demo.mp4` — H.264 1920×1080 + AAC, duration 203.328 s, 6,782,165 bytes.
@@ -38,7 +56,7 @@ Last verified: 2026-12-31 (UTC). Every item below was checked from this reposito
 
 ## Tests re-run for this snapshot (2026-12-29)
 - `node scripts/contract-test.mjs` — campaign **43/43** passed, factory **8/8** passed, exit 0.
-- `pnpm --filter @poi/backend test` — **28/28** passed, 0 failed.
+- `pnpm --filter @poi/backend test` — **28/28** passed, 0 failed (now **45/45** after the 2027-01-01 additions: `apps/backend/test/actions.test.ts` + `apps/backend/test/store.test.ts`).
 - `pnpm -r typecheck` — shared, backend, web all Done (clean).
 - `node scripts/demo-smoke.ts` — **12/12 PASS** against live testnet (`all live testnet checks passed`).
 
@@ -55,28 +73,23 @@ Last verified: 2026-12-31 (UTC). Every item below was checked from this reposito
 - Checks performed on the real repo, live testnet smoke (12/12 PASS re-run 2026-12-29), hosted URLs (HTTP 200 re-checked), video metadata (ffprobe), local markdown links (20 checked, 0 missing) and CI API; no mocked transactions.
 
 ## Open gaps (explicitly not done)
-- **DoraHacks BUIDL submission (P9-T4)** — NOT SUBMITTED (see §7 below). Creating the "Stellar Hacks: Full Orbit" BUIDL requires an authenticated DoraHacks session; the available browser tabs show `/login` only. All copy is ready in `SUBMISSION.md` for the repo owner to paste after logging in.
 - **Manual deploy workflow (P5-2)** — `.github/workflows/deploy.yml` exists but has not been dispatched; needs the `STELLAR_DEPLOYER_SECRET` repository secret.
 - **No external NGO pilot / real-user adoption** — seeded testnet demo campaigns only.
 - **Demo asset / testnet only** — TUSD is a labelled demo token, no mainnet, no real funds, backend-held demo signing keys.
 - **UI coverage** — evidence upload/resubmit and refund claim are API/script-only (no dedicated web buttons); factory launch from the web form is not wired (CLI script only).
 - **Static hosted app is read-only** — captures live testnet state; real transactions require running locally with `node scripts/judge.mjs`.
 
-## 7. DoraHacks submission — click-by-click (for the repo owner)
+## 7. DoraHacks submission — completed evidence
 
-The BUIDL is **not submitted** because creating it needs a signed-in DoraHacks account. Copy is ready in `SUBMISSION.md`.
+Submitted **2027-01-01** via the signed-in DoraHacks session (`eleven-smg`, owner `362389`) using the platform's own API; verified publicly visible afterwards.
 
-1. Open <https://dorahacks.io/> in Chrome and sign in with the account that will own the submission (if you see `/login`, log in first).
-2. Open the hackathon page "Stellar Hacks: Full Orbit" and click **Submit / Build** (or your profile → Hackathons → Full Orbit → Submit BUIDL).
-3. Fill the form from `SUBMISSION.md`:
-   - **Project name:** `Proof of Impact`
-   - **Tagline / one-liner:** `Donation streams that unlock only when the books, the photos and the auditors agree.`
-   - **GitHub repo:** `https://github.com/eleven-smg/proof-of-impact` (branch `orbit/proof-of-impact-v1`)
-   - **Demo video:** upload `docs/demo/proof-of-impact-demo.mp4` (3:23, 1080p, narrated)
-   - **Live demo:** `https://eleven-smg.github.io/proof-of-impact/app/` (read-only snapshot) and tour `https://eleven-smg.github.io/proof-of-impact/tour/onboarding.html`
-   - **Description / "What is real":** paste the tables and lifecycle bullets from `SUBMISSION.md` (contract IDs, TUSD disclosure, 19 seed txs, tests 43+8+28, CI run `52948682198`).
-   - **Tags:** Stellar, Soroban, escrow, donations, milestones, streaming, transparency.
-4. Click **Submit**. If a wallet/terms confirmation appears, complete it manually.
-5. Copy the resulting BUIDL URL into the "DoraHacks BUIDL" line of `SUBMISSION.md` and the `SUBMISSION URL` field in `DONE.md`, then set P9-4 status to DONE in `ROADMAP.md` and `QUEUE.json`.
+- **BUIDL URL:** <https://dorahacks.io/buidl/57889>
+- **Build page:** <https://dorahacks.io/build/57889>
+- **Hackathon entry:** Stellar Hacks: Full Orbit (`2507`), application `63647`, track `4848` Default Track, entry status `4` (published), submit time `1798808614` (`2027-01-01T13:03:34Z`).
+- **Review status:** `review_status: 1` (approved) — the public page renders the full "Proof of Impact" BUIDL and the hackathon list includes it.
+- **Submitted fields:** name `Proof of Impact`; vision "Donation streams that unlock only when the books, the photos and the auditors agree."; GitHub repo; live snapshot URL; hosted video URL; tour URL; team description; full description with contract IDs, TUSD disclosure, 19 lifecycle txs, test counts and honest limits.
+- **API evidence:** create `POST /api/v1/hub/buidls/v2` → `201` (buidl `57889`); publish `POST /api/v1/hub/hackathons/2507/publish-buidl` with `{"buidl_id":57889,"answer":"[]","bounty_ids":[],"track_ids":[4848]}` → `200 {"success":true,"result":{"id":63647,...}}`; verify `GET /api/v1/hub/buidls/57889` → `200` with owner `362389` and `review_status: 1`; `GET /api/v1/hub/hackathons/2507/buidls` → entry `63647` (buidl `57889`, status `4`, track `4848`) listed; `GET /api/v1/hub/buidls?owner=362389` → includes `57889 Proof of Impact`.
+- **Files:** `docs/submission/dorahacks-submission.json`, `docs/submission/dorahacks-buidl-57889.png`, `docs/submission/dorahacks-buidl-57889-full.png`.
+- **Trackers:** `ROADMAP.md` P9-4 = DONE, `QUEUE.json` P9-T4 = done (23/23), `STATE.json` `dorahacks` updated, `SUBMISSION.md` updated.
 
 Optional: add the `STELLAR_DEPLOYER_SECRET` repository secret in GitHub repo Settings → Secrets → Actions so the manual `deploy.yml` workflow can be dispatched.

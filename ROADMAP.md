@@ -33,7 +33,7 @@ Last audited: 2026-12-31 (UTC) — see `PROGRESS.md` for the chronological log a
 |---|---|---|---|
 | P3-1 Fastify + `node:sqlite` + config + Stellar SDK client | `apps/backend/src/*` | `tsc --noEmit` clean | DONE |
 | P3-2 Event indexer + contract state sync + RPC retry for transient errors | `apps/backend/src/indexer.ts`, `chain.ts` (D17) | live `GET /api/health` returns `indexedLedger == latestLedger` | DONE |
-| P3-3 REST API surface (campaigns, streams, roles, auditor queue, donors, attest, refund, CSV, metadata, judge resync/seed) | `apps/backend/src/app.ts`, `routes/*` | `node --test "apps/backend/test/*.test.ts"` → 28/28 | DONE |
+| P3-3 REST API surface (campaigns, streams, roles, auditor queue, donors, attest, refund, CSV, metadata, judge resync/seed) | `apps/backend/src/app.ts`, `routes/*` | `node --test "apps/backend/test/*.test.ts"` → 45/45 (2027-01-01; was 28/28) | DONE |
 
 ## P4 — Surfaces (NGO, auditor, public portal, metadata)
 | Step | Owner artifact | Verification | Status |
@@ -53,7 +53,7 @@ Last audited: 2026-12-31 (UTC) — see `PROGRESS.md` for the chronological log a
 | Step | Owner artifact | Verification | Status |
 |---|---|---|---|
 | P6-1 React 19 + Vite 8 app, 7 routes (`/`, `/campaigns/:id`, `/create`, `/ngo`, `/auditor`, `/portfolio`, `/metadata`) | `apps/web/src/*` | `tsc --noEmit` clean; `vite build` succeeds; recorded walkthrough | DONE |
-| P6-2 Live write paths from UI that exist today (give once, stream, attest) go through backend → Soroban RPC, no mocks | `apps/web/src/lib/api.ts`, `apps/backend/src/chain.ts` | seed tx hashes on Horizon; backend tests 28/28 | DONE |
+| P6-2 Live write paths from UI that exist today (give once, stream, attest) go through backend → Soroban RPC, no mocks | `apps/web/src/lib/api.ts`, `apps/backend/src/chain.ts` | seed tx hashes on Horizon; backend tests 45/45 (2027-01-01) | DONE |
 | P6-3 Read-only static snapshot build for public hosting (GitHub Pages, hash routing, banner) | `scripts/snapshot-api.mjs`, `scripts/build-static.mjs`, `docs/app/` | build output in `docs/app/`; Pages URL verified (see P9-2) | DONE |
 
 ## P7 — Factory (multi-campaign)
@@ -76,7 +76,7 @@ Last audited: 2026-12-31 (UTC) — see `PROGRESS.md` for the chronological log a
 | P9-1 Fix `scripts/dev.mjs` / `node scripts/judge.mjs` so the app starts without pnpm/TTY issues and without `--watch` restarts | `scripts/dev.mjs` | `node scripts/judge.mjs` → web 200 on :5173, API 200 `/api/health` | DONE |
 | P9-2 Host static read-only snapshot + guided tour on GitHub Pages | `docs/app/`, `docs/tour/onboarding.html`, GitHub Pages settings | HTTP 200 on landing, `app/`, JS asset and `tour/onboarding.html` (2026-12-29, see `DONE.md`) | DONE |
 | P9-3 Record real demo video from the running app (headless Chrome frames + ffmpeg), commit to `docs/demo/` | `docs/demo/proof-of-impact-demo.mp4`, recording script note in `VIDEO_SCRIPT.md` | ffprobe 3:23.33, 1920×1080 H.264 + AAC; volumedetect non-silent; committed and served from Pages | DONE |
-| P9-4 Submit/edit the "Stellar Hacks: Full Orbit" BUIDL on DoraHacks (GitHub repo, description, contract IDs/txs, video, live URL) | DoraHacks submission (URL recorded in `SUBMISSION.md` / `DONE.md`) | NOT SUBMITTED: DoraHacks requires account login (browser session showed `/login`); ready-to-paste copy in `SUBMISSION.md`; click-by-click steps in `DONE.md` §7 | PARTIAL |
+| P9-4 Submit/edit the "Stellar Hacks: Full Orbit" BUIDL on DoraHacks (GitHub repo, description, contract IDs/txs, video, live URL) | DoraHacks submission (URL recorded in `SUBMISSION.md` / `DONE.md`) | SUBMITTED 2027-01-01: https://dorahacks.io/buidl/57889 (buidl `57889`, application `63647`, hackathon `2507`, track `4848`); `review_status: 1`, listing status `4`; proof `docs/submission/dorahacks-submission.json` + screenshots | DONE |
 | P9-5 Final docs pass: stale claims fixed (repo pushed, CI green, video recorded), links to feature guide/tour/roadmap/DONE | `README.md`, `JUDGE_GUIDE.md`, `SUBMISSION.md`, `docs/FEATURE-GUIDE.md`, `DONE.md`, `STATE.json`, `PROGRESS.md` | grep for stale phrases clean; local markdown links 0 missing; `DONE.md` exists with real hashes/IDs/URLs | DONE |
 | P9-6 Fresh blind judge audit (rubric 30/25/25/20), fix gaps, record score | `PROGRESS.md` audit section, `DONE.md` | audit recorded 2026-12-29: **81/100 PASS** (Working product 26/30, Innovation 20/25, Market fit 18/25, Code quality 17/20); independent second-pass audit 2026-12-31: **84/100 PASS** (27/30, 21/25, 20/25, 16/20) with flagged fixes applied; tests/Pages/video/links re-verified | DONE |
 | P9-7 `DONE.md` + `STATE.json.next_up = COMPLETE` + final push with green CI | `DONE.md`, `STATE.json`, git | clean tree, `origin` == local HEAD, CI run `52948682198` on `57790d6` completed **success**; final docs cleanup commit pushed with CI verified green | DONE |

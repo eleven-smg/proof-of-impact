@@ -1,0 +1,47 @@
+{
+  "verified_at": "2027-01-01T13:10:07.192Z",
+  "platform": "DoraHacks",
+  "hackathon": {
+    "id": 2507,
+    "slug": "stellar-hacks-full-orbit",
+    "title": "Stellar Hacks: Full Orbit",
+    "track": {
+      "id": 4848,
+      "name": "Default Track"
+    }
+  },
+  "buidl_url": "https://dorahacks.io/buidl/57889",
+  "build_page_url": "https://dorahacks.io/build/57889",
+  "hackathon_url": "https://dorahacks.io/hackathon/2507",
+  "application_id": 63647,
+  "buidl_id": 57889,
+  "review_status": 1,
+  "published_entry_status": 4,
+  "owner": 362389,
+  "owner_nick_name": "eleven-smg",
+  "name": "Proof of Impact",
+  "vision": "Donation streams that unlock only when the books, the photos and the auditors agree.",
+  "github_url": "https://github.com/eleven-smg/proof-of-impact",
+  "demo_url": "https://eleven-smg.github.io/proof-of-impact/app/",
+  "demo_video_url": "https://eleven-smg.github.io/proof-of-impact/demo/proof-of-impact-demo.mp4",
+  "links": [
+    "https://github.com/eleven-smg/proof-of-impact",
+    "https://eleven-smg.github.io/proof-of-impact/app/",
+    "https://eleven-smg.github.io/proof-of-impact/tour/onboarding.html",
+    "https://eleven-smg.github.io/proof-of-impact/demo/proof-of-impact-demo.mp4"
+  ],
+  "created_at": "2027-01-01T21:03:12",
+  "updated_at": "2027-01-01T21:05:30",
+  "submit_time_epoch": 1798808614,
+  "api_evidence": {
+    "create": "POST /api/v1/hub/buidls/v2 -> 201 Created (buidl id 57889)",
+    "publish": "POST /api/v1/hub/hackathons/2507/publish-buidl -> 200 {\"success\":true,\"result\":{\"id\":63647,\"buidl\":{\"id\":57889},\"tracks\":[{\"id\":4848,\"name\":\"Default Track\"}]}}",
+    "verify_buidl": "GET /api/v1/hub/buidls/57889 -> 200, owner 362389 (eleven-smg), review_status 1",
+    "verify_hackathon_list": "GET /api/v1/hub/hackathons/2507/buidls -> 200, entry 63647 (buidl 57889, status 4, track 4848) listed",
+    "verify_owner_list": "GET /api/v1/hub/buidls?owner=362389 -> 200, includes id 57889 Proof of Impact"
+  },
+  "screenshots": [
+    "docs/submission/dorahacks-buidl-57889.png",
+    "docs/submission/dorahacks-buidl-57889-full.png"
+  ]
+}

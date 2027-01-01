@@ -35,6 +35,7 @@ Full hash-by-hash tables: `DEPLOYMENTS.md` and `JUDGE_GUIDE.md`. Raw seed record
 - Repo: https://github.com/eleven-smg/proof-of-impact (branch `orbit/proof-of-impact-v1`)
 - Hosted read-only snapshot (GitHub Pages): https://eleven-smg.github.io/proof-of-impact/app/ — static capture of live testnet state; writes are disabled
 - Hosted guided tour: https://eleven-smg.github.io/proof-of-impact/tour/onboarding.html
+- DoraHacks BUIDL (submitted 2027-01-01): https://dorahacks.io/buidl/57889
 - Build + run instructions: [`README.md`](README.md)
 - Judge walkthrough: [`JUDGE_GUIDE.md`](JUDGE_GUIDE.md)
 - Feature guide: [`docs/FEATURE-GUIDE.md`](docs/FEATURE-GUIDE.md) · Roadmap: [`ROADMAP.md`](ROADMAP.md) · Final evidence: [`DONE.md`](DONE.md)
@@ -47,11 +48,11 @@ Full hash-by-hash tables: `DEPLOYMENTS.md` and `JUDGE_GUIDE.md`. Raw seed record
   - `factory`: **8/8** unit tests green, running against the pinned real deployed `campaign.optimized.wasm` fixture (`contractimport!` sha256 `f629d9f5…6489`) so the cross-contract ABI is verified end-to-end.
   - Both wasm artifacts built with Stellar CLI 30.1.0: `campaign.wasm` / `factory.wasm`.
   - Real testnet deploys recorded in `DEPLOYMENTS.md` (campaign, TUSD SAC, factory) with upload/deploy/init/create tx hashes.
-- **Backend:** Fastify + `node:sqlite` indexer + Soroban RPC client. `tsc --noEmit` clean. **28/28** API tests green (`node --test "test/*.test.ts"`). RPC reads/writes retry transient network errors; demo-token funding via trustline + SAC mint works (`scripts/fund-demo.ts`, resolves DECISIONS D14).
+- **Backend:** Fastify + `node:sqlite` indexer + Soroban RPC client. `tsc --noEmit` clean. **45/45** backend tests green (`node --test "test/*.test.ts"` across `api.test.ts`, `actions.test.ts`, `store.test.ts`). RPC reads/writes retry transient network errors; demo-token funding via trustline + SAC mint works (`scripts/fund-demo.ts`, resolves DECISIONS D14).
 - **Web:** React + Vite, 7 routes (`/`, `/campaigns/:id`, `/create`, `/ngo`, `/auditor`, `/portfolio`, `/metadata`). `tsc --noEmit` clean.
 - **Scripts:** `scripts/deploy.ts`, `scripts/factory.ts`, `scripts/fund-demo.ts`, `scripts/seed.ts` (19 real lifecycle txs), `scripts/judge.mjs`, `scripts/setup.mjs`, `scripts/contract-build.mjs`, `scripts/contract-test.mjs`.
-- **CI/CD:** `.github/workflows/ci.yml` (backend typecheck+28 tests, contract 43+8 tests, Docker build+health smoke) and manual `deploy.yml`. **Verified green on GitHub:** latest verified run `52948682198` on `57790d6` completed **success** (all three jobs); earlier runs `52945460076` on `b7362f7`, `52588521249` on `916b347`, `52517303367` on `404a06d` and `52427989947` on `f21c7b0` also succeeded. The manual `deploy.yml` still needs `STELLAR_DEPLOYER_SECRET`.
-- **DoraHacks submission:** NOT SUBMITTED yet — requires an authenticated DoraHacks session; the ready-to-paste copy is in this file.
+- **CI/CD:** `.github/workflows/ci.yml` (backend typecheck+45 tests, contract 43+8 tests, Docker build+health smoke) and manual `deploy.yml`. **Verified green on GitHub:** latest verified run `52948682198` on `57790d6` completed **success** (all three jobs); earlier runs `52945460076` on `b7362f7`, `52588521249` on `916b347`, `52517303367` on `404a06d` and `52427989947` on `f21c7b0` also succeeded. The manual `deploy.yml` still needs `STELLAR_DEPLOYER_SECRET`.
+- **DoraHacks submission:** **SUBMITTED and publicly listed** — https://dorahacks.io/buidl/57889 (BUIDL id `57889`, application `63647`, Stellar Hacks: Full Orbit hackathon `2507`, track `4848` Default Track; `review_status: 1`, listing status `4`). Proof: `docs/submission/dorahacks-submission.json` and `docs/submission/dorahacks-buidl-57889.png`.
 - **Static hosting:** `scripts/snapshot-api.mjs` + `scripts/build-static.mjs` emit a read-only static snapshot to `docs/app/` (36 captured GET endpoints, HashRouter, relative base, read-only banner); served from GitHub Pages.
 
 ## Known gaps (honest list)
@@ -62,6 +63,6 @@ Full hash-by-hash tables: `DEPLOYMENTS.md` and `JUDGE_GUIDE.md`. Raw seed record
 - GitHub Pages hosts a read-only snapshot; live transactions require running the app locally with `node scripts/judge.mjs`.
 - Manual `deploy.yml` workflow has not been dispatched (needs the `STELLAR_DEPLOYER_SECRET` repository secret).
 
-## Owner-only / optional items
+## Optional items
 1. Add `STELLAR_DEPLOYER_SECRET` repository secret if the manual deploy workflow should be dispatched from GitHub.
 2. Optional: fund a real pilot with an NGO using the factory + campaign contracts.
