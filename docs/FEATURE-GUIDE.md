@@ -1,6 +1,6 @@
 # Proof of Impact — Feature Guide
 
-**Version:** 0.1.0 (recorded 2026-12-29)
+**Version:** 1.0.0 (recorded 2026-12-31)
 **Scope:** Everything shipped in this repo — contracts, backend API, web app, scripts, tests, and honest gaps.
 **Routes assume the judge-mode stack is running** (backend on `127.0.0.1:8787`, web on `http://localhost:5173` with API proxy).
 
@@ -142,16 +142,17 @@ All pages are React + React Router + Tailwind. Navigation is filtered by the act
 - **Donations** (list: donor short key, kind once/stream, amount, tx link, timestamp)
 - **Streams & vesting** (amber progress bar, vested %, remaining)
 - **Give** section (Donate once / Stream it — only for donor actor)
-- **Refunds** (only if campaign not Active; lists already-claimed refunds)
-- **NGO actions** (Cancel — only if NGO + status Active + releasedCount === 0)
+- **Refunds** (only if campaign not Active; lists already-claimed refunds; **Claim refund** button for donors)
+- **NGO actions** (Cancel — only if NGO + status Active + releasedCount === 0; **Submit evidence** / **Resubmit** for locked milestones; **Mark expired** after deadline passes)
 - **Attestations** (list of auditor APPROVE/REJECT with reasons)
 - **Activity** (indexed event feed with tx links)
 - Right column: Give (donor), Attestations, Try release (approved-unvested)
 
 ### Create Campaign (`/create`)
-- Form: Title, NGO name, Location, Category, Summary, Deadline (datetime-local), Auditor quorum, Max evidence attempts, Auditor panel checkboxes, Milestone drafts (+Add milestone)
-- Goal = sum of milestone amounts (enforced at contract level)
-- Button: **Create campaign (real testnet tx)** — disabled until title, at least one milestone amount > 0, and deadline are set
+- Form: Title, NGO name, Location, Category, Summary, Deadline (datetime-local), **Launch via factory toggle**, Auditor quorum, Max evidence attempts, Auditor panel checkboxes, Milestone drafts (+Add milestone)
+- Goal = sum of milestone amounts (enforced at both contract level via factory and campaign)
+- **Factory toggle:** When checked ("Launch via factory"), the campaign is created through the factory contract which inherits token, quorum, max_attempts from configured factory state
+- Button: **Create campaign via factory** (when factory toggle checked) or **Create campaign** (real testnet tx) — disabled until title, at least one milestone amount > 0, and a deadline are set
 - On success → `/campaigns/:newId`
 
 ### NGO Console (`/ngo`)
@@ -177,6 +178,15 @@ All pages are React + React Router + Tailwind. Navigation is filtered by the act
 - Search by SHA-256 hash prefix (8-64 hex chars)
 - Results: Campaign #id, title, NGO name, location, category, summary, milestone list, raw JSON expandable
 - Tip text: "campaign detail pages and the judge seed write `metadata_hash` values you can paste here"
+
+### Factory Info (`/api/factory`)
+- Returns factory configuration: `configured`, `factoryId`, `initialized`, `admin`, `token`, `campaignContract`, `quorum`, `maxAttempts`
+- Used by CreateCampaign page to show inherited parameters and enable factory toggle
+
+### Evidence Upload & Refund Claim UI (Campaign Detail)
+- **Evidence upload** (NGO, on locked/rejected milestones): File input (multiple) + note field, submit via `api.submitEvidence(id, idx, files, note)`
+- **Refund claim** (Donor, on failed/cancelled/expired campaigns): **Claim my refund** button calls `api.refund(id)`
+- **Mark expired** (anyone, after deadline): **Mark expired & open refunds** button calls `api.expire(id)`
 
 ### Header (shared across all pages)
 - Brand link → Dashboard
@@ -237,11 +247,9 @@ All pages are React + React Router + Tailwind. Navigation is filtered by the act
 | **Testnet only** | no mainnet deployment, no real funds, no production custody or KYC |
 | **Local demo signer** | backend holds testnet secret keys in gitignored `data/keys.json`; signs txs on user's behalf; no wallet-extension or hardware-signer flow |
 | **No external NGO pilot or user adoption yet** | campaigns #1, #5, #6 are seeded demo identities |
-| **UI gaps vs protocol** | evidence upload/resubmit and refund-claim buttons exist in backend API only; no dedicated web buttons; "faucet in Judge Mode" error refers to `scripts/fund-demo.ts` (CLI-only); no in-app Judge Mode button — `node scripts/judge.mjs` is Judge Mode |
 | **Evidence and metadata are off-chain** | local `data/evidence` + SQLite/JSON store; only SHA-256 hashes anchored on-chain; no IPFS pinning or hosting yet |
 | **Repo publication / CI** | repo is public and pushed; GitHub Actions CI latest verified run `52948682198` on `57790d6` is green (backend + contract + Docker jobs). Manual deploy workflow still needs the `STELLAR_DEPLOYER_SECRET` secret |
 | **Fresh clone ≠ recorded deployment** | `.env` and `data/` are gitignored; fresh clone runs `setup.mjs` and produces new contract/campaign IDs and hashes; the hashes in this guide belong to the recorded deployment |
-| **Factory launch not wired in web UI** | "New campaign" form calls campaign contract directly; factory-created campaigns come from `scripts/factory.ts` |
 
 ---
 
