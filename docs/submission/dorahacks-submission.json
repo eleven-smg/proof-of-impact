@@ -1,5 +1,5 @@
 {
-  "verified_at": "2027-01-01T13:10:07.192Z",
+  "verified_at": "2027-01-01T17:37:01Z",
   "platform": "DoraHacks",
   "hackathon": {
     "id": 2507,
@@ -31,13 +31,41 @@
     "https://eleven-smg.github.io/proof-of-impact/demo/proof-of-impact-demo.mp4"
   ],
   "created_at": "2027-01-01T21:03:12",
-  "updated_at": "2027-01-01T21:05:30",
+  "updated_at": "2027-01-02T00:35:22",
+  "updated_at_utc": "2027-01-01T16:35:22Z",
   "submit_time_epoch": 1798808614,
+  "description": {
+    "length_chars": 4873,
+    "headings": [
+      "## The opportunity",
+      "## What Proof of Impact does",
+      "## How it works",
+      "## What is verified on Stellar testnet",
+      "## Production readiness"
+    ],
+    "has_old_problem_heading": false,
+    "has_old_honest_limits_heading": false,
+    "update_request": "PATCH /api/v1/hub/buidls/v2/57889 -> 200 (signed-in eleven-smg session cookie + x-csrf-token)",
+    "update_verified_at": "2027-01-01T17:37:01Z",
+    "update_verified_by": "GET /api/v1/hub/buidls/57889 (same-origin signed-in fetch)"
+  },
+  "links_reverified": {
+    "verified_at": "2027-01-01T17:37:01Z",
+    "http_status": {
+      "https://eleven-smg.github.io/proof-of-impact/": 200,
+      "https://eleven-smg.github.io/proof-of-impact/app/": 200,
+      "https://eleven-smg.github.io/proof-of-impact/demo/proof-of-impact-demo.mp4": 200,
+      "https://eleven-smg.github.io/proof-of-impact/tour/onboarding.html": 200,
+      "https://eleven-smg.github.io/proof-of-impact/submission/dorahacks-submission.json": 200,
+      "https://github.com/eleven-smg/proof-of-impact": 200,
+      "https://dorahacks.io/buidl/57889": 200
+    }
+  },
   "api_evidence": {
     "create": "POST /api/v1/hub/buidls/v2 -> 201 Created (buidl id 57889)",
     "publish": "POST /api/v1/hub/hackathons/2507/publish-buidl -> 200 {\"success\":true,\"result\":{\"id\":63647,\"buidl\":{\"id\":57889},\"tracks\":[{\"id\":4848,\"name\":\"Default Track\"}]}}",
     "verify_buidl": "GET /api/v1/hub/buidls/57889 -> 200, owner 362389 (eleven-smg), review_status 1",
-    "verify_hackathon_list": "GET /api/v1/hub/hackathons/2507/buidls -> 200, entry 63647 (buidl 57889, status 4, track 4848) listed",
+    "verify_hackathon_list": "GET /api/v1/hub/hackathons/2507/buidls?search=Proof%20of%20Impact -> 200, entry 63647 (buidl 57889, status 4, track 4848, submit_time 1798808614; buidl demo_url/demo_video_url/github_url match) listed",
     "verify_owner_list": "GET /api/v1/hub/buidls?owner=362389 -> 200, includes id 57889 Proof of Impact"
   },
   "screenshots": [

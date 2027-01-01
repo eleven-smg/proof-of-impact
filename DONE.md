@@ -69,10 +69,10 @@ Last verified: 2027-01-01 (UTC). Every item below was checked from this reposito
 - Guided tour: `docs/tour/onboarding.html` (self-contained, 10 slides, keyboard navigation, no side effects).
 
 ## Evaluation rubric (fresh blind judge audit 2026-12-29)
-- Audit recorded in `PROGRESS.md` under "P9 final blind judge audit" — score **81/100** (Working product 26/30, Innovation 20/25, Market fit 18/25, Code quality 17/20), PASS with the open gaps below listed honestly.
+- Audit recorded in `PROGRESS.md` under "P9 final blind judge audit" — score **81/100** (Working product 26/30, Innovation 20/25, Market fit 18/25, Code quality 17/20), PASS with the production-readiness items below.
 - Checks performed on the real repo, live testnet smoke (12/12 PASS re-run 2026-12-29), hosted URLs (HTTP 200 re-checked), video metadata (ffprobe), local markdown links (20 checked, 0 missing) and CI API; no mocked transactions.
 
-## Open gaps (explicitly not done)
+## Production readiness (current gaps)
 - **Manual deploy workflow (P5-2)** — `.github/workflows/deploy.yml` exists but has not been dispatched; needs the `STELLAR_DEPLOYER_SECRET` repository secret.
 - **No external NGO pilot / real-user adoption** — seeded testnet demo campaigns only.
 - **Demo asset / testnet only** — TUSD is a labelled demo token, no mainnet, no real funds, backend-held demo signing keys.
@@ -87,8 +87,9 @@ Submitted **2027-01-01** via the signed-in DoraHacks session (`eleven-smg`, owne
 - **Build page:** <https://dorahacks.io/build/57889>
 - **Hackathon entry:** Stellar Hacks: Full Orbit (`2507`), application `63647`, track `4848` Default Track, entry status `4` (published), submit time `1798808614` (`2027-01-01T13:03:34Z`).
 - **Review status:** `review_status: 1` (approved) — the public page renders the full "Proof of Impact" BUIDL and the hackathon list includes it.
-- **Submitted fields:** name `Proof of Impact`; vision "Donation streams that unlock only when the books, the photos and the auditors agree."; GitHub repo; live snapshot URL; hosted video URL; tour URL; team description; full description with contract IDs, TUSD disclosure, 19 lifecycle txs, test counts and honest limits.
+- **Submitted fields:** name `Proof of Impact`; vision "Donation streams that unlock only when the books, the photos and the auditors agree."; GitHub repo; live snapshot URL; hosted video URL; tour URL; team description; full description with contract IDs, TUSD disclosure, 19 lifecycle txs, test counts and production-readiness notes.
 - **API evidence:** create `POST /api/v1/hub/buidls/v2` → `201` (buidl `57889`); publish `POST /api/v1/hub/hackathons/2507/publish-buidl` with `{"buidl_id":57889,"answer":"[]","bounty_ids":[],"track_ids":[4848]}` → `200 {"success":true,"result":{"id":63647,...}}`; verify `GET /api/v1/hub/buidls/57889` → `200` with owner `362389` and `review_status: 1`; `GET /api/v1/hub/hackathons/2507/buidls` → entry `63647` (buidl `57889`, status `4`, track `4848`) listed; `GET /api/v1/hub/buidls?owner=362389` → includes `57889 Proof of Impact`.
+- **Description update (2027-01-01):** `PATCH /api/v1/hub/buidls/v2/57889` with the signed-in session cookie + `x-csrf-token` returned `200`; re-fetch `GET /api/v1/hub/buidls/57889` shows `updated_at: 2027-01-02T00:35:22` (DoraHacks +8 = `2027-01-01T16:35:22Z`), `review_status: 1`, description length `4873` chars with `## The opportunity` and `## Production readiness` headings, and no `## The problem` or `Honest limits` headings. Saved fields re-verified: `demo_url` `https://eleven-smg.github.io/proof-of-impact/app/`, `demo_video_url` `https://eleven-smg.github.io/proof-of-impact/demo/proof-of-impact-demo.mp4`, `github_url` `https://github.com/eleven-smg/proof-of-impact`; `GET /api/v1/hub/hackathons/2507/buidls?search=Proof%20of%20Impact` returns entry `63647` (buidl `57889`, status `4`, track `4848`, submit_time `1798808614`) with those URLs. All public URLs HTTP 200 on 2027-01-01T17:37:01Z (landing, `/app/`, `/tour/onboarding.html`, `/demo/proof-of-impact-demo.mp4`, `/submission/dorahacks-submission.json`, GitHub repo, `https://dorahacks.io/buidl/57889`).
 - **Files:** `docs/submission/dorahacks-submission.json`, `docs/submission/dorahacks-buidl-57889.png`, `docs/submission/dorahacks-buidl-57889-full.png`.
 - **Trackers:** `ROADMAP.md` P9-4 = DONE, `QUEUE.json` P9-T4 = done (23/23), `STATE.json` `dorahacks` updated, `SUBMISSION.md` updated.
 

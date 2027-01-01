@@ -83,7 +83,7 @@ Last audited: 2026-12-31 (UTC) — see `PROGRESS.md` for the chronological log a
 
 ---
 
-## Known remaining gaps (honest list)
+## Production readiness — remaining gaps
 1. **No external NGO pilot / real-user validation** — campaigns #1, #4, #5, #6 are seeded testnet demo campaigns run by demo identities. (#4 is an interrupted earlier seed run kept as harmless on-chain history; #5/#6 are the complete recorded lifecycle.)
 2. **UI coverage** — evidence upload/resubmit and refund claim exist in contract/API/scripts but have no dedicated web buttons; factory launch from the web form is not wired (CLI script only).
 3. **Demo asset / testnet only** — `TUSD` is a clearly labelled demo SAC ("Test USDC (TUSD)"), no mainnet, no real funds, no wallet-extension signing (backend demo signer).

@@ -3,7 +3,7 @@
   "current_phase": "P9",
   "current_task": "P9 distribution + final audit: GitHub Pages static snapshot, recorded demo video, DoraHacks submission, DONE.md, blind judge",
   "last_commit": "1960315",
-  "updated_at": "2027-01-01T13:14:25.302Z",
+  "updated_at": "2027-01-01T17:39:19Z",
   "test_status": {
     "contract": "campaign 43/43 + factory 8/8 green via node scripts/contract-test.mjs",
     "backend": "45/45 backend tests green (api.test.ts 29 + actions.test.ts 7 + store.test.ts 9); tsc --noEmit backend+web clean; 5 test files core (3 backend + 2 contract)",
@@ -72,7 +72,10 @@
     "review_status": 1,
     "listing_status": 4,
     "submit_time_epoch": 1798808614,
-    "verified_at": "2027-01-01T13:10:07.192Z",
+    "verified_at": "2027-01-01T17:37:01Z",
+    "description_updated_at": "2027-01-02T00:35:22",
+    "description_updated_at_utc": "2027-01-01T16:35:22Z",
+    "description_headings": "The opportunity / What Proof of Impact does / How it works / What is verified on Stellar testnet / Production readiness",
     "proof": "docs/submission/dorahacks-submission.json"
   },
   "progress_p9": {
@@ -82,9 +85,9 @@
     "pages_url": "verified HTTP 200: https://eleven-smg.github.io/proof-of-impact/ , /app/ , /tour/onboarding.html (Pages built from branch orbit/proof-of-impact-v1 path /docs)",
     "video": "docs/demo/proof-of-impact-demo.mp4 — 3:23.33, 1920x1080 H.264 + AAC narration, 6,782,165 bytes; ffprobe + volumedetect verified; served from Pages",
     "tests_reverified": "campaign 43/43, factory 8/8, backend 45/45 (added actions.test.ts + store.test.ts 2027-01-01), typecheck clean, demo-smoke 12/12 on live testnet (re-run 2026-12-31, backend suite re-run 2027-01-01)",
-    "ci_latest": "run 53143837228 on f11603e success (backend, contract, docker; 45 backend tests), run 53143811369 on 1960315 success, Pages run 53143836639 on f11603e success",
+    "ci_latest": "run 53144233668 on ca17059 success (backend 45 tests, contract, docker), run 53143837228 on f11603e success, Pages run 53144231902 on ca17059 success",
     "horizon_reverified": "7/7 deploy+factory txs and 19/19 seed txs successful:true (2026-12-29)",
-    "dorahacks": "SUBMITTED 2027-01-01 — https://dorahacks.io/buidl/57889 (buidl 57889, application 63647, hackathon 2507, track 4848, owner 362389 eleven-smg, review_status 1, listing status 4); proof docs/submission/dorahacks-submission.json + screenshots",
+    "dorahacks": "SUBMITTED 2027-01-01 — https://dorahacks.io/buidl/57889 (buidl 57889, application 63647, hackathon 2507, track 4848, owner 362389 eleven-smg, review_status 1, listing status 4); live description updated 2027-01-01T16:35:22Z via PATCH /api/v1/hub/buidls/v2/57889 -> 200 to use 'The opportunity' and 'Production readiness' headings; saved fields + track 4848 re-verified via API; all public URLs HTTP 200; proof docs/submission/dorahacks-submission.json + screenshots",
     "final_audit": "DONE.md verified 2027-01-01 (DoraHacks submission verified publicly listed, backend tests 45/45, 5 test files core); earlier audits 81/100 and 84/100; CI green on f11603e / run 53143837228; origin == local HEAD; only optional human items remain (deploy secret, real NGO pilot)"
   }
 }

@@ -1,7 +1,7 @@
 # Proof of Impact — Feature Guide
 
 **Version:** 1.0.0 (recorded 2026-12-31)
-**Scope:** Everything shipped in this repo — contracts, backend API, web app, scripts, tests, and honest gaps.
+**Scope:** Everything shipped in this repo — contracts, backend API, web app, scripts, tests, and production-readiness notes.
 **Routes assume the judge-mode stack is running** (backend on `127.0.0.1:8787`, web on `http://localhost:5173` with API proxy).
 
 ---
@@ -238,9 +238,9 @@ All pages are React + React Router + Tailwind. Navigation is filtered by the act
 
 ---
 
-## 6. Honest Gaps & Dead / API-only Controls
+## 6. Production Readiness & API-only Controls
 
-| Gap | Status |
+| Item | Status |
 |-----|--------|
 | **Demo video** | recorded from the real running app (narrated 1080p screencast, 3:23, 1920×1080 H.264 + AAC) → `docs/demo/proof-of-impact-demo.mp4`; narration script in `VIDEO_SCRIPT.md` |
 | **TUSD is a demo asset** ("Test USDC (TUSD)") | not official USDC, holds no real value; `ASSET_MODE=official` supported only by pointing `TOKEN_ID` at externally funded official testnet USDC SAC |
@@ -248,7 +248,7 @@ All pages are React + React Router + Tailwind. Navigation is filtered by the act
 | **Local demo signer** | backend holds testnet secret keys in gitignored `data/keys.json`; signs txs on user's behalf; no wallet-extension or hardware-signer flow |
 | **No external NGO pilot or user adoption yet** | campaigns #1, #5, #6 are seeded demo identities |
 | **Evidence and metadata are off-chain** | local `data/evidence` + SQLite/JSON store; only SHA-256 hashes anchored on-chain; no IPFS pinning or hosting yet |
-| **Repo publication / CI** | repo is public and pushed; GitHub Actions CI latest verified run `52948682198` on `57790d6` is green (backend + contract + Docker jobs). Manual deploy workflow still needs the `STELLAR_DEPLOYER_SECRET` secret |
+| **Repo publication / CI** | repo is public and pushed; GitHub Actions CI latest verified run `53144233668` on `ca17059` is green (backend 45 tests + contract + Docker jobs). Manual deploy workflow still needs the `STELLAR_DEPLOYER_SECRET` secret |
 | **Fresh clone ≠ recorded deployment** | `.env` and `data/` are gitignored; fresh clone runs `setup.mjs` and produces new contract/campaign IDs and hashes; the hashes in this guide belong to the recorded deployment |
 
 ---
