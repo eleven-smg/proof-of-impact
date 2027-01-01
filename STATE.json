@@ -2,7 +2,7 @@
   "current_version": "v1.0",
   "current_phase": "P9",
   "current_task": "P9 distribution + final audit: GitHub Pages static snapshot, recorded demo video, DoraHacks submission, DONE.md, blind judge",
-  "last_commit": "2b21bd2",
+  "last_commit": "1960315",
   "updated_at": "2027-01-01T13:14:25.302Z",
   "test_status": {
     "contract": "campaign 43/43 + factory 8/8 green via node scripts/contract-test.mjs",
